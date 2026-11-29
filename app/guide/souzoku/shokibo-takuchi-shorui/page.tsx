@@ -18,8 +18,8 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  */
 const LP_ID = 'guide-souzoku-shokibo-takuchi';
 const PATH = '/guide/souzoku/shokibo-takuchi-shorui';
-const TITLE = '小規模宅地等の特例の必要書類｜選ぶだけのチェックリストと減額計算（無料・エクセル）';
-const DESCRIPTION = '小規模宅地等の特例は、自宅の土地なら330㎡まで80%、事業用は400㎡まで80%、貸している土地は200㎡まで50%を減らせます。配偶者・同居の親族・持ち家のない親族・老人ホーム・事業用・貸付から選ぶと、令和8年分の国税庁の一覧に合わせて要る書類と減る額が出ます。';
+const TITLE = '小規模宅地等の特例の必要書類・添付書類一覧｜区分別チェックリストと減額計算（無料・エクセル）';
+const DESCRIPTION = '小規模宅地等の特例で申告書に付ける必要書類（添付書類）の一覧。配偶者・同居の親族・持ち家のない親族（家なき子）・老人ホーム・事業用・貸付の区分から選ぶと、令和8年分の国税庁の一覧に合わせて要る書類と減る額（自宅の土地は330㎡まで80%）が出ます。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -47,7 +47,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-15" path={PATH} eyebrow="相続税の土地の特例"
+        lpId={LP_ID} version="v2-2026-11-29" path={PATH} eyebrow="相続税の土地の特例"
         title={<>小規模宅地等の特例の必要書類<br /><span className="text-orange-600">自宅の土地は330㎡まで80%減</span></>}
         download={
           <div className="flex flex-col gap-3">

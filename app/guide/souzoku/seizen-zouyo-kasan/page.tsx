@@ -19,8 +19,8 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  */
 const LP_ID = 'guide-souzoku-seizen-kasan';
 const PATH = '/guide/souzoku/seizen-zouyo-kasan';
-const TITLE = '生前贈与加算の計算｜7年はいつから？足す額を自動計算（無料・エクセル）';
-const DESCRIPTION = '生前贈与加算は、2026年12月31日までに亡くなれば3年以内、2027〜2030年は2024年1月1日以後、2031年から7年以内の贈与を足し戻します。亡くなった日と贈与の日・額を入れると、100万円の控除も入れた足す額が出ます。無料のエクセル付き。';
+const TITLE = '生前贈与加算の7年ルール｜いつから？持ち戻す額を自動計算（無料・エクセル）';
+const DESCRIPTION = '生前贈与加算（持ち戻し）の7年ルールは、2024年1月1日以後の贈与から。2026年12月31日までに亡くなれば3年以内、2027〜2030年は2024年1月1日以後、2031年から7年以内の贈与を相続財産に足します。亡くなった日と贈与の日・額を入れると、100万円の控除も入れた足す額が出ます。無料のエクセル付き。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -48,7 +48,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-15" path={PATH} eyebrow="相続税と生前の贈与"
+        lpId={LP_ID} version="v2-2026-11-30" path={PATH} eyebrow="相続税と生前の贈与"
         title={<>生前贈与加算の計算<br /><span className="text-orange-600">7年は2031年から</span></>}
         download={
           <div className="flex flex-col gap-3">

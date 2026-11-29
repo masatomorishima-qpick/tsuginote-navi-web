@@ -18,8 +18,8 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  */
 const LP_ID = 'guide-souzoku-miseinen-kojo';
 const PATH = '/guide/souzoku/miseinen-shougaisha-kojo';
-const TITLE = '相続税の未成年者控除・障害者控除の計算｜生年月日で自動計算（無料・エクセル）';
-const DESCRIPTION = '相続税の未成年者控除は10万円×18歳になるまでの年数、障害者控除は10万円（特別障害者は20万円）×85歳になるまでの年数。生年月日と亡くなった日を入れると、年数と控除の額、本人で引き切れず扶養義務者から引く額が出ます。無料のエクセル付き。';
+const TITLE = '相続税の未成年者控除はいくら？年齢別の早見表と自動計算（障害者控除も・無料エクセル）';
+const DESCRIPTION = '相続税の未成年者控除は「10万円×18歳になるまでの年数」で、年齢別の早見表つき。障害者控除は10万円（特別障害者は20万円）×85歳になるまでの年数。生年月日と亡くなった日を入れると、年数と控除の額、本人で引き切れず扶養義務者から引く額が出ます。無料のエクセル付き。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -47,7 +47,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-15" path={PATH} eyebrow="相続税の控除"
+        lpId={LP_ID} version="v2-2026-11-30" path={PATH} eyebrow="相続税の控除"
         title={<>相続税の未成年者控除・<br className="sm:hidden" />障害者控除の計算<br /><span className="text-orange-600">1年10万円×18歳までの年数</span></>}
         download={
           <div className="flex flex-col gap-3">

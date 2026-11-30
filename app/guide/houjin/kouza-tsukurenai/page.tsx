@@ -7,6 +7,7 @@ import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
+import HoujinLinks from '@/components/houjin/HoujinLinks';
 import KouzaCheck from '@/components/houjin/KouzaCheck';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
@@ -118,7 +119,7 @@ export default function Page() {
           <p className="flex items-start gap-2 text-[13px] text-slate-700"><Info size={18} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />落ちた2行とも、理由の説明はありませんでした。</p>
           <p className="rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-slate-800 ring-1 ring-slate-200">
             <span className="mb-1 block text-[12px] font-black text-sky-700">結論</span>
-            設立直後・本店がバーチャルオフィスの合同会社でも、法人口座は作れました。落ちた2行に共通していたのは、バーチャルオフィスと設立直後で実績がないこと。通った1行では、申込の入力を登記どおりにそろえていました。
+            設立直後・本店がバーチャルオフィスの合同会社でも、法人口座は作れました。落ちた2行に共通していたのは、バーチャルオフィスと設立直後で実績がないことです（落ちた理由は知らされていません）。通った1行では、申込の入力を登記どおりにそろえていました。
           </p>
           <div className="flex flex-col gap-3 rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-4">
             <div className="flex items-center gap-3">
@@ -139,7 +140,7 @@ export default function Page() {
           </div>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="申込先を増やすなら" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="jouken">
           <h2 id="jouken" className={H2}>申し込んだ会社の条件</h2>
@@ -266,6 +267,13 @@ export default function Page() {
             />
           </section>
         )}
+
+        <HoujinLinks items={[
+            { href: '/guide/houjin/shinsa-ochita-tsugi', title: '審査に落ちたら次は', sub: '3つの銀行に申し込んで1つ通った実例' },
+            { href: '/guide/houjin/goudou-kouza-meigi', title: '合同会社の口座名義の書き方', sub: '社名は英字・記号まで登記どおりに' },
+            { href: '/guide/houjin/rakuten-shinsa', title: '楽天銀行の法人口座の審査', sub: '設立6か月以内に出す書類' },
+            { href: '/guide/houjin/mufg-shinsa', title: '三菱UFJ銀行の法人口座', sub: '審査で聞かれる3つと開設までの期間' },
+          ]} />
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">
           <h2 id="faq" className={`${H2} mb-2`}>よくある質問</h2>

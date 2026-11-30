@@ -151,7 +151,7 @@ export default function Page() {
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>私たちはみずほ銀行には申し込んでいません。このページのみずほ銀行の案内は、公式の記載だけをもとにしています。</span></p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="みずほ銀行のほかに申し込む先の候補" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="kakunin">
           <h2 id="kakunin" className={H2}>公式が挙げる4つの確認点</h2>

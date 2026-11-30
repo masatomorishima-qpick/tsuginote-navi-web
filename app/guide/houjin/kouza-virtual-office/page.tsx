@@ -142,7 +142,7 @@ export default function Page() {
           </p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="同時に申し込む先を増やすなら" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="jouken">
           <h2 id="jouken" className={H2}>申し込んだ会社の条件</h2>

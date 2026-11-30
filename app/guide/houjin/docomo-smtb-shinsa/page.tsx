@@ -7,6 +7,7 @@ import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
+import HoujinLinks from '@/components/houjin/HoujinLinks';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -174,7 +175,7 @@ export default function Page() {
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>住信SBIネット銀行は、2026年8月3日（月）にドコモSMTBネット銀行になりました（{src(['meisho'])}）。</span></p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="次の申込先の一つに" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="kiroku">
           <h2 id="kiroku" className={H2}>申込から結果まで</h2>
@@ -283,6 +284,10 @@ export default function Page() {
             />
           )}
           {hasExit && <p className={SRC}>出典：{src(['raksul33', 'gmoTokuyaku'])}</p>}
+          <HoujinLinks items={[
+            { href: '/guide/houjin/goudou-kouza-meigi', title: '合同会社の口座名義の書き方', sub: '社名は英字・記号まで登記どおりに' },
+            { href: '/guide/houjin/shinsa-ochita-tsugi', title: '審査に落ちたら次は', sub: '3つの銀行に申し込んで1つ通った実例' },
+          ]} />
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

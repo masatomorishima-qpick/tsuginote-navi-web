@@ -118,7 +118,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['moj'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="登記が終わった会社の申込先の候補" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className="flex flex-col gap-5" aria-labelledby="keika">
           <h2 id="keika" className={H2}>旧字体で止まってから、登記まで</h2>

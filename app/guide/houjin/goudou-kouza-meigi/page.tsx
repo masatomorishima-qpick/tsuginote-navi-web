@@ -152,7 +152,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['ppbRyaku', 'nagaoka', 'paypay'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="法人口座の申込先を探している合同会社の候補の1つ" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="ichi">
           <h2 id="ichi" className={H2}>「ド」の位置と書き方</h2>

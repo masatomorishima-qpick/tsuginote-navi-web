@@ -132,7 +132,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['top', 'faq55', 'gmo'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="申込の書類がそろっている会社は" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className="flex flex-col gap-5" aria-labelledby="shinsa">
           <h2 id="shinsa" className={H2}>ラクスルバンクの審査</h2>
@@ -162,7 +162,7 @@ export default function Page() {
           <Link href="/guide/houjin/kouza-kaisetsu-kikan" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">法人口座の開設期間：銀行ごとの日数と実例<ArrowRight size={14} aria-hidden="true" /></Link>
           <div className="flex flex-col gap-2 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
             <p className="flex items-center gap-2 text-[15px] font-black text-amber-900"><Info size={18} aria-hidden="true" />運営会社の実例</p>
-            <p className="text-[13px] leading-relaxed text-amber-950">設立直後・本店がバーチャルオフィスの時点で、GMOあおぞらネット銀行に直接申し込み、通りませんでした。ラクスルバンクには申し込んでいません。同じ審査かどうかは公表されていないため、分かりません。</p>
+            <p className="text-[13px] leading-relaxed text-amber-950">設立直後・本店がバーチャルオフィスの時点で、GMOあおぞらネット銀行に直接申し込み、通りませんでした。ラクスルバンクには申し込んでいません。ラクスルバンクの審査もGMOあおぞらネット銀行が行います（公式）。基準まで同じかは公表されていません。</p>
             <Link href="/guide/houjin/kouza-tsukurenai" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">3行に申し込んだ結果と日付<ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
         </section>

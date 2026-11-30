@@ -193,7 +193,7 @@ export default function Page() {
               <Layers size={22} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />
               <span className="flex flex-col gap-1">
                 <span className="text-[15px] font-black text-slate-900">3. 別の銀行に、同じ日に申し込む</span>
-                <span className="text-[13px] leading-relaxed text-slate-600">私たちは、1つ目の結果の2日後に、2つの銀行へ同じ日に申し込みました。1つは落ち、1つは通りました。通ったのは11月16日、設立から19日後です。</span>
+                <span className="text-[13px] leading-relaxed text-slate-600">私たちは、1つ目の結果の2日後に、2つの銀行へ同じ日に申し込みました。1つは落ち、1つは通りました。通ったのは11月16日、設立から19日後です。その間、私たちはまだ売上がなく、入金を待ってもらう取引先はありませんでした。</span>
               </span>
             </li>
             <li className="flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200">

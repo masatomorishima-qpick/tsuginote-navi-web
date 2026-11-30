@@ -6,6 +6,7 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -97,7 +98,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-25" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -135,6 +136,8 @@ export default function Page() {
             落ちた理由は、銀行は教えてくれません（確かめた3つの銀行とも公式に明記）。待っても理由は分からないので、入力と書類を見直して、別の銀行に申し込みます。私たちは1つ目で落ちた2日後に、2つの銀行へ同じ日に申し込み、1つが通りました。
           </p>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="ginko">
           <h2 id="ginko" className={H2}>申し込んだ3つの銀行</h2>
@@ -190,7 +193,7 @@ export default function Page() {
               <Layers size={22} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />
               <span className="flex flex-col gap-1">
                 <span className="text-[15px] font-black text-slate-900">3. 別の銀行に、同じ日に申し込む</span>
-                <span className="text-[13px] leading-relaxed text-slate-600">私たちは、1つ目の結果の2日後に、2つの銀行へ同じ日に申し込みました。1つは落ち、1つは通りました。通ったのは11月16日、設立から19日後です。</span>
+                <span className="text-[13px] leading-relaxed text-slate-600">私たちは、1つ目の結果の2日後に、2つの銀行へ同じ日に申し込みました。1つは落ち、1つは通りました。通ったのは11月16日、設立から19日後です。その間、私たちはまだ売上がなく、入金を待ってもらう取引先はありませんでした。</span>
               </span>
             </li>
             <li className="flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200">

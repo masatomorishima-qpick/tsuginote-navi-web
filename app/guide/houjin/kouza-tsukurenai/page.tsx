@@ -6,6 +6,8 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
+import HoujinLinks from '@/components/houjin/HoujinLinks';
 import KouzaCheck from '@/components/houjin/KouzaCheck';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
@@ -78,7 +80,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-16" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -117,7 +119,7 @@ export default function Page() {
           <p className="flex items-start gap-2 text-[13px] text-slate-700"><Info size={18} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />落ちた2行とも、理由の説明はありませんでした。</p>
           <p className="rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-slate-800 ring-1 ring-slate-200">
             <span className="mb-1 block text-[12px] font-black text-sky-700">結論</span>
-            設立直後・本店がバーチャルオフィスの合同会社でも、法人口座は作れました。落ちた2行に共通していたのは、バーチャルオフィスと設立直後で実績がないこと。通った1行では、申込の入力を登記どおりにそろえていました。
+            設立直後・本店がバーチャルオフィスの合同会社でも、法人口座は作れました。落ちた2行に共通していたのは、バーチャルオフィスと設立直後で実績がないことです（落ちた理由は知らされていません）。通った1行では、申込の入力を登記どおりにそろえていました。
           </p>
           <div className="flex flex-col gap-3 rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-4">
             <div className="flex items-center gap-3">
@@ -137,6 +139,8 @@ export default function Page() {
             <p className="text-[11px] text-slate-500">登録やメールアドレスの入力は要りません</p>
           </div>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="jouken">
           <h2 id="jouken" className={H2}>申し込んだ会社の条件</h2>
@@ -242,7 +246,7 @@ export default function Page() {
           <ul className="grid gap-2">
             {[
               { h: '個人の口座は、会社の口座にできない', d: '名義を変えることはできず、登記のあとに新しく作ります。' },
-              { h: '口座ができるまでの請求を決めておく', d: '私たちは設立から法人口座の審査に通るまで19日。最初の請求の振込先を、先に考えておきます。' },
+              { h: '口座ができるまでの請求を決めておく', d: '私たちは設立から法人口座の審査に通るまで19日。その間はまだ売上がなく、入金を受ける場面はありませんでした。先に売上が立つ人は、最初の請求の振込先を決めてから申込を始めます。' },
               { h: '本店の住所は口座のことも考えて', d: '自宅を出したくない人は、バーチャルオフィスでも通った銀行がある（私たちはPayPay銀行）。' },
             ].map((c) => (
               <li key={c.h} className="flex flex-col gap-0.5 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
@@ -263,6 +267,13 @@ export default function Page() {
             />
           </section>
         )}
+
+        <HoujinLinks items={[
+            { href: '/guide/houjin/shinsa-ochita-tsugi', title: '審査に落ちたら次は', sub: '3つの銀行に申し込んで1つ通った実例' },
+            { href: '/guide/houjin/goudou-kouza-meigi', title: '合同会社の口座名義の書き方', sub: '社名は英字・記号まで登記どおりに' },
+            { href: '/guide/houjin/rakuten-shinsa', title: '楽天銀行の法人口座の審査', sub: '設立6か月以内に出す書類' },
+            { href: '/guide/houjin/mufg-shinsa', title: '三菱UFJ銀行の法人口座', sub: '審査で聞かれる3つと開設までの期間' },
+          ]} />
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">
           <h2 id="faq" className={`${H2} mb-2`}>よくある質問</h2>

@@ -6,6 +6,7 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
 const S = {
   kaisetsu: { name: '三菱UFJ銀行「法人口座開設」', url: 'https://www.bk.mufg.jp/houjin/kouza_kaisetu.html' },
   flow: { name: '三菱UFJ銀行「WEBでの法人口座のお申し込みにあたって」', url: 'https://www.bk.mufg.jp/houjin/kouza_kaisetu/flow.html' },
+  before: { name: '三菱UFJ銀行「法人口座開設」（登記の申請中の案内）', url: 'https://www.bk.mufg.jp/houjin/kouza_kaisetu/nl/before_establishment.html' },
   info: { name: '三菱UFJ銀行「法人口座を開設されるお客さまへ」', url: 'https://www.bk.mufg.jp/info/houjin_kouza.html' },
   faq: { name: '三菱UFJ銀行「WEB法人口座開設に関するよくあるご質問」', url: 'https://houjin-services.bk.mufg.jp/FAQList' },
   raksul1293: { name: 'ラクスルバンク よくあるご質問「口座開設の際、必要書類は何を提出すればいいですか。」', url: 'https://support.raksulbank.com/faq/show/1293?site_domain=default' },
@@ -106,7 +108,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-27" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -145,6 +147,8 @@ export default function Page() {
           </p>
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>私たちは三菱UFJ銀行には申し込んでいません。このページの三菱UFJ銀行の案内は、公式の記載だけをもとにしています。</span></p>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="kikareru">
           <h2 id="kikareru" className={H2}>審査の中で聞かれる3つ</h2>
@@ -188,6 +192,10 @@ export default function Page() {
             <CalendarClock size={22} className="shrink-0 text-sky-700" aria-hidden="true" />
             <span className="text-[14px] font-black text-slate-900">申し込み登録から開設まで1か月〜1か月半</span>
           </div>
+          <div className="flex items-start gap-3 rounded-2xl bg-emerald-50 p-3.5 ring-1 ring-emerald-200">
+            <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <span className="flex flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">登記の申請中から申込を始められる</span><span className="text-[12px] leading-relaxed text-slate-600">登記が終わってから、履歴事項全部証明書と法人の印鑑証明書（どちらも発行から6か月以内）を出す</span></span>
+          </div>
           <ol className="grid gap-2">
             {NAGARE.map((n, i) => (
               <li key={n.h} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
@@ -197,7 +205,7 @@ export default function Page() {
             ))}
           </ol>
           <p className="text-[13px] leading-relaxed text-slate-700">申込の手続きを終えないまま6か月間何も更新しないと、申込の内容は削除されます。口座開設の対応は、三菱UFJ銀行の100%子会社のエム・ユー・センターサービス東京が担当します。</p>
-          <p className={SRC}>出典：{src(['flow'])}（{CHECKED} 確認）</p>
+          <p className={SRC}>出典：{src(['flow'])}（{CHECKED} 確認）・{src(['before'])}（2026/11/30 確認）</p>
         </section>
 
         <section className={SECTION} aria-labelledby="hiyou">

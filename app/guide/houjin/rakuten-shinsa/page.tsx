@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Ban, CheckCircle2, FileText, Info, Mail, Monitor, SearchCheck, XCircle } from 'lucide-react';
+import { ArrowRight, Ban, CheckCircle2, Clock, FileText, Info, Mail, Monitor, Search, SearchCheck, XCircle } from 'lucide-react';
 import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
+import HoujinLinks from '@/components/houjin/HoujinLinks';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -41,6 +43,7 @@ const S = {
   shorui: { name: '楽天銀行「法人ビジネス口座開設に必要な書類一覧」', url: 'https://www.rakuten-bank.co.jp/business/account/id.html' },
   notes: { name: '楽天銀行「法人ビジネス口座開設に関する注意事項」', url: 'https://www.rakuten-bank.co.jp/business/account/notes.html' },
   flow: { name: '楽天銀行「法人ビジネス口座開設の流れ」', url: 'https://www.rakuten-bank.co.jp/business/account/flow.html' },
+  confirm: { name: '楽天銀行「法人ビジネス口座の開設手続の進捗状況の確認」', url: 'https://www.rakuten-bank.co.jp/business/account/confirm.html' },
   raksul1293: { name: 'ラクスルバンク よくあるご質問「口座開設の際、必要書類は何を提出すればいいですか。」', url: 'https://support.raksulbank.com/faq/show/1293?site_domain=default' },
   gmoTokuyaku: { name: 'GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」', url: 'https://gmo-aozora.com/provision/pdf/raksul_260816.pdf' },
 } as const;
@@ -107,7 +110,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-27" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -146,6 +149,8 @@ export default function Page() {
           </p>
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>私たちは楽天銀行には申し込んでいません。このページの楽天銀行の案内は、公式の記載だけをもとにしています。</span></p>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="hissu">
           <h2 id="hissu" className={H2}>必ず出す書類</h2>
@@ -203,6 +208,18 @@ export default function Page() {
           </ol>
           <p className="text-[13px] leading-relaxed text-slate-700">楽天銀行は、審査基準の詳細は公開していないとしています。「受付ができない例」の1つ目は「事業実態の確認が取れない場合」です。</p>
           <p className={SRC}>出典：{src(['flow', 'notes', 'shorui'])}（{CHECKED} 確認）</p>
+          <ul className="grid gap-2">
+            <li className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
+              <Clock size={20} className="shrink-0 text-sky-700" aria-hidden="true" />
+              <span className="flex flex-1 flex-col gap-0.5"><span className="text-[13px] text-slate-700">書類と申込書が届いてから開設まで</span><span className="text-[11px] text-slate-500">大型連休・年末年始を除く。書類の不足や追加の確認があると延びる</span></span>
+              <span className="shrink-0 text-[15px] font-black text-slate-900">通常2週間ほど</span>
+            </li>
+            <li className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
+              <Search size={20} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />
+              <span className="flex flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">進み具合は楽天銀行のページで確かめる</span><span className="text-[12px] leading-relaxed text-slate-600">受付完了のメールにある受付番号とアクセスキーを入れると、申込・書類の提出・審査・完了のどこまで進んだかが出る</span></span>
+            </li>
+          </ul>
+          <p className={SRC}>出典：{src(['confirm'])}（2026/11/30 確認）</p>
         </section>
 
         <section className={SECTION} aria-labelledby="jitsurei">
@@ -225,6 +242,10 @@ export default function Page() {
             />
           )}
           {hasExit && <p className={SRC}>出典：{src(['raksul1293', 'gmoTokuyaku'])}（{CHECKED} 確認）</p>}
+          <HoujinLinks items={[
+            { href: '/guide/houjin/shinsa-ochita-tsugi', title: '審査に落ちたら次は', sub: '3つの銀行に申し込んで1つ通った実例' },
+            { href: '/guide/houjin/kouza-tsukurenai', title: '法人口座が作れない・審査に落ちた', sub: '3つの銀行に申し込んだ結果と日付' },
+          ]} />
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

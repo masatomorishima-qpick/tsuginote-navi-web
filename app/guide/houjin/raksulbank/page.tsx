@@ -6,6 +6,7 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -94,7 +95,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v2-2026-11-18" />
+      <LpViewTracker lpId={LP_ID} version="v3-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -131,6 +132,8 @@ export default function Page() {
           <p className={SRC}>出典：{src(['top', 'faq55', 'gmo'])}（{CHECKED} 確認）</p>
         </section>
 
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+
         <section className="flex flex-col gap-5" aria-labelledby="shinsa">
           <h2 id="shinsa" className={H2}>ラクスルバンクの審査</h2>
           <ul className="grid gap-2">
@@ -159,7 +162,7 @@ export default function Page() {
           <Link href="/guide/houjin/kouza-kaisetsu-kikan" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">法人口座の開設期間：銀行ごとの日数と実例<ArrowRight size={14} aria-hidden="true" /></Link>
           <div className="flex flex-col gap-2 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
             <p className="flex items-center gap-2 text-[15px] font-black text-amber-900"><Info size={18} aria-hidden="true" />運営会社の実例</p>
-            <p className="text-[13px] leading-relaxed text-amber-950">設立直後・本店がバーチャルオフィスの時点で、GMOあおぞらネット銀行に直接申し込み、通りませんでした。ラクスルバンクには申し込んでいません。同じ審査かどうかは公表されていないため、分かりません。</p>
+            <p className="text-[13px] leading-relaxed text-amber-950">設立直後・本店がバーチャルオフィスの時点で、GMOあおぞらネット銀行に直接申し込み、通りませんでした。ラクスルバンクには申し込んでいません。ラクスルバンクの審査もGMOあおぞらネット銀行が行います（公式）。基準まで同じかは公表されていません。</p>
             <Link href="/guide/houjin/kouza-tsukurenai" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">3行に申し込んだ結果と日付<ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
         </section>

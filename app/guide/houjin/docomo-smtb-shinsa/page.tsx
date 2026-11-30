@@ -6,6 +6,8 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
+import HoujinLinks from '@/components/houjin/HoujinLinks';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -133,7 +135,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-25" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -172,6 +174,8 @@ export default function Page() {
           </p>
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>住信SBIネット銀行は、2026年8月3日（月）にドコモSMTBネット銀行になりました（{src(['meisho'])}）。</span></p>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
 
         <section className={SECTION} aria-labelledby="kiroku">
           <h2 id="kiroku" className={H2}>申込から結果まで</h2>
@@ -280,6 +284,10 @@ export default function Page() {
             />
           )}
           {hasExit && <p className={SRC}>出典：{src(['raksul33', 'gmoTokuyaku'])}</p>}
+          <HoujinLinks items={[
+            { href: '/guide/houjin/goudou-kouza-meigi', title: '合同会社の口座名義の書き方', sub: '社名は英字・記号まで登記どおりに' },
+            { href: '/guide/houjin/shinsa-ochita-tsugi', title: '審査に落ちたら次は', sub: '3つの銀行に申し込んで1つ通った実例' },
+          ]} />
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

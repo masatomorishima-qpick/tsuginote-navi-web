@@ -6,6 +6,7 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -114,7 +115,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-27" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -152,6 +153,8 @@ export default function Page() {
             「審査がゆるい」と言える銀行は、公式の情報からは見つかりませんでした。確かめた銀行の公式の案内には、審査の基準や断った理由の詳しい説明はありません。私たちは「作りやすい」と紹介されることがあるGMOあおぞらネット銀行・ドコモSMTBネット銀行を含む、ネット銀行3つに申し込み、2つ落ちて、PayPay銀行だけ通りました。PayPay銀行の審査がゆるいという意味ではなく、私たちの1件の結果です。ゆるい銀行を探すより、入力を登記どおりにそろえて、2つ以上の銀行に申し込むほうが、早く口座を作れると考えています。
           </p>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="これから申し込む会社向けの候補" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
 
         <section className={SECTION} aria-labelledby="jitsurei">
           <h2 id="jitsurei" className={H2}>私たちが申し込んだ3つの銀行</h2>

@@ -6,6 +6,7 @@ import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
+import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
@@ -97,7 +98,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-25" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-11-30" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -135,6 +136,8 @@ export default function Page() {
             落ちた理由は、銀行は教えてくれません（確かめた3つの銀行とも公式に明記）。待っても理由は分からないので、入力と書類を見直して、別の銀行に申し込みます。私たちは1つ目で落ちた2日後に、2つの銀行へ同じ日に申し込み、1つが通りました。
           </p>
         </section>
+
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" lead="GMOあおぞらネット銀行にまだ申し込んでいないなら" note="口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行です。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。" />}
 
         <section className={SECTION} aria-labelledby="ginko">
           <h2 id="ginko" className={H2}>申し込んだ3つの銀行</h2>

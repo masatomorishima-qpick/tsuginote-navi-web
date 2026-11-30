@@ -29,7 +29,7 @@ export function GET() {
 ## 暮らしの整理
 
 - [暮らしの整理（ガイド一覧）](${SITE_URL}/guide): デジタルの整理、パスワード・認証の管理、家族との情報共有、保険・お金の管理の解説記事。
-- [保険契約の一覧表をエクセルで作る方法](${SITE_URL}/guide/shisan-kanri/hoken-ichiran-excel): 無料テンプレート付き。
+- [保険一覧表のテンプレート（エクセル・無料）：保険契約の一覧表の作り方と書く項目](${SITE_URL}/guide/shisan-kanri/hoken-ichiran-excel): 無料テンプレート付き。
 - [保険の比較表](${SITE_URL}/guide/shisan-kanri/hoken-hikaku-excel): いまの保険と見直し案を並べ、払う総額（月の保険料×12×年数）と差を自動で計算するエクセル。
 - [生命保険の見直しチェックリスト](${SITE_URL}/guide/shisan-kanri/hoken-minaoshi-checklist): 見直しの節目、保険証券で確かめる6項目、契約した日から次の更新の目安を出す道具。
 - [子どもが生まれたときの保険の見直しチェックリスト](${SITE_URL}/guide/shisan-kanri/hoken-minaoshi-shussan): 受取人・死亡保障の額・教育の備えなど8つの点と、子の生年月日から遺族基礎年金（令和8年度 年847,300円＋子の加算）の年額と合計の目安を出す計算。

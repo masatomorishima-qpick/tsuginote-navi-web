@@ -91,7 +91,7 @@ const latestArticles = [
   {
     href: '/guide/shisan-kanri/hoken-ichiran-excel',
     category: '資産・お金の管理',
-    title: '保険契約の一覧表をエクセルで作る方法｜無料テンプレート付き・書く項目はこれだけ',
+    title: '保険一覧表のテンプレート（エクセル・無料）｜保険契約の一覧表の作り方と書く項目',
     date: '2026-06-06',
   },
   {
@@ -238,7 +238,7 @@ const categories = [
     articles: [
       {
         href: '/guide/shisan-kanri/hoken-ichiran-excel',
-        title: '保険契約の一覧表をエクセルで作る方法｜無料テンプレート付き',
+        title: '保険一覧表のテンプレート（エクセル・無料）',
       },
       {
         href: '/guide/shisan-kanri/hoken-hikaku-excel',

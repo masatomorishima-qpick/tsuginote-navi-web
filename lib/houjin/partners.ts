@@ -27,7 +27,7 @@ export type HoujinPartner = {
   /** 表示計測（1×1の画像）。広告リンクと一緒に置く */
   beacon: string;
   /** 結論の下の小さな箱（HoujinExitMini）。公式の事実と運営の実体験だけ */
-  mini?: { title: string; fit: string; chips: string[]; unfit: string };
+  mini?: { title: string; sub: string; fit: string; chips: string[]; unfit: string };
   asp: 'a8';
   programId: string;
   reward: number;
@@ -35,7 +35,7 @@ export type HoujinPartner = {
 
 export const HOUJIN_PARTNERS: Record<HoujinPartnerKey, HoujinPartner> = {
   raksulBank: {
-    key: 'raksulBank', name: 'ラクスルバンク', cta: 'ラクスルバンクの申込の案内を見る',
+    key: 'raksulBank', name: 'ラクスルバンク', cta: 'ラクスルバンクの公式サイトを見る',
     // ラクスルバンク公式（raksulbank.com「月額利用料 0円」「銀行担当者とのWeb面談は不要」「事業内容確認必要書類は1点から」）、
     // GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」（2026/6/24 現在、振込1件119円）。2026-11-30 確認。
     points: ['月額利用料は0円', '他の銀行あての振込は1件119円（税込）', '銀行の担当者との面談はなく、事業の書類は1点から'],
@@ -44,10 +44,12 @@ export const HOUJIN_PARTNERS: Record<HoujinPartnerKey, HoujinPartner> = {
     beacon: 'https://www16.a8.net/0.gif?a8mat=4BGMKC+4W8CM2+5VV8+5YRHE',
     asp: 'a8', programId: 's00000027458001', reward: 10000,
     mini: {
-      title: '設立直後の会社が申し込める、もう1つの窓口',
+      // 公式「すぐに決済口座が必要な新規設立法人のみなさまにおすすめ」「銀行担当者とのWeb面談は不要」「事業内容確認必要書類は1点から」
+      title: '設立したばかりの会社向けの法人口座',
+      sub: 'ラクスルバンク（口座はGMOあおぞらネット銀行のラクスルバンク支店）',
       fit: 'GMOあおぞらネット銀行にまだ申し込んでいない会社',
-      chips: ['月額利用料0円', '面談なし', '事業の書類は1点から'],
-      unfit: 'GMOあおぞらネット銀行で落ちたことがある会社。審査は同じ銀行です（私たちもそこで落ちました）',
+      chips: ['月額利用料0円', '銀行との面談は不要', '事業内容を確かめる書類は1点から'],
+      unfit: 'GMOあおぞらネット銀行で落ちたあと、思い当たる点を直していない会社。審査はGMOあおぞらネット銀行が行います（私たちはそこで落ちました）',
     },
   },
   finswerBank: {

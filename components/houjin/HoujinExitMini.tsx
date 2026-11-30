@@ -29,7 +29,10 @@ export default function HoujinExitMini({ lpId, partner }: { lpId: string; partne
   };
   return (
     <div className="relative -mt-8 flex flex-col gap-3 rounded-2xl border border-orange-200 bg-orange-50/60 px-4 py-4">
-      <p className="text-[15px] font-black leading-snug text-slate-900">{m.title}</p>
+      <div className="flex flex-col gap-0.5">
+        <p className="text-[15px] font-black leading-snug text-slate-900">{m.title}</p>
+        <p className="text-[12px] text-slate-600">{m.sub}</p>
+      </div>
       <ul className="flex flex-wrap gap-1.5" aria-label={`${p.name}の特徴`}>
         {m.chips.map((c) => (
           <li key={c} className="rounded-full bg-white px-2.5 py-1 text-[12px] font-bold text-orange-700 ring-1 ring-orange-200">{c}</li>
@@ -54,7 +57,7 @@ export default function HoujinExitMini({ lpId, partner }: { lpId: string; partne
       >
         {p.cta} <ArrowRight size={18} aria-hidden="true" />
       </a>
-      <p className="text-center text-[11px] text-slate-500">{p.name}・GMOあおぞらネット銀行の公式の記載（{p.checkedAt} 確認）</p>
+      <p className="text-center text-[11px] text-slate-500">{p.name}のサイトに移動します（記載は{p.name}・GMOあおぞらネット銀行の公式の情報、{p.checkedAt} 確認）</p>
       {/* 表示計測（1×1の画像）。広告リンクと一緒に置く決まり。 */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {p.beacon && <img src={p.beacon} width={1} height={1} alt="" className="absolute h-px w-px opacity-0" />}

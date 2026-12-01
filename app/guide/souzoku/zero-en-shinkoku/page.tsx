@@ -20,8 +20,8 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  */
 const LP_ID = 'guide-souzoku-zero-en-shinkoku';
 const PATH = '/guide/souzoku/zero-en-shinkoku';
-const TITLE = '相続税の0円申告の書き方｜要るかの判定と作る表・書類の一覧（無料）';
-const DESCRIPTION = '配偶者の税額の軽減や小規模宅地等の特例で相続税が0円になっても、特例を使う前の遺産が基礎控除を超えるなら申告が要ります。遺産額と相続人の数を入れると要るかを判定し、作る表・付ける書類・期限の日付まで出します。';
+const TITLE = '相続税が0円でも申告は必要？要る・要らないの判定と0円申告の書き方（無料の表つき）';
+const DESCRIPTION = '相続税が0円でも申告が要る人・要らない人を、遺産額と相続人の数で判定。配偶者の税額の軽減や小規模宅地等の特例で相続税が0円になっても、特例を使う前の遺産が基礎控除を超えるなら申告が要ります。遺産額と相続人の数を入れると要るかを判定し、作る表・付ける書類・期限の日付まで出します。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -49,7 +49,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-17" path={PATH} eyebrow="相続税の申告"
+        lpId={LP_ID} version="v2-2026-12-01" path={PATH} eyebrow="相続税の申告"
         title={<>相続税の0円申告の書き方<br /><span className="text-orange-600">特例で0円でも、基礎控除を超えたら申告</span></>}
         download={
           <div className="flex flex-col gap-3">

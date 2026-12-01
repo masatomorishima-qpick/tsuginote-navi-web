@@ -17,11 +17,13 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  *   上位に欠けている点：①受け取った人ごとの非課税と課税の額を出す道具がない ②弔慰金の多すぎる分を退職金に足す計算がない
  *   ③死亡保険金と別の枠であることを示したのは1件だけ ④エクセル・印刷用がない ⑤国税庁の例（放棄した長女の分）で答え合わせしたものがない。
  * 出口：相続アシスト（申告をまとめて代行）。
+ * 2026-12-02 題名と説明文だけ変更（v2-2026-12-02）：公開から表示が28日で2回。12/2 の Google「死亡退職金 非課税」の上位8件は
+ *   題名の主が「死亡退職金に相続税はかかる？」「非課税枠」の問いの形（国税庁・税理士法人など）。判定 12/16：表示 週10。
  */
 const LP_ID = 'guide-souzoku-taishokukin';
 const PATH = '/guide/souzoku/shibou-taishokukin-hikazei';
-const TITLE = '死亡退職金の非課税の計算｜受け取った人ごとに自動計算・弔慰金も（無料・エクセル）';
-const DESCRIPTION = '死亡退職金の相続税の非課税は「500万円×法定相続人の数」で、死亡保険金とは別の枠。受け取った人ごとの非課税と課税の額、弔慰金のうち退職金に足す額を計算できます。相続を放棄した人の扱いは国税庁の例で答え合わせ済み。無料のエクセル付き。';
+const TITLE = '死亡退職金に相続税はかかる？非課税枠「500万円×法定相続人」の計算（受取人ごと・弔慰金も・無料）';
+const DESCRIPTION = '死亡退職金にも相続税はかかりますが、「500万円×法定相続人の数」までは非課税で、死亡保険金とは別の枠です。受け取った人ごとの非課税と課税の額、弔慰金のうち退職金に足す額を計算できます。相続を放棄した人の扱いは国税庁の例で答え合わせ済み。無料のエクセル付き。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -50,7 +52,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-17" path={PATH} eyebrow="相続税の非課税"
+        lpId={LP_ID} version="v2-2026-12-02" path={PATH} eyebrow="相続税の非課税"
         title={<>死亡退職金の非課税の計算<br /><span className="text-orange-600">500万円×法定相続人の数</span></>}
         download={
           <div className="flex flex-col gap-3">

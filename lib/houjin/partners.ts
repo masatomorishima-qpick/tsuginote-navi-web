@@ -39,7 +39,7 @@ export const HOUJIN_PARTNERS: Record<HoujinPartnerKey, HoujinPartner> = {
     // ラクスルバンク公式（raksulbank.com「月額利用料 0円」「銀行担当者とのWeb面談は不要」「事業内容確認必要書類は1点から」）、
     // GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」（2026/6/24 現在、振込1件119円）。2026-11-30 確認。
     points: ['月額利用料は0円', '他の銀行あての振込は1件119円（税込）', '銀行の担当者との面談はなく、事業の書類は1点から'],
-    checkedAt: '2026年11月30日',
+    checkedAt: '2026年11月30日・12月3日',
     href: 'https://px.a8.net/svt/ejp?a8mat=4BGMKC+4W8CM2+5VV8+5YRHE',
     beacon: 'https://www16.a8.net/0.gif?a8mat=4BGMKC+4W8CM2+5VV8+5YRHE',
     asp: 'a8', programId: 's00000027458001', reward: 10000,

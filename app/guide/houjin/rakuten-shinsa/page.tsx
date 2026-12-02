@@ -150,7 +150,7 @@ export default function Page() {
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>私たちは楽天銀行には申し込んでいません。このページの楽天銀行の案内は、公式の記載だけをもとにしています。</span></p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" compare={{ bank: '楽天銀行', days: '書類と申込書が届いてから開設まで通常2週間ほど' }} />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" compare={{ bank: '楽天銀行', days: '開設まで通常2週間ほど（書類が届いてから。大型連休・年末年始を除く）' }} />}
 
         <section className={SECTION} aria-labelledby="hissu">
           <h2 id="hissu" className={H2}>必ず出す書類</h2>

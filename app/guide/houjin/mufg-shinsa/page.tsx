@@ -148,7 +148,7 @@ export default function Page() {
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-600"><Info size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>私たちは三菱UFJ銀行には申し込んでいません。このページの三菱UFJ銀行の案内は、公式の記載だけをもとにしています。</span></p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" compare={{ bank: '三菱UFJ銀行', days: 'ウェブの申込から開設まで1か月〜1か月半' }} />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" compare={{ bank: '三菱UFJ銀行', days: '開設まで1か月〜1か月半（ウェブの申込）' }} />}
 
         <section className={SECTION} aria-labelledby="kikareru">
           <h2 id="kikareru" className={H2}>審査の中で聞かれる3つ</h2>

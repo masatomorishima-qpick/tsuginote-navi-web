@@ -27,7 +27,7 @@ export type HoujinPartner = {
   /** 表示計測（1×1の画像）。広告リンクと一緒に置く */
   beacon: string;
   /** 結論の下の小さな箱（HoujinExitMini）。公式の事実と運営の実体験だけ */
-  mini?: { title: string; sub: string; fit: string; chips: string[]; unfit: string; speed: string };
+  mini?: { title: string; sub: string; fit: string; chips: string[]; unfit: string; speed: string; speedNote: string };
   asp: 'a8';
   programId: string;
   reward: number;
@@ -52,7 +52,8 @@ export const HOUJIN_PARTNERS: Record<HoujinPartnerKey, HoujinPartner> = {
       unfit: 'GMOあおぞらネット銀行で落ちたあと、思い当たる点を直していない会社。審査はGMOあおぞらネット銀行が行います（私たちはそこで落ちました）',
       // ラクスルバンク よくある質問30「最短当日での口座開設には、代表者と取引責任者が同一であり、スマートフォンを使用して『マイナンバーカード読取』または『自撮り動画（セルフィー）』による本人確認を行うことが必須条件」、
       // よくある質問33「口座開設の審査は通常1週間程度で完了します」（どちらも 2026-12-03 確認）
-      speed: '開設まで最短当日（代表者が自分で、スマートフォンで本人確認する場合）。審査は通常1週間ほど',
+      speed: '審査は通常1週間ほど。条件がそろえば、最短で申込の当日に開設',
+      speedNote: '最短当日の条件：代表者が取引の責任者も兼ね、スマートフォンでマイナンバーカードを読み取るか、自分の動画を撮って本人確認する。審査の状況や銀行の休業日によっては時間がかかります。',
     },
   },
   finswerBank: {

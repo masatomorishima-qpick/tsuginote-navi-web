@@ -11,7 +11,7 @@ import { HOUJIN_PARTNERS, type HoujinPartnerKey } from '@/lib/houjin/partners';
  * 合う会社・合わない会社を上下に並べ、押す理由（公式の事実）と、押さないほうがよい人を同時に示す。
  * 記録は position="top"。
  */
-/** compare：そのページの銀行の公式の日数（例 { bank: '三菱UFJ銀行', days: '申込から開設まで1か月〜1か月半' }）。並べて見せる */
+/** compare：そのページの銀行の公式の開設までの日数（例 { bank: '三菱UFJ銀行', days: '開設まで1か月〜1か月半（ウェブの申込）' }）。並べて見せる */
 export default function HoujinExitMini({ lpId, partner, compare }: { lpId: string; partner: HoujinPartnerKey; compare?: { bank: string; days: string } }) {
   const p = HOUJIN_PARTNERS[partner];
   if (!p.href || !p.mini) return null;
@@ -45,6 +45,7 @@ export default function HoujinExitMini({ lpId, partner, compare }: { lpId: strin
           <Clock size={15} className="mt-0.5 shrink-0 text-orange-600" aria-hidden="true" />
           <span><span className="font-bold">{p.name}：</span>{m.speed}</span>
         </p>
+        <p className="pl-[23px] text-[11px] leading-relaxed text-slate-500">{m.speedNote}</p>
       </div>
       <ul className="flex flex-wrap gap-1.5" aria-label={`${p.name}の特徴`}>
         {m.chips.map((c) => (

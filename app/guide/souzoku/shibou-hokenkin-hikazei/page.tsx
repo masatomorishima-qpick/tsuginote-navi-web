@@ -17,11 +17,13 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  *   ③確認表（エクセル・PDF）がない ④確認日つきの出典がない。
  * 出口：相続アシスト（申告をまとめて代行）。
  * 数字の元：国税庁 No.4114・No.1750・No.4108（令和8年4月1日現在法令等）。
+ * 2026-12-03 題名と説明文だけ変更（v2-2026-12-03）：登録済みなのに 11/24〜11/30 の表示0。12/3 の Google「死亡保険金 非課税」の上位9件は
+ *   題名の主が「非課税枠とは」「相続税がかかる場合」の問いの形、他の人の質問に「いくらまで非課税ですか」。判定 12/17：表示 週10。
  */
 const LP_ID = 'guide-souzoku-hokenkin-hikazei';
 const PATH = '/guide/souzoku/shibou-hokenkin-hikazei';
-const TITLE = '死亡保険金の相続税の非課税｜受取人ごとの額を自動計算（500万円×相続人の数）';
-const DESCRIPTION = '死亡保険金の相続税の非課税は「500万円×法定相続人の数」。相続人の人数と受け取った金額を入れると、受取人ごとの非課税の額と相続税の対象になる額が出ます。養子・相続放棄の数え方、税の種類の見分け方も。無料のエクセル付き。';
+const TITLE = '死亡保険金はいくらまで非課税？非課税枠「500万円×法定相続人」と受取人ごとの自動計算（無料・エクセル）';
+const DESCRIPTION = '死亡保険金の相続税の非課税枠は「500万円×法定相続人の数」で、相続人が3人なら1,500万円まで。人数と受け取った金額を入れると、受取人ごとの非課税の額と相続税の対象になる額が出ます。養子・相続放棄の数え方、相続税でなく所得税・贈与税になる形の見分け方も。無料のエクセル付き。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -51,7 +53,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-11" path={PATH} eyebrow="死亡保険金と相続税"
+        lpId={LP_ID} version="v2-2026-12-03" path={PATH} eyebrow="死亡保険金と相続税"
         title={<>死亡保険金の相続税<br /><span className="text-orange-600">非課税の計算</span></>}
         download={
           <div className="flex flex-col gap-3">

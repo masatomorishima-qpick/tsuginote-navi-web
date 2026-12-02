@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, Check, Clock, X } from 'lucide-react';
 import { sendGAEvent } from '@next/third-parties/google';
 import { trackEvent } from '@/lib/trackEvent';
 import { HOUJIN_PARTNERS, type HoujinPartnerKey } from '@/lib/houjin/partners';
@@ -11,7 +11,8 @@ import { HOUJIN_PARTNERS, type HoujinPartnerKey } from '@/lib/houjin/partners';
  * 合う会社・合わない会社を上下に並べ、押す理由（公式の事実）と、押さないほうがよい人を同時に示す。
  * 記録は position="top"。
  */
-export default function HoujinExitMini({ lpId, partner }: { lpId: string; partner: HoujinPartnerKey }) {
+/** compare：そのページの銀行の公式の日数（例 { bank: '三菱UFJ銀行', days: '申込から開設まで1か月〜1か月半' }）。並べて見せる */
+export default function HoujinExitMini({ lpId, partner, compare }: { lpId: string; partner: HoujinPartnerKey; compare?: { bank: string; days: string } }) {
   const p = HOUJIN_PARTNERS[partner];
   if (!p.href || !p.mini) return null;
   const m = p.mini;
@@ -32,6 +33,18 @@ export default function HoujinExitMini({ lpId, partner }: { lpId: string; partne
       <div className="flex flex-col gap-0.5">
         <p className="text-[15px] font-black leading-snug text-slate-900">{m.title}</p>
         <p className="text-[12px] text-slate-600">{m.sub}</p>
+      </div>
+      <div className="flex flex-col gap-1 rounded-xl bg-white px-3 py-2.5 ring-1 ring-orange-200">
+        {compare && (
+          <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-500">
+            <Clock size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
+            <span><span className="font-bold">{compare.bank}：</span>{compare.days}</span>
+          </p>
+        )}
+        <p className="flex items-start gap-2 text-[13px] leading-relaxed text-slate-900">
+          <Clock size={15} className="mt-0.5 shrink-0 text-orange-600" aria-hidden="true" />
+          <span><span className="font-bold">{p.name}：</span>{m.speed}</span>
+        </p>
       </div>
       <ul className="flex flex-wrap gap-1.5" aria-label={`${p.name}の特徴`}>
         {m.chips.map((c) => (

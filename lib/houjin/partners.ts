@@ -27,7 +27,7 @@ export type HoujinPartner = {
   /** 表示計測（1×1の画像）。広告リンクと一緒に置く */
   beacon: string;
   /** 結論の下の小さな箱（HoujinExitMini）。公式の事実と運営の実体験だけ */
-  mini?: { title: string; sub: string; fit: string; chips: string[]; unfit: string };
+  mini?: { title: string; sub: string; fit: string; chips: string[]; unfit: string; speed: string };
   asp: 'a8';
   programId: string;
   reward: number;
@@ -50,6 +50,8 @@ export const HOUJIN_PARTNERS: Record<HoujinPartnerKey, HoujinPartner> = {
       fit: 'GMOあおぞらネット銀行にまだ申し込んでいない会社',
       chips: ['月額利用料0円', '銀行との面談は不要', '事業内容を確かめる書類は1点から'],
       unfit: 'GMOあおぞらネット銀行で落ちたあと、思い当たる点を直していない会社。審査はGMOあおぞらネット銀行が行います（私たちはそこで落ちました）',
+      // ラクスルバンク よくある質問33「口座開設の審査は通常1週間程度で完了します」「平日14時までにお申し込みいただいたお客様は原則、GMOあおぞらネット銀行が当日中に審査を行います」（2026-12-03 確認）
+      speed: '審査は通常1週間ほど。平日14時までの申込は、原則その日のうちに審査',
     },
   },
   finswerBank: {

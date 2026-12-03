@@ -25,8 +25,9 @@ const CHECKED = '2026/11/16';
 // 2026-11-18 題名を「審査」に寄せた。「ラクスルバンク 審査」で公開2日で8位（11/18 確認）、上位は公式のよくある質問と比較ブログ。
 // 「ラクスルバンク」は月880回（前年比 +127%）。審査の必要書類（公式 FAQ 1293）を足し、申込ボタンを審査の節のすぐ下へ移した。
 // 検索の数字がまだ出ていない（11/16 公開・11/17 登録）ため、14日あける決まりの例外として題名と位置を同時に変えた。判定 12/16。
-const TITLE = 'ラクスルバンクの審査｜日数・必要書類と、審査するGMOあおぞらネット銀行に設立直後に落ちた実例';
-const DESCRIPTION = 'ラクスルバンクの審査はGMOあおぞらネット銀行が行い、通常1週間ほど。必要書類は本人確認書類と事業内容の確認書類の2種類で、設立直後は事業計画書も出せます。手数料・申し込める会社と、運営会社がGMOあおぞらネット銀行に直接申し込んで落ちた実例も。';
+// 2026-12-03 「ラクスルバンク 評判」月30（上位に比べた記事がない）・「ラクスルバンク」月880。申込の一歩手前の人が気にする注意点（デメリット）を公式の商品概要説明書から足し、題名に入れた。
+const TITLE = 'ラクスルバンクの審査とデメリット｜日数・必要書類・注意点と、審査するGMOあおぞらネット銀行に落ちた実例';
+const DESCRIPTION = 'ラクスルバンクの審査はGMOあおぞらネット銀行が行い、通常1週間ほど。必要書類は本人確認書類と事業内容の確認書類の2種類で、設立直後は事業計画書も出せます。通帳が出ない・やめると口座も解約になるなどの注意点を公式の記載から。運営会社がGMOあおぞらネット銀行に直接申し込んで落ちた実例も。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -43,6 +44,7 @@ const S = {
   faq54: { name: 'ラクスルバンク よくあるご質問「口座開設の審査基準や、申込が却下される主な理由は何ですか？」', url: 'https://support.raksulbank.com/faq/show/54?site_domain=default' },
   faq1293: { name: 'ラクスルバンク よくあるご質問「口座開設の際、必要書類は何を提出すればいいですか。」', url: 'https://support.raksulbank.com/faq/show/1293?site_domain=default' },
   gmo: { name: 'GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」', url: 'https://gmo-aozora.com/provision/pdf/raksul_260816.pdf' },
+  overview: { name: 'GMOあおぞらネット銀行「ラクスルバンク支店口座 商品概要説明書」（2026年8月17日現在）', url: 'https://gmo-aozora.com/provision/pdf/overview-raksul.pdf' },
 } as const;
 type K = keyof typeof S;
 
@@ -59,7 +61,16 @@ const NAGARE = [
   { h: 'アプリにログインして使い始める', s: 'ラクスルのアカウントでログイン' },
 ];
 
+// 商品概要説明書（2026年8月17日現在）の記載。2026-12-03 確認。
+const CHUUI = [
+  { h: '通帳は出ない', s: '残高と明細はインターネットバンキングで見る' },
+  { h: 'ラクスルバンクをやめると、口座も解約', s: '口座だけを続けて使うことはできない' },
+  { h: 'GMOあおぞらネット銀行のキャッシュバックは対象外', s: '銀行が行うキャッシュバックは適用されない' },
+  { h: '支店のサービスが終わると、支店名が変わる', s: '取引先に伝えている振込先の支店名も変わる' },
+];
+
 const FAQS = [
+  { q: 'ラクスルバンクのデメリットは何ですか？', a: '公式の商品概要説明書では、通帳が出ないこと、ラクスルバンクをやめると口座も解約になること、GMOあおぞらネット銀行のキャッシュバックの対象外であることが書かれています。審査はGMOあおぞらネット銀行が行うため、同じ銀行で落ちたことがある会社は、思い当たる点を直してから申し込みます。' },
   { q: 'ラクスルバンクに個人事業主は申し込めますか？', a: '申し込めません。申し込めるのは法人（非課税法人を含む）で、ラクスルのアカウント登録も必要です。' },
   { q: 'ラクスルバンクの審査は何日かかりますか？', a: '通常1週間ほどです。平日14時までの申込は、原則としてGMOあおぞらネット銀行がその日のうちに審査します。土日祝日や申込が多いときは、当日に開設できないことがあります。' },
   { q: 'ラクスルバンクの審査に必要な書類は何ですか？', a: '取引責任者の本人確認書類と、事業内容の確認書類（1点以上）の2種類です。取引の書類や契約書がない設立直後の会社は、代表者が署名・捺印した事業計画書も出せます。' },
@@ -79,7 +90,7 @@ const SRC = 'text-[11px] leading-relaxed text-slate-500';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', author: KAKITE_LD, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', datePublished: '2026-11-16T19:00:00+09:00', dateModified: '2026-11-18T23:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PATH}`, about: { '@type': 'Service', name: 'ラクスルバンク', provider: { '@type': 'Organization', name: 'ラクスルバンク株式会社' } }, mentions: [{ '@type': 'BankOrCreditUnion', name: 'GMOあおぞらネット銀行' }] },
+    { '@type': 'Article', author: KAKITE_LD, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', datePublished: '2026-11-16T19:00:00+09:00', dateModified: '2026-12-03T22:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PATH}`, about: { '@type': 'Service', name: 'ラクスルバンク', provider: { '@type': 'Organization', name: 'ラクスルバンク株式会社' } }, mentions: [{ '@type': 'BankOrCreditUnion', name: 'GMOあおぞらネット銀行' }] },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: '法人成り', item: `${SITE_URL}/guide/houjin` },
@@ -95,7 +106,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v4-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v5-2026-12-03" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -113,7 +124,7 @@ export default function Page() {
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-bold text-sky-700">法人口座</p>
-            <h1 id="top" className="text-[28px] font-black leading-tight text-slate-900">ラクスルバンク<br /><span className="text-[22px] text-orange-600">審査の日数と必要書類</span></h1>
+            <h1 id="top" className="text-[28px] font-black leading-tight text-slate-900">ラクスルバンク<br /><span className="text-[22px] text-orange-600">審査の日数・必要書類とデメリット</span></h1>
             <KakiteLine />
           </div>
           <ul className="grid grid-cols-2 gap-2">
@@ -220,6 +231,19 @@ export default function Page() {
           <p className={SRC}>出典：{src(['top', 'faq55', 'gmo'])}（{CHECKED} 確認）</p>
         </section>
 
+        <section className="flex flex-col gap-4" aria-labelledby="chuui">
+          <h2 id="chuui" className={H2}>デメリット・注意点</h2>
+          <ul className="grid gap-2">
+            {CHUUI.map((c) => (
+              <li key={c.h} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
+                <Info size={20} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />
+                <span className="flex flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">{c.h}</span><span className="text-[12px] text-slate-600">{c.s}</span></span>
+              </li>
+            ))}
+          </ul>
+          <p className={SRC}>出典：{src(['overview'])}（2026/12/03 確認）</p>
+        </section>
+
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">
           <h2 id="faq" className={`${H2} mb-2`}>よくある質問</h2>
@@ -242,7 +266,7 @@ export default function Page() {
 
         <KakiteNote />
         <p className="text-[11px] leading-relaxed text-slate-400">
-          手数料・申込の条件はラクスルバンクとGMOあおぞらネット銀行の公式の記載（2026年11月16日 確認）です。変わることがあるため、申し込む前に公式で確かめてください。最終更新：2026年11月16日
+          手数料・申込の条件・注意点はラクスルバンクとGMOあおぞらネット銀行の公式の記載（2026年11月16日・12月3日 確認）です。変わることがあるため、申し込む前に公式で確かめてください。最終更新：2026年12月3日
         </p>
       </main>
       <LpFooter />

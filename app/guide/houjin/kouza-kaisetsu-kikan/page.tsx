@@ -256,7 +256,7 @@ export default function Page() {
           </Link>
           <Link href="/guide/houjin/kouza-sokujitsu" className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 hover:ring-slate-300">
             <Clock size={22} className="shrink-0 text-sky-700" aria-hidden="true" />
-            <span className="flex flex-1 flex-col"><span className="text-[15px] font-black text-slate-900">即日・最短で作れる銀行と条件</span><span className="text-[12px] text-slate-600">8つの銀行の公式の記載</span></span>
+            <span className="flex flex-1 flex-col"><span className="text-[15px] font-black text-slate-900">即日・最短で作れる銀行と条件</span><span className="text-[12px] text-slate-600">銀行ごとの公式の記載</span></span>
             <ArrowRight size={18} className="text-sky-700" aria-hidden="true" />
           </Link>
         </section>

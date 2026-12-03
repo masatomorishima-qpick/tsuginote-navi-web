@@ -26,8 +26,8 @@ import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 const LP_ID = 'guide-houjin-sokujitsu';
 const PATH = '/guide/houjin/kouza-sokujitsu';
 const CHECKED = '2026/12/03';
-const TITLE = '法人口座を即日・最短で作れる銀行と条件｜設立19日で開設した実例つき';
-const DESCRIPTION = '法人口座を即日・最短で作れる銀行を、各銀行の公式の記載で並べました。最短即日は、代表者と取引責任者が同じ・スマートフォンでの本人確認など条件つき。GMOあおぞらネット銀行は2026年12月13日から本人確認の方法が変わります。設立直後の合同会社が3つの銀行に申し込み、19日で開設した実例と、最短を崩した3つのことも。';
+const TITLE = '法人口座を即日・最短で作れる銀行と条件｜設立19日で審査に通った実例つき';
+const DESCRIPTION = '法人口座を即日・最短で作れる銀行を、各銀行の公式の記載で並べました。最短即日は、代表者と取引責任者が同じ・スマートフォンでの本人確認など条件つき。GMOあおぞらネット銀行は2026年12月13日から本人確認の方法が変わります。設立直後の合同会社が3つの銀行に申し込み、設立19日で審査に通った実例と、申込でつまずいた3つのことも。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -44,7 +44,8 @@ const S = {
   paypay: { name: 'PayPay銀行「法人口座開設のお申し込み」', url: 'https://www.paypay-bank.co.jp/business/account/apply.html' },
   docomo: { name: 'ドコモSMTBネット銀行「法人のお客さま」', url: 'https://www.netbk.co.jp/contents/hojin/' },
   trunk: { name: '三井住友銀行「Trunk（トランク）で法人口座を開設」', url: 'https://www.smbc.co.jp/hojin/kouza/column/banking/trunk-corporate-account.html' },
-  mizuho: { name: 'みずほ銀行「法人口座開設」', url: 'https://www.mizuhobank.co.jp/corporate/account/ac_open/' },
+  mizuho: { name: 'みずほ銀行「法人口座開設（UPSIDER BANK by MIZUHO）」', url: 'https://www.mizuhobank.co.jp/corporate/account/index.html' },
+  gmoTokuyaku: { name: 'GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」', url: 'https://gmo-aozora.com/provision/pdf/raksul_260816.pdf' },
   mufg: { name: '三菱UFJ銀行「WEBでの法人口座のお申し込みにあたって」', url: 'https://www.bk.mufg.jp/houjin/kouza_kaisetu/flow.html' },
   yucho: { name: 'ゆうちょ銀行「法人のお客さまの口座開設」', url: 'https://www.jp-bank.japanpost.jp/kaisetu/kat_hojin.html' },
 } as const;
@@ -52,12 +53,12 @@ type K = keyof typeof S;
 
 /** 公式の記載（12/3 確認）。fast=最短の言い方、cond=条件、usual=通常の日数（記載がなければ空） */
 const GINKO: { bank: string; fast: string; cond: string; usual: string; src: K[]; href?: string }[] = [
-  { bank: 'GMOあおぞらネット銀行', fast: '最短即日', cond: '代表者と取引責任者が同じ人のときだけ。銀行の休業日の申込は当日の開設なし', usual: '', src: ['gmo'], href: '/guide/houjin/gmo-aozora-shinsa' },
-  { bank: 'ラクスルバンク', fast: '最短当日', cond: '代表者と取引責任者が同じ人で、スマートフォンでマイナンバーカードを読み取るか、自分の動画を撮って本人確認', usual: '審査は通常1週間ほど', src: ['raksul30', 'raksul33'], href: '/guide/houjin/raksulbank' },
+  { bank: 'GMOあおぞらネット銀行', fast: '最短即日', cond: '代表者と取引責任者が同じ人で、マイナンバーカードの読み取りか自撮り動画で本人確認（自撮り動画は12/12まで）。銀行の休業日の申込は当日の開設なし', usual: '', src: ['gmo'], href: '/guide/houjin/gmo-aozora-shinsa' },
+  { bank: 'ラクスルバンク（GMOあおぞらネット銀行の支店）', fast: '最短当日', cond: '代表者と取引責任者が同じ人で、スマートフォンでマイナンバーカードを読み取るか、自分の動画を撮って本人確認。平日14時までの申込は原則その日に審査', usual: '審査は通常1週間ほど', src: ['raksul30', 'raksul33', 'gmoTokuyaku'], href: '/guide/houjin/raksulbank' },
   { bank: 'PayPay銀行', fast: '最短当日', cond: '取引担当者の本人確認（顔の撮影、または転送不要郵便の受け取り）が要る', usual: '', src: ['paypay'], href: '/guide/houjin/paypay-houjin-kouza' },
   { bank: 'ドコモSMTBネット銀行', fast: '最短翌日', cond: '代表者の運転免許証と顔写真をスマートフォンで撮影', usual: '郵送は書類が届いてから2〜3週間ほど', src: ['docomo'], href: '/guide/houjin/docomo-smtb-shinsa' },
   { bank: '三井住友銀行（Trunk）', fast: '最短即日', cond: '三井住友銀行で初めて法人口座を作る法人。ウェブでの面談あり', usual: '', src: ['trunk'], href: '/guide/houjin/smbc-shinsa' },
-  { bank: 'みずほ銀行', fast: '最短即日', cond: '申込の曜日・時間帯・提出書類・審査の状況で、日数に幅がある', usual: '', src: ['mizuho'], href: '/guide/houjin/mizuho-shinsa' },
+  { bank: 'みずほ銀行', fast: '最短即日', cond: 'ウェブでの面談あり。申込の曜日・時間帯・提出書類・審査の状況で、日数に幅がある', usual: '', src: ['mizuho'], href: '/guide/houjin/mizuho-shinsa' },
   { bank: '三菱UFJ銀行', fast: '', cond: '', usual: 'ウェブの申込から開設まで1か月〜1か月半', src: ['mufg'], href: '/guide/houjin/mufg-shinsa' },
   { bank: 'ゆうちょ銀行', fast: '', cond: '3月〜6月は2か月ほどかかる場合あり', usual: '審査に1か月ほど', src: ['yucho'], href: '/guide/houjin/yucho-shinsa' },
 ];
@@ -69,7 +70,7 @@ const KEIKA = [
   { d: '11/10', t: 'GMOあおぞらネット銀行から見合わせのメール', tone: 'ng' },
   { d: '11/12', t: 'ドコモSMTBネット銀行とPayPay銀行に同じ日に申込', tone: 'base' },
   { d: '11/13', t: 'PayPay銀行：法人の住所が登記と違い止まる → 申し込み直し', tone: 'ng' },
-  { d: '11/16', t: 'ドコモSMTBは見合わせ、PayPay銀行は通過（設立から19日）', tone: 'ok' },
+  { d: '11/16', t: 'ドコモSMTBは見合わせ、PayPay銀行は審査に通る（設立から19日）', tone: 'ok' },
 ] as const;
 
 const KUZUSHITA = [
@@ -79,15 +80,15 @@ const KUZUSHITA = [
 ] as const;
 
 const HAYAKU = [
-  { h: '最短の条件に合う本人確認を用意する', s: 'マイナンバーカード、代表者と取引責任者が同じ人、平日の早い時間の申込' },
+  { h: '最短の条件に合う本人確認を用意する', s: 'マイナンバーカード、代表者と取引責任者が同じ人。ラクスルバンクは平日14時までの申込' },
   { h: '社名と住所を登記のとおりに入れる', s: '履歴事項全部証明書を見ながら、英字・記号まで一字ずつ' },
   { h: '2つ以上の銀行に同時に申し込む', s: '1つの結果を待つと、落ちたときにその日数がまるごと延びる' },
 ] as const;
 
 const FAQS = [
-  { q: '法人口座を即日で作れる銀行はどこですか？', a: '公式に最短即日・最短当日と書いているのは、GMOあおぞらネット銀行・ラクスルバンク・PayPay銀行・三井住友銀行（Trunk）・みずほ銀行です（2026年12月3日 確認）。ドコモSMTBネット銀行は最短翌日です。どれも条件つきで、審査に通った場合の最短です。' },
-  { q: '法人口座を即日で作るための条件は何ですか？', a: '銀行によって違います。GMOあおぞらネット銀行は代表者と取引責任者が同じ人のときだけ、ラクスルバンクはそれに加えてスマートフォンでの本人確認（マイナンバーカードの読み取りか自分の動画）が条件です。銀行の休業日の申込や、審査の状況によっては当日になりません。' },
-  { q: '設立したばかりの会社でも、即日で作れますか？', a: '公式の最短即日は、審査に通った場合の最短で、通るとは限りません。私たちは2026年10月28日に設立し、3つの銀行に申し込んで2つ落ち、PayPay銀行で開設できたのは設立から19日後でした。' },
+  { q: '法人口座を即日で作れる銀行はどこですか？', a: '公式に最短即日・最短当日と書いているのは、GMOあおぞらネット銀行（とその支店のラクスルバンク）・PayPay銀行・三井住友銀行（Trunk）・みずほ銀行です（2026年12月3日 確認）。ドコモSMTBネット銀行は最短翌日です。どれも条件つきで、審査に通った場合の最短です。' },
+  { q: '法人口座を即日で作るための条件は何ですか？', a: '銀行によって違います。GMOあおぞらネット銀行とラクスルバンクは、代表者と取引責任者が同じ人で、マイナンバーカードの読み取りか自撮り動画で本人確認することが条件です（GMOあおぞらネット銀行の自撮り動画は12月12日まで）。PayPay銀行は取引担当者の顔の撮影などの本人確認が要ります。銀行の休業日の申込や、審査の状況によっては当日になりません。' },
+  { q: '設立したばかりの会社でも、即日で作れますか？', a: '公式の最短即日は、審査に通った場合の最短で、通るとは限りません。私たちは2026年10月28日に設立し、3つの銀行に申し込んで2つ落ち、PayPay銀行の審査に通ったのは設立から19日後でした。' },
   { q: 'GMOあおぞらネット銀行の12月13日の変更は何ですか？', a: '2026年12月13日から、口座開設の本人確認で「自撮り動画」「アップロード」「郵送」の受付を終え、ICチップの読み取りかマイナンバーカードの読み取りだけになります（GMOあおぞらネット銀行の公式の案内）。' },
 ];
 
@@ -138,15 +139,15 @@ export default function Page() {
 
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-bold text-sky-700">8つの銀行の公式の記載と、3つの銀行に申し込んだ記録</p>
-            <h1 id="top" className="text-[27px] font-black leading-tight text-slate-900">法人口座を<br />即日・最短で<br />作れる銀行<br /><span className="text-[19px] text-orange-600">条件と、設立19日で開設した実例</span></h1>
+            <p className="text-[13px] font-bold text-sky-700">7つの銀行と1つの支店の公式の記載と、3つの銀行に申し込んだ記録</p>
+            <h1 id="top" className="text-[27px] font-black leading-tight text-slate-900">法人口座を<br />即日・最短で<br />作れる銀行<br /><span className="text-[19px] text-orange-600">条件と、設立19日で審査に通った実例</span></h1>
             <KakiteLine />
           </div>
           <ul className="grid grid-cols-3 gap-2" aria-label="要点">
             {[
-              { big: '5つ', s: '公式に最短即日・当日と書く銀行' },
+              { big: '5つ', s: '公式に最短即日・当日と書く申込先（支店を含む）' },
               { big: '条件つき', s: 'どの銀行も、審査に通った場合の最短' },
-              { big: '19日', s: '私たちの設立から開設まで' },
+              { big: '19日', s: '私たちの設立から審査に通るまで' },
             ].map((k) => (
               <li key={k.s} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-3.5 text-center ring-1 ring-slate-200">
                 <span className="text-[20px] font-black leading-none text-orange-600">{k.big}</span>
@@ -156,7 +157,7 @@ export default function Page() {
           </ul>
           <p className="rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-slate-800 ring-1 ring-slate-200">
             <span className="mb-1 block text-[12px] font-black text-sky-700">結論</span>
-            公式に最短即日・最短当日と書いている銀行は5つあります（GMOあおぞらネット銀行・ラクスルバンク・PayPay銀行・三井住友銀行のTrunk・みずほ銀行）。ただし、どれも条件つきで、審査に通った場合の最短です。多くは、代表者と取引責任者が同じ人であることや、スマートフォンでの本人確認を求めています。私たちは3つの銀行に申し込み、開設できたのは設立から19日後でした。即日を狙うなら、条件に合う本人確認を用意し、社名と住所を登記のとおりに入れて、2つ以上の銀行に同時に申し込みます。
+            公式に最短即日・最短当日と書いている申込先は5つあります（GMOあおぞらネット銀行とその支店のラクスルバンク・PayPay銀行・三井住友銀行のTrunk・みずほ銀行）。ただし、どれも条件つきで、審査に通った場合の最短です。GMOあおぞらネット銀行とラクスルバンクは、代表者と取引責任者が同じ人であることと、マイナンバーカードなどでの本人確認を求めています。私たちは3つの銀行に申し込み、審査に通ったのは設立から19日後でした。即日を狙うなら、条件に合う本人確認を用意し、社名と住所を登記のとおりに入れて、2つ以上の銀行に同時に申し込みます。
           </p>
         </section>
 
@@ -188,7 +189,7 @@ export default function Page() {
         <section className={SECTION} aria-labelledby="henkou">
           <h2 id="henkou" className={H2}>GMOあおぞらネット銀行の12月13日の変更</h2>
           <div className="flex flex-col gap-2 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
-            <span className="flex items-center gap-2 text-[14px] font-black text-amber-900"><AlertTriangle size={18} aria-hidden="true" />2026年12月13日から、本人確認の方法が減る</span>
+            <span className="flex items-center gap-2 text-[14px] font-black text-amber-900"><AlertTriangle size={18} aria-hidden="true" />2026年12月13日からの本人確認の方法</span>
             <ul className="grid gap-1 pl-5 text-[13px] leading-relaxed text-amber-950">
               <li className="list-disc">終わる：自撮り動画・アップロード・郵送</li>
               <li className="list-disc">残る：ICチップの読み取り（マイナンバーカード・運転免許証・在留カード・特別永住者証明書）、マイナンバーカードの読み取り</li>
@@ -199,7 +200,7 @@ export default function Page() {
         </section>
 
         <section className={SECTION} aria-labelledby="jitsurei">
-          <h2 id="jitsurei" className={H2}>設立から開設までの19日</h2>
+          <h2 id="jitsurei" className={H2}>設立から審査に通るまでの19日</h2>
           <ol className="relative flex flex-col gap-3 border-l-2 border-slate-200 pl-5">
             {KEIKA.map((k) => (
               <li key={k.d + k.t} className="relative">
@@ -213,7 +214,7 @@ export default function Page() {
         </section>
 
         <section className={SECTION} aria-labelledby="kuzushita">
-          <h2 id="kuzushita" className={H2}>最短を崩した3つのこと</h2>
+          <h2 id="kuzushita" className={H2}>申込でつまずいた3つのこと</h2>
           <div className="grid gap-2">
             {KUZUSHITA.map((k) => (
               <div key={k.h} className="flex items-start gap-3 rounded-2xl bg-rose-50 p-3.5 ring-1 ring-rose-200">
@@ -243,7 +244,7 @@ export default function Page() {
             <p className="flex items-start gap-2 text-[13px] leading-relaxed text-slate-700"><Info size={18} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span>私たちは1つ目で落ちた2日後に、2つの銀行へ同じ日に申し込み、1つが通りました。</span></p>
             <HoujinExit
               lpId={LP_ID} partner="raksulBank" position="shinsei" lead="最短当日の条件がそろう会社の申込先の候補"
-              note="ラクスルバンクの最短当日は、代表者と取引責任者が同じ人で、スマートフォンで本人確認する場合です。口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査もGMOあおぞらネット銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。GMOあおぞらネット銀行で落ちたことがある会社は、同じ銀行の審査になると知ったうえで選んでください。"
+              note="ラクスルバンクの最短当日は、代表者と取引責任者が同じ人で、スマートフォンで本人確認する場合です。銀行の休業日や審査の状況によっては当日になりません。口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査もGMOあおぞらネット銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。GMOあおぞらネット銀行で落ちたことがある会社は、同じ銀行の審査になると知ったうえで選んでください。"
             />
             <p className={SRC}>出典：{src(['raksul30', 'raksul33'])}（{CHECKED} 確認）</p>
           </section>

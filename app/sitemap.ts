@@ -572,6 +572,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/guide/houjin/kouza-sokujitsu`,
+      lastModified: new Date("2026-12-03T22:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/guide/houjin/shinsa-yurui`,
       lastModified: new Date("2026-11-27T14:00:00+09:00"),
       changeFrequency: "monthly",

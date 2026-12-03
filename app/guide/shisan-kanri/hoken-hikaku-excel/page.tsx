@@ -13,15 +13,16 @@ import DATA from '@/lib/hoken/haifu-data.json';
 /**
  * 保険の比較表（いまの保険と見直し案を並べる、エクセル・PDF）（2026-11-10 作成。docs/seisaku-queue.md の T2）。
  * 受ける言葉：保険 比較表 エクセル・医療保険 比較表 エクセル・生命保険 比較表。
+ * 2026-12-04 v2：題名と説明文に「比較シミュレーション」（Search Console 11/25〜12/1「保険 比較 シミュレーション」8表示・7.8位、「保険 シュミレーション 比較」5・8.8位でクリック0）。
  *   上位（11/10）はひな形の配布サイトと意図違いの結果（協会けんぽの料額表など）。保険の一覧表のページがこの言葉で6.2位（Search Console 28日）。
  * 出口：保険見直し本舗（レントラックス 7502、新規の無料面談の完了 14,520円）。表ができた人の次の一歩＝見直しの相談。
  * 文言の元：生命保険文化センター「生命保険の契約にあたっての手引」その3（見直しの方法・乗り換えの留意点）。
  */
 const LP_ID = 'guide-hoken-hikaku';
-const VERSION = 'v1-2026-11-10';
+const VERSION = 'v2-2026-12-04';
 const PAGE_PATH = '/guide/shisan-kanri/hoken-hikaku-excel';
-const TITLE = '保険の比較表（無料・エクセル）｜いまの保険と見直し案を並べて、払う総額を自動計算';
-const DESCRIPTION = '生命保険・医療保険の比較表の無料テンプレート（エクセル・PDF、登録不要）。いまの保険と見直し案を同じ欄で並べ、払う総額（月の保険料×12×年数）と差を自動で計算します。乗り換える前に確かめる4つの点も。';
+const TITLE = '保険の比較表（無料・エクセル）｜いまの保険と見直し案の払う総額を比較シミュレーション';
+const DESCRIPTION = '生命保険・医療保険の比較表の無料テンプレート（エクセル・PDF、登録不要）。いまの保険と見直し案を同じ欄に並べ、月の保険料と払い込む年数を入れると、払う総額と差をその場でシミュレーションできます。乗り換える前に確かめる4つの点も。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -42,7 +43,7 @@ const FAQS = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', author: { '@type': 'Organization', name: 'つぎの手ナビ 編集部', url: 'https://www.tsuginotenavi.jp/policy#ayamari' }, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', datePublished: '2026-11-10T21:00:00+09:00', dateModified: '2026-11-10T21:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PAGE_PATH}` },
+    { '@type': 'Article', author: { '@type': 'Organization', name: 'つぎの手ナビ 編集部', url: 'https://www.tsuginotenavi.jp/policy#ayamari' }, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', datePublished: '2026-11-10T21:00:00+09:00', dateModified: '2026-12-04T09:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PAGE_PATH}` },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: '保険の比較表', item: `${SITE_URL}${PAGE_PATH}` },

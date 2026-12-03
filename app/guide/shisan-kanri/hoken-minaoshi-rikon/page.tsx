@@ -21,10 +21,10 @@ import DATA from '@/lib/hoken/haifu-data.json';
  * 出口：保険見直し本舗（レントラックス 7502、新規の無料面談の完了）。
  */
 const LP_ID = 'guide-hoken-rikon';
-const VERSION = 'v1-2026-11-20';
+const VERSION = 'v2-2026-12-04';
 const PAGE_PATH = '/guide/shisan-kanri/hoken-minaoshi-rikon';
-const TITLE = '離婚したら生命保険の見直し｜受取人と必要な死亡保障を計算（無料チェックリスト）';
-const DESCRIPTION = '離婚したときの生命保険の見直しで確かめる8つの点を1枚にした無料のチェックリスト（エクセル・PDF）。受取人の変え方、元配偶者が子と暮らすと子に遺族基礎年金が出ない決まり（2028年4月に見直し予定）、子の生年月日から必要な死亡保障を出す計算も。';
+const TITLE = '離婚したら生命保険はどうなる？受取人の変更と見直しのチェックリスト（無料・死亡保障の計算つき）';
+const DESCRIPTION = '離婚したら生命保険はどうなるか、受取人の確かめ方と変え方、見直しで確かめる8つの点を1枚にした無料のチェックリスト（エクセル・PDF）。受取人の変え方、元配偶者が子と暮らすと子に遺族基礎年金が出ない決まり（2028年4月に見直し予定）、子の生年月日から必要な死亡保障を出す計算も。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -45,7 +45,7 @@ const FAQS = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', author: { '@type': 'Organization', name: 'つぎの手ナビ 編集部', url: 'https://www.tsuginotenavi.jp/policy#ayamari' }, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', datePublished: '2026-11-20T09:00:00+09:00', dateModified: '2026-11-20T09:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PAGE_PATH}` },
+    { '@type': 'Article', author: { '@type': 'Organization', name: 'つぎの手ナビ 編集部', url: 'https://www.tsuginotenavi.jp/policy#ayamari' }, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', datePublished: '2026-11-20T09:00:00+09:00', dateModified: '2026-12-04T09:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PAGE_PATH}` },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: '保険・お金の管理', item: `${SITE_URL}/guide/shisan-kanri` },

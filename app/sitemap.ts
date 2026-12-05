@@ -567,7 +567,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/guide/houjin/smbc-shinsa`,
-      lastModified: new Date("2026-11-25T23:30:00+09:00"),
+      lastModified: new Date("2026-12-05T21:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

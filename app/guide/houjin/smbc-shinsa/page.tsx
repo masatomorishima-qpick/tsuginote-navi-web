@@ -67,6 +67,7 @@ const GINKO = [
 
 const FAQS = [
   { q: '設立したばかりの会社でも、三井住友銀行の法人口座は作れますか？', a: '公式のよくあるご質問では、新設法人も口座を開設している実績が多数あり、これまでの実績にかかわらず現在の事業計画などをもとに検討するとしています。作れるかどうかは審査しだいです。' },
+  { q: '三井住友銀行の Trunk のデメリット・注意点は？', a: '公式の案内では、他の銀行あての振込は1件145円が引き落とされ、差額の45円が振込の翌々月末までに戻る仕組みで、戻る前に Trunk の口座を解約していると戻りません。申込のあとに Web面談があり、申込の内容や審査の結果で書類が追加になる場合があります。Trunk で申し込めず店舗で申し込む場合は、開設まで1か月ほどかかる場合があるとしています。' },
   { q: '三井住友銀行の法人口座は、申し込んでから何日で開けますか？', a: 'Web の Trunk は、公式では最短即日としています。審査の状況によって時間がかかる場合があるとも書いています。店頭で申し込む場合は、申込から開設まで1か月ほどかかる場合があるとしています。' },
   { q: '三井住友銀行の審査に落ちたら、次は何をすればいいですか？', a: '書類の名義と社名・所在地、申込の入力が登記と合っているかを見直します。私たちは三井住友銀行ではなく、GMOあおぞらネット銀行・ドコモSMTBネット銀行・PayPay銀行に申し込みました。1つ目で落ちた2日後に残りの2つへ同じ日に申し込み、PayPay銀行が通りました。' },
 ];
@@ -85,7 +86,7 @@ function src(keys: readonly K[]) {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', author: KAKITE_LD, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', about: { '@type': 'Thing', name: '三井住友銀行の法人口座の審査' }, mentions: [{ '@type': 'BankOrCreditUnion', name: '三井住友銀行' }], datePublished: '2026-11-25T23:30:00+09:00', dateModified: '2026-11-25T23:30:00+09:00', mainEntityOfPage: `${SITE_URL}${PATH}` },
+    { '@type': 'Article', author: KAKITE_LD, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', about: { '@type': 'Thing', name: '三井住友銀行の法人口座の審査' }, mentions: [{ '@type': 'BankOrCreditUnion', name: '三井住友銀行' }], datePublished: '2026-11-25T23:30:00+09:00', dateModified: '2026-12-05T21:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PATH}` },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: '法人成り', item: `${SITE_URL}/guide/houjin` },
@@ -187,7 +188,14 @@ export default function Page() {
             <Clock size={20} className="mt-0.5 shrink-0 text-slate-500" aria-hidden="true" />
             <span className="text-[13px] leading-relaxed text-slate-700">Trunk で申し込めない会社は、主たる事務所の最寄りの店舗で申し込みます。その場合は、法人の印鑑登録証明書・履歴事項全部証明書（どちらも発行から6か月以内）・手続きする人の本人確認書類・事業の許認可証（期限内のもの。許認可が要らない事業は不要）が要り、開設まで1か月ほどかかる場合があります。</span>
           </div>
-          <p className={SRC}>出典：{src(['trunk', 'onegai'])}（{CHECKED} 確認）</p>
+          <div className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+            <Info size={20} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+            <span className="flex flex-col gap-1">
+              <span className="text-[14px] font-black text-slate-900">Trunk の振込手数料の注意点</span>
+              <span className="text-[13px] leading-relaxed text-slate-700">他の銀行あての振込は「実質100円」ですが、振込のたびに1件145円が引き落とされ、差額の45円は振込の翌々月末までに戻る仕組みです。戻る前に Trunk の口座を解約していると、45円は戻りません（2026年7月28日からの料金）。</span>
+            </span>
+          </div>
+          <p className={SRC}>出典：{src(['trunk', 'onegai'])}（{CHECKED} 確認・振込手数料は 2026/12/05 確認）</p>
         </section>
 
         <section className={SECTION} aria-labelledby="minaoshi">
@@ -256,7 +264,7 @@ export default function Page() {
 
         <KakiteNote />
         <p className="text-[11px] leading-relaxed text-slate-400">
-          三井住友銀行の案内は、公式の記載（{CHECKED} 確認）をもとにしています。運営会社は三井住友銀行には申し込んでいません。銀行は案内を変えることがあり、審査の結果は会社ごとに違います。実例は運営会社（BlueAdventures合同会社）の2026年11月の申込です。最終更新：2026年11月25日
+          三井住友銀行の案内は、公式の記載（{CHECKED} 確認）をもとにしています。運営会社は三井住友銀行には申し込んでいません。銀行は案内を変えることがあり、審査の結果は会社ごとに違います。実例は運営会社（BlueAdventures合同会社）の2026年11月の申込です。最終更新：2026年12月5日
         </p>
       </main>
       <LpFooter />

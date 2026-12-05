@@ -41,7 +41,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-05" path={PATH} eyebrow="相続の手続き"
+        lpId={LP_ID} version="v2-2026-12-05" path={PATH} eyebrow="相続の手続き"
         title={<>財産目録の<br />テンプレート</>}
         download={<SouzokuDownload icon={ReceiptText} h="財産目録" s="合計と、申告が要るかの目安を自動で" files={SOUZOKU_FILES.mokuroku} />}
         partner="souzokuAssist" exitLead="申告が要りそうなら、相続税の申告をまとめて頼む" faqs={FAQS} updated="2026年11月5日"
@@ -87,6 +87,7 @@ export default function Page() {
           <p className="flex items-center gap-2 rounded-2xl bg-sky-50 px-4 py-3 text-[14px] text-slate-800 ring-1 ring-sky-200">
             <CalendarClock size={18} className="shrink-0 text-sky-700" aria-hidden="true" />期限は、亡くなったことを知った日の翌日から10か月
           </p>
+          <Link href="/guide/souzoku/souzokuzei-keisan" className="rounded-xl bg-white p-3 text-[13px] font-bold text-sky-800 ring-1 ring-slate-200 hover:ring-slate-300">合計が基礎控除を超えたとき：相続税がいくらになるかの目安（無料の計算）</Link>
           <p className={SRC}>出典：<a href={S.ntaShikata.url} target="_blank" rel="noopener noreferrer" className={A}>{S.ntaShikata.name}</a>（{DATA.checkedAt.split('-').join('/')} 確認）。特例を使って基礎控除以下になる場合も、申告が要ることがあります。</p>
           <SouzokuExit lpId={LP_ID} partner="souzokuAssist" position="kiso" lead="申告が要りそうなら、相続税の申告をまとめて頼む" />
         </section>

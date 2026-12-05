@@ -162,7 +162,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 死亡退職金の非課税の計算（2026-11-17 作成、docs/seisaku-queue.md の T30）。
     {
       url: `${baseUrl}/guide/souzoku/shibou-taishokukin-hikazei`,
-      lastModified: new Date("2026-11-17T09:00:00+09:00"),
+      lastModified: new Date("2026-12-02T09:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

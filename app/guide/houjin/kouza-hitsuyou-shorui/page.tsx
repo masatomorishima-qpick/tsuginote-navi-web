@@ -286,6 +286,7 @@ export default function Page() {
             { href: '/guide/houjin/paypay-houjin-kouza', t: 'PayPay銀行の法人口座の審査', s: '住所の違いで止まり、4日で通った' },
             { href: '/guide/houjin/goudou-kouza-meigi', t: '合同会社の口座名義の書き方', s: 'カナの略し方と、申込の入力' },
             { href: '/guide/houjin/shinsa-ochita-tsugi', t: '法人口座の審査に落ちたら次は', s: '落ちたあとにすること4つ' },
+            { href: '/guide/houjin/kouza-sokujitsu', t: '法人口座を即日・最短で作れる銀行', s: '銀行ごとの公式の最短日数と条件' },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 hover:ring-slate-300">
               <span className="flex flex-1 flex-col"><span className="text-[15px] font-black text-slate-900">{l.t}</span><span className="text-[12px] text-slate-600">{l.s}</span></span>

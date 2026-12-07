@@ -270,6 +270,7 @@ export default function Page() {
             { href: '/guide/houjin/kouza-tsukurenai', t: '法人口座が作れない', s: '3つの銀行に申し込んだ記録と、申込前のチェック表' },
             { href: '/guide/houjin/docomo-smtb-shinsa', t: 'ドコモSMTBネット銀行（旧住信SBIネット銀行）の審査に落ちた', s: '社名の英字が1文字抜けていた申込の記録' },
             { href: '/guide/houjin/rireki-jikou-shoumeisho', t: '履歴事項全部証明書の取り方', s: '申込の入力を照らし合わせる書類' },
+            { href: '/guide/houjin/kouza-sokujitsu', t: '法人口座を即日・最短で作れる銀行', s: '銀行ごとの公式の最短日数と条件' },
             { href: '/guide/houjin', t: '法人口座の開設（まとめ）', s: '設立直後にネット銀行3つに申し込んだ記録' },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 hover:ring-slate-300">

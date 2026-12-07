@@ -218,7 +218,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 準確定申告の必要書類チェックリスト（2026-11-12 作成、docs/seisaku-queue.md の T12）。
     {
       url: `${baseUrl}/guide/souzoku/junkakutei-checklist`,
-      lastModified: new Date("2026-11-12T09:00:00+09:00"),
+      lastModified: new Date("2026-12-07T09:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

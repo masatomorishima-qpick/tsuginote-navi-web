@@ -15,6 +15,8 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  *   上位に欠けている点：①知った日を入れると期限の日付が出る計算がない ②当てはまるものを選ぶと出す書類だけになる道具がない
  *   ③国税庁の作成コーナーでは準確定申告書を作れないこと（e-Tax ソフトなど）を書いた所がない ④印刷用のチェックリストがない。
  * 出口：相続アシスト（相続税の申告の代行。準確定申告も必要に応じて提案、公式 2026-11-12 確認）。
+ * 2026-12-07 v2：Search Console 11/30〜12/6 で表示22（前の7日 5）、「準確定申告の確認書 記載例」6位。様式の書き方に答える節がなかったので
+ *   「準確定申告の確認書の書き方」を足した（題名は変えない）。判定 12/21：クリック 週0→1、確認書の語の表示 週1→5。
  */
 const LP_ID = 'guide-souzoku-junkakutei';
 const PATH = '/guide/souzoku/junkakutei-checklist';
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
 };
 
 const J = DATA.junkakutei;
+const K = J.kakunin;
 const FAQS = [
   { q: '亡くなった人の準確定申告はどうすればいいですか？', a: '相続人が、1月1日から亡くなった日までの所得と税額を計算し、準確定申告書に付表を付けて、亡くなった時の納税地（ふつうは住所地）の税務署に出します。期限は相続を知った日の翌日から4か月以内です（国税庁 No.2022）。' },
   { q: '準確定申告は自分でできますか？', a: 'できます。ただし国税庁の「確定申告書等作成コーナー」では準確定申告書は作れないため、e-Tax ソフトなどを使うか、書面で作ります（国税庁）。' },
@@ -47,7 +50,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-12" path={PATH} eyebrow="亡くなった人の所得税"
+        lpId={LP_ID} version="v2-2026-12-07" path={PATH} eyebrow="亡くなった人の所得税"
         title={<>準確定申告の<br /><span className="text-orange-600">必要書類チェックリスト</span></>}
         download={
           <div className="flex flex-col gap-3">
@@ -57,7 +60,7 @@ export default function Page() {
             <SouzokuDownload icon={ClipboardList} h="準確定申告の必要書類チェックリスト" s="印刷して、そろえたら印を付ける" files={SOUZOKU_FILES.junkakutei} />
           </div>
         }
-        partner="souzokuAssist" exitLead="相続税の申告も要るなら、まとめて任せる" faqs={FAQS} updated="2026年11月12日"
+        partner="souzokuAssist" exitLead="相続税の申告も要るなら、まとめて任せる" faqs={FAQS} updated="2026年12月7日"
       >
         <section className={SECTION} aria-labelledby="kihon">
           <h2 id="kihon" className={H2}>誰でも出す書類</h2>
@@ -95,6 +98,37 @@ export default function Page() {
               <span className="text-[13px] text-slate-600">{J.tegoto.join('・')}</span></span>
           </div>
           <p className={SRC}>出典：{src([...J.jokyo.map((j) => j.src), 'ntaGensenFuyo'])}（{checked} 確認）</p>
+        </section>
+
+        <section className={SECTION} aria-labelledby="kakuninsho">
+          <h2 id="kakuninsho" className={H2}>準確定申告の確認書の書き方と記載例</h2>
+          <p className="text-[14px] leading-relaxed text-slate-800">{K.itsu}</p>
+          <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+            <table className="w-full text-[13px]">
+              <thead className="bg-slate-50 text-[12px] text-slate-600">
+                <tr><th className="px-3 py-2 text-left font-bold">欄</th><th className="px-3 py-2 text-left font-bold">書くこと</th></tr>
+              </thead>
+              <tbody>
+                {K.ran.map((r) => (
+                  <tr key={r.h} className="border-t border-slate-100 align-top">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-black text-slate-900">{r.h}</td>
+                    <td className="px-3 py-2.5 text-slate-800">{r.d}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="flex flex-col gap-2 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
+            <p className="text-[14px] font-black text-slate-900">税額の欄の記載例</p>
+            <p className="text-[12px] text-slate-600">{K.reiLead}</p>
+            <dl className="flex flex-col gap-1">
+              {K.rei.map((r) => (
+                <div key={r.h} className="flex justify-between border-t border-slate-100 pt-1 text-[14px]"><dt className="text-slate-700">{r.h}</dt><dd className="font-black text-slate-900">{r.v}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <p className="text-[13px] text-slate-600">{K.inin}</p>
+          <p className={SRC}>出典：{src(['ntaKakuninsho', 'ntaJunkakuEtax'])}（{K.checkedAt.split('-').join('/')} 確認）。記載例はつぎの手ナビが作った例です。</p>
         </section>
 
         <section className={SECTION} aria-labelledby="tsumazuki">

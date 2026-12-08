@@ -8,7 +8,8 @@ import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
-import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
+import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
+import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 
 /**
  * 法人口座の開設期間：運営会社が設立から審査通過まで19日かかった実例（2026-11-17 作成）。
@@ -112,7 +113,7 @@ const jsonLd = {
 };
 
 export default function Page() {
-  const hasExit = !!HOUJIN_PARTNERS.raksulBank.href;
+  const hasExit = !!HOUJIN_PARTNERS[BANK_EXIT].href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -156,7 +157,7 @@ export default function Page() {
           </p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner={BANK_EXIT} />}
 
         <section className={SECTION} aria-labelledby="koushiki">
           <h2 id="koushiki" className={H2}>銀行が案内している開設期間</h2>
@@ -276,9 +277,10 @@ export default function Page() {
           <section className={SECTION} aria-labelledby="exit">
             <h2 id="exit" className="sr-only">申込先</h2>
             <HoujinExit
-              lpId={LP_ID} partner="raksulBank" position="bottom" lead="同時に申し込む先を増やすなら"
-              note="審査はGMOあおぞらネット銀行です。私たちは設立直後に、GMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"
+              lpId={LP_ID} partner={BANK_EXIT} position="bottom" lead="同時に申し込む先を増やすなら"
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : "審査はGMOあおぞらネット銀行です。私たちは設立直後に、GMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"}
             />
+            <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} linkClassName={A} />
           </section>
         )}
 

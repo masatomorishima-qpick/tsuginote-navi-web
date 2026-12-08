@@ -8,7 +8,8 @@ import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
-import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
+import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
+import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 
 /**
  * 会社設立の電子申請で、旧字体（外字）がエラーになった実例（2026-11-16 作成）。
@@ -84,7 +85,7 @@ const jsonLd = {
 };
 
 export default function Page() {
-  const hasExit = !!HOUJIN_PARTNERS.raksulBank.href;
+  const hasExit = !!HOUJIN_PARTNERS[BANK_EXIT].href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -118,7 +119,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['moj'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner={BANK_EXIT} />}
 
         <section className="flex flex-col gap-5" aria-labelledby="keika">
           <h2 id="keika" className={H2}>旧字体で止まってから、登記まで</h2>
@@ -183,13 +184,14 @@ export default function Page() {
           </ul>
           {hasExit && (
             <HoujinExit
-              lpId={LP_ID} partner="raksulBank" position="tsugi" lead="登記が終わった会社の申込先の候補"
-              note="ラクスルバンクは、設立したばかりで取引の書類がまだない会社が出せる書類として、代表者が署名・捺印した事業計画書を挙げています（これを出せば通るとは限りません）。口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査もGMOあおぞらネット銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。"
+              lpId={LP_ID} partner={BANK_EXIT} position="tsugi" lead="登記が終わった会社の申込先の候補"
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : "ラクスルバンクは、設立したばかりで取引の書類がまだない会社が出せる書類として、代表者が署名・捺印した事業計画書を挙げています（これを出せば通るとは限りません）。口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査もGMOあおぞらネット銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。"}
             />
           )}
-          {hasExit && (
+          {hasExit && BANK_EXIT === 'raksulBank' && (
             <p className={SRC}>出典：<a href="https://support.raksulbank.com/faq/show/1293?site_domain=default" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">ラクスルバンク よくあるご質問「口座開設の際、必要書類は何を提出すればいいですか。」</a>・<a href="https://gmo-aozora.com/provision/pdf/raksul_260816.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」</a>（2026/11/27 確認）</p>
           )}
+          {hasExit && <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} />}
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

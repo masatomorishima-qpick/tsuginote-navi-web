@@ -8,7 +8,8 @@ import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
-import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
+import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
+import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 
 /**
  * 合同会社の口座名義（2026-11-26 作成。houjin-plan.md「銀行の記事への切り替え」B6。11/25 オーナー了承で追加）。
@@ -111,7 +112,7 @@ const jsonLd = {
 };
 
 export default function Page() {
-  const hasExit = !!HOUJIN_PARTNERS.raksulBank.href;
+  const hasExit = !!HOUJIN_PARTNERS[BANK_EXIT].href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -152,7 +153,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['ppbRyaku', 'nagaoka', 'paypay'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner={BANK_EXIT} />}
 
         <section className={SECTION} aria-labelledby="ichi">
           <h2 id="ichi" className={H2}>「ド」の位置と書き方</h2>
@@ -244,11 +245,12 @@ export default function Page() {
           <p className={SRC}>運営会社（BlueAdventures合同会社、2026年10月28日設立・本店はバーチャルオフィス）の2026年11月の記録</p>
           {hasExit && (
             <HoujinExit
-              lpId={LP_ID} partner="raksulBank" position="jitsurei" lead="法人口座の申込先を探している合同会社の候補の1つ"
-              note="ラクスルバンクの口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査もGMOあおぞらネット銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。GMOあおぞらネット銀行で落ちたことがある会社は、同じ銀行の審査になると知ったうえで、落ちた理由として思い当たる点（書類・入力の違いなど）を直してから判断してください。"
+              lpId={LP_ID} partner={BANK_EXIT} position="jitsurei" lead="法人口座の申込先を探している合同会社の候補の1つ"
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : "ラクスルバンクの口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査もGMOあおぞらネット銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちています。GMOあおぞらネット銀行で落ちたことがある会社は、同じ銀行の審査になると知ったうえで、落ちた理由として思い当たる点（書類・入力の違いなど）を直してから判断してください。"}
             />
           )}
-          {hasExit && <p className={SRC}>出典：{src(['raksul33', 'gmoTokuyaku'])}（2026/11/25 確認）</p>}
+          {hasExit && BANK_EXIT === 'raksulBank' && <p className={SRC}>出典：{src(['raksul33', 'gmoTokuyaku'])}（2026/11/25 確認）</p>}
+          {hasExit && <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} linkClassName={A} />}
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

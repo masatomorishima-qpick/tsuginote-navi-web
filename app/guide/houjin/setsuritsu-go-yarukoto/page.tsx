@@ -8,7 +8,8 @@ import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
-import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
+import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
+import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 
 /**
  * 会社設立後にやること：1人・役員報酬0円の合同会社の届出と期限（2026-11-25 作成。houjin-plan.md の順番表 2）。
@@ -111,7 +112,7 @@ const jsonLd = {
 };
 
 export default function Page() {
-  const hasExit = !!HOUJIN_PARTNERS.raksulBank.href;
+  const hasExit = !!HOUJIN_PARTNERS[BANK_EXIT].href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -155,7 +156,7 @@ export default function Page() {
           </p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner={BANK_EXIT} />}
 
         <section className={SECTION} aria-labelledby="jun">
           <h2 id="jun" className={H2}>届出と期限</h2>
@@ -237,11 +238,12 @@ export default function Page() {
           </Link>
           {hasExit && (
             <HoujinExit
-              lpId={LP_ID} partner="raksulBank" position="kouza" lead="請求書も契約書もまだない会社の申込先に"
-              note="ラクスルバンクは、設立直後の会社は事業計画書（代表者の署名・捺印）を事業内容の資料として出せるとしています。審査はGMOあおぞらネット銀行で、私たちは設立直後にGMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"
+              lpId={LP_ID} partner={BANK_EXIT} position="kouza" lead="請求書も契約書もまだない会社の申込先に"
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : "ラクスルバンクは、設立直後の会社は事業計画書（代表者の署名・捺印）を事業内容の資料として出せるとしています。審査はGMOあおぞらネット銀行で、私たちは設立直後にGMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"}
             />
           )}
-          {hasExit && <p className={SRC}>出典：{src(['raksul1293', 'raksul33'])}（2026/11/17 確認）</p>}
+          {hasExit && BANK_EXIT === 'raksulBank' && <p className={SRC}>出典：{src(['raksul1293', 'raksul33'])}（2026/11/17 確認）</p>}
+          {hasExit && <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} linkClassName={A} />}
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

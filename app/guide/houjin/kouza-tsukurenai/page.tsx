@@ -27,8 +27,8 @@ import { CHECKED_AT, SOURCES, RESULTS, JOUKEN, KEIKA, MITATE, ATO, type SourceKe
  */
 const LP_ID = 'guide-houjin-kouza-tsukurenai';
 const PATH = '/guide/houjin/kouza-tsukurenai';
-const TITLE = '法人口座が作れない・審査に落ちた理由と対策｜3行に申し込み2行落ちた実例';
-const DESCRIPTION = '設立直後・資本金50万円・本店がバーチャルオフィスの合同会社で、法人口座を3つの銀行に申し込んだ結果と日付。審査に落ちた理由の見立て、落ちたあとにしたこと、申し込む前に整える7つ。無料の申込前チェック表（エクセル・PDF）つき。';
+const TITLE = '法人口座が作れない・審査に落ちた理由と対策｜3行に申し込み、1行で審査に通った実例';
+const DESCRIPTION = '法人口座が作れない・開設できない理由と対策を実例で。設立直後・資本金50万円・本店がバーチャルオフィスの合同会社で3つの銀行に申し込み、2行に落ちて1行で通った結果と日付。落ちた理由の見立て、落ちたあとにしたこと、申し込む前に整える7つ。無料の申込前チェック表（エクセル・PDF）つき。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -81,7 +81,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v3-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v4-2026-12-09" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -210,7 +210,7 @@ export default function Page() {
         </section>
 
         <section className={SECTION} aria-labelledby="ato">
-          <h2 id="ato" className={H2}>法人口座が作れないとき</h2>
+          <h2 id="ato" className={H2}>法人口座が作れないときの対策：落ちたあとにしたこと</h2>
           <ol className="grid gap-2.5">
             {ATO.map((a, i) => (
               <li key={a.h} className="flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
@@ -236,7 +236,7 @@ export default function Page() {
         </section>
 
         <section className={SECTION} aria-labelledby="check">
-          <h2 id="check" className={H2}>法人口座を申し込む前に整える7つ</h2>
+          <h2 id="check" className={H2}>申し込む前の対策：法人口座の申込で整える7つ</h2>
           <KouzaCheck lpId={LP_ID} />
           <Link href="/guide/houjin/kouza-hitsuyou-shorui" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">法人口座の必要書類：銀行4つの比較<ArrowRight size={14} aria-hidden="true" /></Link>
           <p className={SRC}>郵便：PayPay銀行は、郵送物を受け取れないと口座の利用を止めると案内しています（出典：{src(['paypayStart'])}、{checked} 確認）。</p>

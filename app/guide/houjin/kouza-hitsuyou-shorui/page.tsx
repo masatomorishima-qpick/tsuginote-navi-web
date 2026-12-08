@@ -26,8 +26,8 @@ import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 const LP_ID = 'guide-houjin-kouza-shorui';
 const PATH = '/guide/houjin/kouza-hitsuyou-shorui';
 const CHECKED = '2026/11/17';
-const TITLE = '法人口座の開設に必要な書類一覧｜銀行4つの比較と、請求書がない設立直後に出せる資料';
-const DESCRIPTION = '法人口座の開設に必要な書類の一覧。PayPay銀行・ラクスルバンク・楽天銀行・みずほ銀行の公式の記載で比べました。設立直後で請求書や契約書がまだない会社が、事業内容の確認資料に何を出せるか。申込で止まった実例つき。';
+const TITLE = '法人口座の開設に必要な書類一覧｜銀行4つの比較と、請求書がまだない会社が出せる資料';
+const DESCRIPTION = '法人口座の開設に必要な書類を、PayPay銀行・ラクスルバンク・楽天銀行・みずほ銀行の公式の記載で一覧にして比べました。設立直後で請求書や契約書がまだない会社が、事業内容の確認資料に何を出せるか。申込で止まった実例つき。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -133,7 +133,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v4-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v5-2026-12-09" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -285,7 +285,7 @@ export default function Page() {
             { href: '/guide/houjin/rakuten-shinsa', t: '楽天銀行の審査に落ちたら', s: '設立6か月以内はホームページだけでは不足' },
             { href: '/guide/houjin/docomo-smtb-shinsa', t: 'ドコモSMTBネット銀行（旧 住信SBIネット銀行）の審査に落ちた', s: '申込から4日で見合わせ' },
             { href: '/guide/houjin/gmo-aozora-shinsa', t: 'GMOあおぞらネット銀行の審査に落ちた', s: '出した書類と、名義のこと' },
-            { href: '/guide/houjin/paypay-houjin-kouza', t: 'PayPay銀行の法人口座の審査', s: '住所の違いで止まり、4日で通った' },
+            { href: '/guide/houjin/paypay-houjin-kouza', t: 'PayPay銀行の法人口座開設と審査', s: '住所が登記と違って止まり、申込から4日で通った' },
             { href: '/guide/houjin/goudou-kouza-meigi', t: '合同会社の口座名義の書き方', s: 'カナの略し方と、申込の入力' },
             { href: '/guide/houjin/shinsa-ochita-tsugi', t: '法人口座の審査に落ちたら次は', s: '落ちたあとにすること4つ' },
             { href: '/guide/houjin/kouza-sokujitsu', t: '法人口座を即日・最短で作れる銀行', s: '銀行ごとの公式の最短日数と条件' },

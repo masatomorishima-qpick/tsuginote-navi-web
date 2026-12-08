@@ -19,6 +19,8 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  * 2026-11-23 v2（オーナー了承「これで良い」の B）：Search Console 11/14〜11/20 で「相続税 申告書」34表示・3.1位・0クリック、
  *   「相続税申告 添付書類」2.0位・「相続税納付書」3.6位など、申告書の様式を探す人に資料の PDF が出ていた（1・2位は国税庁の様式一覧）。
  *   最初に「申告書の様式（どの年の様式か・一般用の表・まとめて印刷）」の節を置き、題名と見出しに「申告書」を入れた。判定 12/7：クリック 週0→8。
+ * 2026-12-08 v3：「相続税納付書」「相続税 納付書」に、このページ（5.0位・11.0位）と資料の PDF（3.7位・2.9位）が出ているのにクリック0（11/30〜12/6）。
+ *   ページに納付書の答えがなかったので「相続税の納付書」の節と、よくある質問を1つ足した（題名は変えない）。判定 12/22：表示 週19→60。
  */
 const LP_ID = 'guide-souzoku-shinkoku-shorui';
 const PATH = '/guide/souzoku/shinkoku-shorui-checklist';
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
 const D = DATA.shorui;
 const FAQS = [
   { q: '相続税の申告書はどこで手に入りますか？', a: '国税庁のホームページの「相続税の申告書等の様式一覧」から印刷できます。亡くなった年の分を使います（2026年に亡くなった人は令和8年分用）。よく使う表は「一般用」としてまとめて印刷できます。' },
+  { q: '相続税の納付書はどこでもらえますか？', a: `${D.nofusho.faq}（国税庁 No.4205）。` },
   { q: '戸籍は、いつ取ったものが使えますか？', a: '国税庁の一覧では、亡くなってから10日を過ぎて作られた戸籍の謄本とされています。法務局で交付される図の形の「法定相続情報一覧図」の写しでも構いません（実子・養子の別が分かるもの）。' },
   { q: 'マイナンバーの書類は、何を出しますか？', a: '番号の確認（マイナンバーカードの裏など）と、本人の確認（カードの表・運転免許証など）の2つです。カードは表と裏の両方の写しが要ります（国税庁）。' },
   { q: '申告の期限はいつですか？', a: `${DATA.zei.kigen}です（国税庁）。書類集めには時間がかかるので、早めにそろえ始めるのが安心です。` },
@@ -54,7 +57,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v2-2026-11-23" path={PATH} eyebrow="相続税の申告"
+        lpId={LP_ID} version="v3-2026-12-08" path={PATH} eyebrow="相続税の申告"
         title={<>相続税の申告書と<br /><span className="text-orange-600">必要書類チェックリスト</span></>}
         download={
           <div className="flex flex-col gap-3">
@@ -62,7 +65,7 @@ export default function Page() {
             <SouzokuDownload icon={ClipboardList} h="必要書類チェックリスト" s="印刷して、そろえたら印を付ける" files={SOUZOKU_FILES.shinkoku} />
           </div>
         }
-        partner="souzokuAssist" exitLead="書類集めから申告まで、まとめて任せる" faqs={FAQS} updated="2026年11月23日"
+        partner="souzokuAssist" exitLead="書類集めから申告まで、まとめて任せる" faqs={FAQS} updated="2026年12月8日"
       >
         <SouzokuExit lpId={LP_ID} partner="souzokuAssist" position="hero" lead="書類集めが大変なら、まとめて任せる" />
 
@@ -95,6 +98,20 @@ export default function Page() {
             ))}
           </div>
           <p className={SRC}>{Y.ippanNote} 書き方は{src(['ntaKisaireiR08'])}。出典：{src(['ntaYoshikiR08', 'ntaYoshikiR07'])}（{yChecked} 確認）</p>
+        </section>
+
+        <section className={SECTION} aria-labelledby="nofusho">
+          <h2 id="nofusho" className={H2}>相続税の納付書</h2>
+          <p className="text-[14px] font-bold text-slate-900">{D.nofusho.lead}</p>
+          <dl className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+            {D.nofusho.rows.map((n) => (
+              <div key={n.h} className="flex flex-col gap-0.5 border-t border-slate-100 p-3.5 first:border-t-0">
+                <dt className="text-[13px] font-black text-slate-900">{n.h}</dt>
+                <dd className="text-[13px] text-slate-700">{n.d}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={SRC}>出典：{src(['nta4205r8'])}（{D.nofusho.checkedAt.split('-').join('/')} 確認）</p>
         </section>
 
         <section className={SECTION} aria-labelledby="kyotsu">

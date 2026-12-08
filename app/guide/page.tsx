@@ -148,7 +148,7 @@ const categories = [
     description: '設立直後の法人口座の開設を、運営会社がネット銀行3つに申し込んだ記録で。流れ・準備・銀行の違い。',
     articles: [
       { href: '/guide/houjin/setsuritsu-go-yarukoto', title: '会社設立後にやること｜役員報酬0円の合同会社の届出と期限' },
-      { href: '/guide/houjin/kouza-tsukurenai', title: '法人口座が作れない・審査に落ちた｜3行に申し込み、通ったのは1行' },
+      { href: '/guide/houjin/kouza-tsukurenai', title: '法人口座が作れない・審査に落ちた理由と対策｜3行に申し込み、通ったのは1行' },
       { href: '/guide/houjin/gmo-aozora-shinsa', title: 'GMOあおぞらネット銀行の法人口座、審査に落ちた｜設立直後に出した書類と結果' },
       { href: '/guide/houjin/docomo-smtb-shinsa', title: 'ドコモSMTBネット銀行（旧住信SBIネット銀行）の法人口座、審査に落ちた｜申込から4日の実例' },
       { href: '/guide/houjin/yucho-shinsa', title: 'ゆうちょ銀行の法人口座の審査に落ちたら｜公式の必要書類11項目と見直す点' },
@@ -164,7 +164,7 @@ const categories = [
       { href: '/guide/houjin/aoiro-shinsei-houjin', title: '青色申告の承認申請書（法人）の期限と書き方｜設立1期目の日付の計算' },
       { href: '/guide/houjin/kouza-virtual-office', title: '法人口座とバーチャルオフィス｜3行に申し込み、通ったのは1行の実例' },
       { href: '/guide/houjin/houjin-setsuritsu-todokedesho', title: '法人設立届出書の書き方｜合同会社の記入例と期限・添付書類' },
-      { href: '/guide/houjin/kouza-hitsuyou-shorui', title: '法人口座の必要書類｜銀行4つの比較と、設立直後の事業内容の資料' },
+      { href: '/guide/houjin/kouza-hitsuyou-shorui', title: '法人口座の開設に必要な書類一覧｜銀行4つの比較と、設立直後の事業内容の資料' },
       { href: '/guide/houjin/kouza-kaisetsu-kikan', title: '法人口座の開設期間は？設立から審査通過まで19日の実例' },
       { href: '/guide/houjin/rireki-jikou-shoumeisho', title: '履歴事項全部証明書の取得方法｜2026年4月からの手数料と、法人口座の申込で必要な銀行' },
     ],

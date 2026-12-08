@@ -26,8 +26,8 @@ import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 const LP_ID = 'guide-houjin-kouza-shorui';
 const PATH = '/guide/houjin/kouza-hitsuyou-shorui';
 const CHECKED = '2026/11/17';
-const TITLE = '法人口座の開設に必要な書類｜銀行4つの一覧と、設立直後に困る「事業内容の確認資料」';
-const DESCRIPTION = '法人口座の開設に必要な書類を、PayPay銀行・ラクスルバンク・楽天銀行・みずほ銀行の公式の記載で比べました。設立直後で請求書や契約書がまだない会社が、事業内容の確認資料に何を出せるか。申込で止まった実例つき。';
+const TITLE = '法人口座の開設に必要な書類一覧｜銀行4つの比較と、請求書がない設立直後に出せる資料';
+const DESCRIPTION = '法人口座の開設に必要な書類の一覧。PayPay銀行・ラクスルバンク・楽天銀行・みずほ銀行の公式の記載で比べました。設立直後で請求書や契約書がまだない会社が、事業内容の確認資料に何を出せるか。申込で止まった実例つき。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -110,7 +110,7 @@ function src(keys: readonly K[]) {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', author: KAKITE_LD, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', about: { '@type': 'Thing', name: '法人口座の必要書類' }, mentions: ['PayPay銀行', 'ラクスルバンク', '楽天銀行', 'みずほ銀行'].map((name) => ({ '@type': 'BankOrCreditUnion', name })), datePublished: '2026-11-17T10:00:00+09:00', dateModified: '2026-11-17T10:00:00+09:00', mainEntityOfPage: `${SITE_URL}${PATH}` },
+    { '@type': 'Article', author: KAKITE_LD, publisher: { '@id': 'https://www.tsuginotenavi.jp/#organization' }, headline: TITLE, description: DESCRIPTION, inLanguage: 'ja', about: { '@type': 'Thing', name: '法人口座の必要書類' }, mentions: ['PayPay銀行', 'ラクスルバンク', '楽天銀行', 'みずほ銀行'].map((name) => ({ '@type': 'BankOrCreditUnion', name })), datePublished: '2026-11-17T10:00:00+09:00', dateModified: '2026-12-09T08:30:00+09:00', mainEntityOfPage: `${SITE_URL}${PATH}` },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: '法人成り', item: `${SITE_URL}/guide/houjin` },
@@ -151,7 +151,7 @@ export default function Page() {
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-bold text-sky-700">銀行4つの公式の記載で比較</p>
-            <h1 id="top" className="text-[28px] font-black leading-tight text-slate-900">法人口座の開設に<br />必要な書類<br /><span className="text-[20px] text-orange-600">設立直後に困るのは、事業内容の資料</span></h1>
+            <h1 id="top" className="text-[28px] font-black leading-tight text-slate-900">法人口座の開設に<br />必要な書類一覧<br /><span className="text-[20px] text-orange-600">設立直後に困るのは、事業内容の資料</span></h1>
             <KakiteLine />
           </div>
           <ul className="grid grid-cols-2 gap-2" aria-label="必要書類の早見">
@@ -313,7 +313,7 @@ export default function Page() {
 
         <KakiteNote />
         <p className="text-[11px] leading-relaxed text-slate-400">
-          必要書類は各銀行の公式の記載（2026年11月17日 確認）です。銀行は案内を変えることがあり、会社の状況で求められる書類も変わります。実例は運営会社（BlueAdventures合同会社）が2026年11月に申し込んだときのものです。最終更新：2026年11月17日
+          必要書類は各銀行の公式の記載（2026年11月17日 確認）です。銀行は案内を変えることがあり、会社の状況で求められる書類も変わります。実例は運営会社（BlueAdventures合同会社）が2026年11月に申し込んだときのものです。最終更新：2026年12月9日
         </p>
       </main>
       <LpFooter />

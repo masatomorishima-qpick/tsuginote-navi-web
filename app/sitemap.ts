@@ -85,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 相続税の申告の必要書類チェックリスト（2026-11-11 作成、docs/seisaku-queue.md の T4）。
     {
       url: `${baseUrl}/guide/souzoku/shinkoku-shorui-checklist`,
-      lastModified: new Date("2026-11-11T09:00:00+09:00"),
+      lastModified: new Date("2026-12-08T09:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

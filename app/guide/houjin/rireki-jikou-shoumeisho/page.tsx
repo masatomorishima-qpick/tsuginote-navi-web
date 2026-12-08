@@ -8,7 +8,8 @@ import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
-import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
+import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
+import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 
 /**
  * 履歴事項全部証明書の取り方：2026年4月からの手数料と、法人口座の申込で要るか（2026-11-25 作成。houjin-plan.md の順番表 3）。
@@ -98,7 +99,7 @@ const jsonLd = {
 };
 
 export default function Page() {
-  const hasExit = !!HOUJIN_PARTNERS.raksulBank.href;
+  const hasExit = !!HOUJIN_PARTNERS[BANK_EXIT].href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -143,7 +144,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['tesuryo'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner={BANK_EXIT} />}
 
         <section className={SECTION} aria-labelledby="torikata">
           <h2 id="torikata" className={H2}>取り方と手数料</h2>
@@ -214,10 +215,11 @@ export default function Page() {
           <p className={SRC}>出典：{src(['rakuten', 'mizuho', 'paypay', 'raksul'])}（2026/11/17 確認）・{src(['nenkin'])}（{CHECKED} 確認）</p>
           {hasExit && (
             <HoujinExit
-              lpId={LP_ID} partner="raksulBank" position="iru" lead="出す書類が2種類で済む申込先"
-              note="ラクスルバンクの提出書類は、本人確認書類と事業内容の資料（設立直後は代表者の署名・捺印のある事業計画書も可）です。審査はGMOあおぞらネット銀行で、私たちは設立直後にGMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"
+              lpId={LP_ID} partner={BANK_EXIT} position="iru" lead="ネットの申込なら、履歴事項全部証明書がいらない先"
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : "ラクスルバンクの提出書類は、本人確認書類と事業内容の資料（設立直後は代表者の署名・捺印のある事業計画書も可）です。審査はGMOあおぞらネット銀行で、私たちは設立直後にGMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"}
             />
           )}
+          {hasExit && <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} linkClassName={A} />}
         </section>
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">

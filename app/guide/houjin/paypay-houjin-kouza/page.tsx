@@ -8,7 +8,8 @@ import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
 import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinExitMini from '@/components/houjin/HoujinExitMini';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
-import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
+import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
+import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 
 /**
  * PayPay銀行の法人口座：運営会社が審査に通った実例（2026-11-16 作成）。
@@ -39,6 +40,7 @@ const S = {
   corp: { name: 'PayPay銀行「法人口座を開設するメリット」', url: 'https://www.paypay-bank.co.jp/business/first/corporation.html' },
   multi: { name: 'PayPay銀行「追加口座開設（法人のお客さま）」', url: 'https://www.paypay-bank.co.jp/business/account/multiple.html' },
   raksul: { name: 'GMOあおぞらネット銀行「ラクスルバンク支店に関する特約」', url: 'https://gmo-aozora.com/provision/pdf/raksul_260816.pdf' },
+  docomoHojin: { name: 'ドコモSMTBネット銀行「法人のお客さま」', url: 'https://www.netbk.co.jp/contents/hojin/' },
 } as const;
 type K = keyof typeof S;
 
@@ -93,7 +95,7 @@ const jsonLd = {
 };
 
 export default function Page() {
-  const hasExit = !!HOUJIN_PARTNERS.raksulBank.href;
+  const hasExit = !!HOUJIN_PARTNERS[BANK_EXIT].href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -143,7 +145,7 @@ export default function Page() {
           <p className={SRC}>出典：{src(['corp', 'multi', 'docs'])}（{CHECKED} 確認）</p>
         </section>
 
-        {hasExit && <HoujinExitMini lpId={LP_ID} partner="raksulBank" />}
+        {hasExit && <HoujinExitMini lpId={LP_ID} partner={BANK_EXIT} />}
 
         <section className="flex flex-col gap-5" aria-labelledby="keika">
           <h2 id="keika" className={H2}>PayPay銀行の審査の経過（2026年）</h2>
@@ -216,22 +218,31 @@ export default function Page() {
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100"><td className="px-3 py-2.5 font-black text-slate-900">PayPay銀行</td><td className="px-3 py-2.5 text-right">145円</td></tr>
-                <tr className="border-t border-slate-100"><td className="px-3 py-2.5 font-black text-slate-900">ラクスルバンク<br /><span className="text-[11px] font-normal text-slate-500">GMOあおぞらネット銀行のラクスルバンク支店</span></td><td className="px-3 py-2.5 text-right">119円</td></tr>
+                {BANK_EXIT === 'docomoBank' ? (
+                  <tr className="border-t border-slate-100"><td className="px-3 py-2.5 font-black text-slate-900">ドコモSMTBネット銀行</td><td className="px-3 py-2.5 text-right">100円</td></tr>
+                ) : (
+                  <tr className="border-t border-slate-100"><td className="px-3 py-2.5 font-black text-slate-900">ラクスルバンク<br /><span className="text-[11px] font-normal text-slate-500">GMOあおぞらネット銀行のラクスルバンク支店</span></td><td className="px-3 py-2.5 text-right">119円</td></tr>
+                )}
               </tbody>
             </table>
           </div>
-          <p className="flex items-start gap-2 text-[13px] text-slate-700"><Info size={18} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />差は1件26円。振込が月30件なら月780円です。振込が多い会社は、支払い用の口座を分けると安くなります。</p>
-          <p className={SRC}>出典：{src(['corp', 'raksul'])}（{CHECKED} 確認）。PayPay銀行は、新しく口座を作った人に、開設の翌々月末まで他行あての振込を月5回無料にしています。</p>
-          <Link href="/guide/houjin/raksulbank" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">ラクスルバンクの審査と申し込める会社<ArrowRight size={14} aria-hidden="true" /></Link>
+          <p className="flex items-start gap-2 text-[13px] text-slate-700"><Info size={18} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />{BANK_EXIT === 'docomoBank' ? '差は1件45円。振込が月30件なら月1,350円です。' : '差は1件26円。振込が月30件なら月780円です。'}振込が多い会社は、支払い用の口座を分けると安くなります。</p>
+          <p className={SRC}>出典：{src(['corp', BANK_EXIT === 'docomoBank' ? 'docomoHojin' : 'raksul'])}（{BANK_EXIT === 'docomoBank' ? '2026/12/08' : CHECKED} 確認）。PayPay銀行は、新しく口座を作った人に、開設の翌々月末まで他行あての振込を月5回無料にしています。</p>
+          {BANK_EXIT === 'docomoBank' ? (
+            <Link href="/guide/houjin/docomo-smtb-shinsa" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">ドコモSMTBネット銀行で落ちた申込の記録<ArrowRight size={14} aria-hidden="true" /></Link>
+          ) : (
+            <Link href="/guide/houjin/raksulbank" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">ラクスルバンクの審査と申し込める会社<ArrowRight size={14} aria-hidden="true" /></Link>
+          )}
         </section>
 
         {hasExit && (
           <section className="flex flex-col gap-5" aria-labelledby="exit">
             <h2 id="exit" className="sr-only">申込先</h2>
             <HoujinExit
-              lpId={LP_ID} partner="raksulBank" position="bottom" lead="支払い用の2つ目の法人口座に"
-              note="審査はGMOあおぞらネット銀行です。私たちは設立直後に、GMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"
+              lpId={LP_ID} partner={BANK_EXIT} position="bottom" lead="支払い用の2つ目の法人口座に"
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : "審査はGMOあおぞらネット銀行です。私たちは設立直後に、GMOあおぞらネット銀行に直接申し込んで通りませんでした。それを知ったうえで、申込先の一つとして載せています。"}
             />
+            <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} />
           </section>
         )}
 

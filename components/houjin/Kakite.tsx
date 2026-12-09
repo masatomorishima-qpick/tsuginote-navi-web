@@ -34,7 +34,7 @@ export function KakiteLine() {
 }
 
 /** ページの下の囲み */
-export function KakiteNote() {
+export function KakiteNote({ basis = '銀行・法務局の公式の案内' }: { basis?: string } = {}) {
   return (
     <aside className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200" aria-label="このページを書いた人">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><UserRound size={18} aria-hidden="true" /></span>
@@ -42,7 +42,7 @@ export function KakiteNote() {
         <span className="text-[11px] text-slate-500">このページを書いた人</span>
         <span className="text-[14px] font-black text-slate-900">{KAKITE.name}</span>
         <span className="text-[12px] text-slate-600">{KAKITE.role}</span>
-        <span className="mt-1 text-[12px] leading-relaxed text-slate-600">2026年10月に合同会社を設立し、設立の登記と法人口座の申し込みを自分で行いました。法人口座は3つの銀行に申し込み、PayPay銀行で開設しています。このページは、そのときの記録と、銀行・法務局の公式の案内をもとに書いています。</span>
+        <span className="mt-1 text-[12px] leading-relaxed text-slate-600">2026年10月に合同会社を設立し、設立の登記と法人口座の申し込みを自分で行いました。法人口座は3つの銀行に申し込み、PayPay銀行で開設しています。このページは、そのときの記録と、{basis}をもとに書いています。</span>
         <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
           <a href={KAKITE.x} rel="me noopener" target="_blank" className="text-sky-800 underline underline-offset-2">X（@mm_simori）</a>
           <a href={KAKITE.company} rel="noopener" target="_blank" className="text-sky-800 underline underline-offset-2">運営会社</a>

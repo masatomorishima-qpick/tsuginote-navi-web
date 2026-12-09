@@ -93,6 +93,7 @@ const HOUJIN_PAGES = [
   { href: '/guide/houjin/aoiro-shinsei-houjin', t: '青色申告の承認申請書（法人）', s: '設立1期目の期限を日付で計算', icon: CalendarDays },
   { href: '/guide/houjin/raksulbank', t: 'ラクスルバンク', s: '審査はGMOあおぞら。手数料と申し込める会社', icon: Coins },
   { href: '/guide/houjin/kyuujitai-touki', t: '登記で旧字体がエラー', s: '印鑑証明書の「塚」が使えなかった実例', icon: Stamp },
+  { href: '/guide/houjin/shoken-houjin-kouza', t: 'SBI証券・楽天証券の法人口座', s: '必要書類の比較と、先に作る銀行口座', icon: Landmark },
 ];
 
 const FAQS = [

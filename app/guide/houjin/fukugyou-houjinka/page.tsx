@@ -15,7 +15,7 @@ import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
  * 副業の法人化（会社員の記録）（2026-12-09 作成）。
  * N1（docs/houjin-plan.md「N1」）：会社員を続けながら副業を1人の会社にした人・しようとしている人。
  * 受ける言葉（キーワードプランナー 2025/11〜2026/10 の月平均、12/9 12時）：副業 法人化 140（競り合い 低、3か月 +57%）／
- *   会社員 法人設立 90／サラリーマン 法人化 70／副業 合同会社 70／マイクロ法人 会社員 30／合同会社 設立 副業 20（どれも低）。
+ *   マイクロ法人 サラリーマン 390（低、12/9 14時に追加）／会社員 法人設立 90／サラリーマン 法人化 70／副業 合同会社 70／マイクロ法人 会社員 30／合同会社 設立 副業 20（どれも低）。
  * 上位（12/9）：freee・マネーフォワード・創業手帳・専門家の解説。メリット・デメリットと手順の一般論が中心で、
  *   会社員が実際に設立してから口座・届出・名義変更まで、日付と日数で並べた記録がない。
  * 体験は houjin-plan.md「実体験の事実」だけ。就業規則は厚生労働省の記載だけ（12/9 確認）。
@@ -24,8 +24,8 @@ import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
 const LP_ID = 'guide-houjin-fukugyou-houjinka';
 const PATH = '/guide/houjin/fukugyou-houjinka';
 const CHECKED = '2026/12/09';
-const TITLE = '副業の法人化｜会社員のまま合同会社を設立した記録、口座・名義変更までの順番と日数';
-const DESCRIPTION = '会社員のまま副業を法人化した記録。合同会社を自分で電子申請して設立し、役員報酬0円・社会保険は本業のままで始めた。法人口座は3つの銀行に申し込んで1つ通り、設立から19日。つまずいたのは旧字体・住所の入力・会社の印鑑。会社員が法人設立する前に確かめる就業規則も。';
+const TITLE = '副業の法人化｜サラリーマンのまま合同会社（マイクロ法人）を設立した記録と日数';
+const DESCRIPTION = 'サラリーマンのまま副業を法人化し、代表1人だけの合同会社（いわゆるマイクロ法人）を作った記録。自分で電子申請して設立し、役員報酬0円・社会保険は本業のままで始めた。法人口座は3つの銀行に申し込んで1つ通り、設立から19日。つまずいたのは旧字体・住所の入力・会社の印鑑。会社員が法人設立する前に確かめる就業規則も。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -73,6 +73,7 @@ const FAQS = [
   { q: '会社員でも副業を法人化できますか？', a: '私たちの代表は、会社員を続けたまま合同会社を設立しました。ただ、勤め先の就業規則は会社ごとに違います。厚生労働省は2018年1月にモデル就業規則を改め、「許可なく他の会社等の業務に従事しないこと」という決まりを削り、副業・兼業の決まりを新しく設けましたが、勤め先の決まりは先に確かめてください。' },
   { q: '副業の法人化は、何日くらいかかりましたか？', a: '私たちは2026年10月28日に設立し、法人口座の審査に通ったのは設立から19日後（最初の申込から9日後）でした。口座は3つの銀行に申し込み、通ったのは1つです。アフィリエイトの登録を会社の名義に変える手続きは、設立から41日たった12月8日の時点でも終わっていません。' },
   { q: '会社員のまま法人化するとき、役員報酬はどうしましたか？', a: '役員報酬は0円で始め、社会保険は本業の会社のままです。役員報酬を払い始めると、本業の会社と自分の会社の両方で社会保険に加入する届出が要ります（日本年金機構の案内）。' },
+  { q: 'サラリーマンがマイクロ法人で役員報酬を受けると、社会保険はどうなりますか？', a: '日本年金機構の案内では、役員報酬を受けて本業の会社と自分の会社の2つで社会保険に加入することになったら、本人が「被保険者所属選択・二以上事業所勤務届」を出します。保険料を計算するもとになる月の報酬額（標準報酬月額）は、2つの会社の報酬を合わせて決まり、保険料は2つの会社に按分されます。決まった標準報酬月額と保険料額は、それぞれの会社に通知されます。本業の会社にも通知が届きます。' },
   { q: '副業の法人化で、つまずいた所はどこですか？', a: '印鑑証明書の住所の旧字体が電子申請で入力できなかったこと、口座の申込で会社の住所を登記と違う住所にしたこと、会社の印鑑を作らずにいて名義変更で必須と言われたことの3つです。' },
 ];
 
@@ -106,7 +107,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-12-09" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-12-09" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -124,7 +125,7 @@ export default function Page() {
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-bold text-sky-700">資本金50万円・役員報酬0円・社会保険は本業のまま</p>
-            <h1 id="top" className="text-[27px] font-black leading-tight text-slate-900">副業の法人化<br /><span className="text-[19px] text-orange-600">会社員のまま合同会社を<br />設立した記録と日数</span></h1>
+            <h1 id="top" className="text-[27px] font-black leading-tight text-slate-900">副業の法人化<br /><span className="text-[19px] text-orange-600">サラリーマンのまま<br />合同会社（マイクロ法人）を設立した記録と日数</span></h1>
             <KakiteLine />
           </div>
           <ul className="grid grid-cols-3 gap-2" aria-label="要点">
@@ -141,7 +142,7 @@ export default function Page() {
           </ul>
           <p className="rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-slate-800 ring-1 ring-slate-200">
             <span className="mb-1 block text-[12px] font-black text-sky-700">結論</span>
-            私たちの代表は会社員を続けながら、個人で1年以上運営していた副業（ホームページの広告と紹介料）を、資本金50万円の合同会社にしました。役員報酬は0円で、社会保険は本業の会社のままです。設立のあと最初に手間取ったのは法人口座で、3つの銀行に申し込んで通ったのは1つ、設立から19日後でした。法人化を決める前に、勤め先の就業規則と、法人化の損得を確かめてください。
+            私たちの代表は会社員を続けながら、個人で1年以上運営していた副業（ホームページの広告と紹介料）を、資本金50万円で、代表1人だけの合同会社（いわゆるマイクロ法人）にしました。役員報酬は0円で、社会保険は本業の会社のままです。設立のあと最初に手間取ったのは法人口座で、3つの銀行に申し込んで通ったのは1つ、設立から19日後でした。法人化を決める前に、勤め先の就業規則と、法人化の損得を確かめてください。
           </p>
         </section>
 

@@ -269,7 +269,7 @@ export default function Page() {
 
         <nav aria-label="あわせて読む" className="flex flex-col gap-2">
           {[
-            { href: '/guide/houjin/goudou-houjin-kouza', t: '合同会社の法人口座開設', s: '審査は株式会社と同じ流れ、ネット銀行3つに申し込んだ記録' },
+            { href: '/guide/houjin/goudou-houjin-kouza', t: '合同会社の法人口座開設', s: '審査の流れは株式会社と同じ、ネット銀行3つに申し込んだ記録' },
             { href: '/guide/houjin/kouza-tsukurenai', t: '法人口座が作れない', s: '3つの銀行に申し込んだ記録と、申込前のチェック表' },
             { href: '/guide/houjin/docomo-smtb-shinsa', t: 'ドコモSMTBネット銀行（旧住信SBIネット銀行）の審査に落ちた', s: '社名の英字が1文字抜けていた申込の記録' },
             { href: '/guide/houjin/rireki-jikou-shoumeisho', t: '履歴事項全部証明書の取り方', s: '申込の入力を照らし合わせる書類' },

@@ -147,7 +147,7 @@ const categories = [
     name: '法人成り',
     description: '設立直後の法人口座の開設を、運営会社がネット銀行3つに申し込んだ記録で。流れ・準備・銀行の違い。',
     articles: [
-      { href: '/guide/houjin/goudou-houjin-kouza', title: '合同会社の法人口座開設｜審査は株式会社と同じ流れ、ネット銀行3つに申し込んだ記録' },
+      { href: '/guide/houjin/goudou-houjin-kouza', title: '合同会社の法人口座開設｜審査の流れは株式会社と同じ、ネット銀行3つに申し込んだ記録' },
       { href: '/guide/houjin/fukugyou-houjinka', title: '副業の法人化｜会社員のまま合同会社を設立した記録、口座・名義変更までの順番と日数' },
       { href: '/guide/houjin/yakuin-housyu-zero-shakaihoken', title: '役員報酬0円の社会保険はどうなる？｜会社員のまま合同会社を作った実例と、払い始めたときの届出' },
       { href: '/guide/houjin/affiliate-houjinka', title: 'アフィリエイト・ブログを法人化したらやること｜名義変更と法人口座、印鑑でつまずいた実例' },

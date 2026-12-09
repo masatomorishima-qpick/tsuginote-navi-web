@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, FileText, Globe, Landmark, MapPin, Type, XCircle } from 'lucide-react';
+import { ArrowRight, Briefcase, CheckCircle2, FileText, Globe, Landmark, Layers, UserCheck, Wallet, XCircle } from 'lucide-react';
 import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
@@ -26,7 +26,7 @@ import { HOUJIN_PARTNERS, BANK_EXIT } from '@/lib/houjin/partners';
 const LP_ID = 'guide-houjin-goudou-houjin-kouza';
 const PATH = '/guide/houjin/goudou-houjin-kouza';
 const CHECKED = '2026/12/09';
-const TITLE = '合同会社の法人口座開設｜審査は株式会社と同じ流れ、ネット銀行3つに申し込んだ記録';
+const TITLE = '合同会社の法人口座開設｜審査の流れは株式会社と同じ、ネット銀行3つに申し込んだ記録';
 const DESCRIPTION = '合同会社の法人口座開設は、みずほ銀行の案内では申込方法と審査の流れが株式会社と変わらず、合同会社であることだけで通りにくくはならない。ただし合同会社だとネットで申し込めない銀行もある。設立直後の合同会社がネット銀行3つに申し込み、1つ通った記録と、社名・住所・口座名義で気をつける所。';
 
 export const metadata: Metadata = {
@@ -44,28 +44,30 @@ type K = keyof typeof S;
 
 /** みずほ銀行の案内（12/9 確認） */
 const KOUSHIKI = [
-  { icon: Landmark, h: '申込と審査の流れは同じ', s: '法人口座の申込方法や審査の流れは、法人の形態で違いはない' },
-  { icon: CheckCircle2, h: '合同会社だけで落ちない', s: '「合同会社であること」だけの理由で、審査に通りにくいことはない' },
-  { icon: Globe, h: 'ネットで申し込めない銀行も', s: '金融機関によっては、合同会社だとネットで申し込めない場合がある。先に確かめる' },
+  { icon: Landmark, h: '審査の流れは株式会社と同じ', s: '法人口座の申込方法や審査の流れに、法人の形態による違いはない' },
+  { icon: CheckCircle2, h: '合同会社というだけで不利にならない', s: '「合同会社であること」だけの理由で、審査に通りにくいことはない' },
+  { icon: Globe, h: 'ただし、ネットで申し込めない銀行も', s: '金融機関によっては、合同会社だとネットで申し込めない場合がある。先に確かめる' },
 ] as const;
 
-/** 合同会社が申込で気をつける所（実例） */
-const KIWOTSUKE = [
-  { icon: Type, h: '社名は登記と1文字も違えない', s: '社名に英字が入る私たちは、ドコモSMTBネット銀行の申込で英字が1文字抜けていた。結果は見合わせ（理由は知らされていない）', href: '/guide/houjin/docomo-smtb-shinsa' },
-  { icon: MapPin, h: '住所は登記の本店どおり', s: 'PayPay銀行の申込で会社の住所に自宅を入れ、登記と違って止まった。申し込み直して通った', href: '/guide/houjin/paypay-houjin-kouza' },
-  { icon: FileText, h: '口座名義のカナは「ド）」', s: '合同会社は「ド」と略す。社名の前なら「ド）」、後ろなら「（ド」', href: '/guide/houjin/goudou-kouza-meigi' },
+/** 合同会社の口座開設の必要書類（みずほ銀行の記載だけ） */
+const SHORUI = [
+  { icon: FileText, h: '登記事項証明書', s: '履歴事項全部証明書など。多くの銀行で出す' },
+  { icon: UserCheck, h: '実質的支配者が確かめられる書類', s: '多くの銀行で出す' },
+  { icon: Briefcase, h: '事業の実態が分かる資料', s: '発注書・業務委託契約書・許認可の書類。ホームページやパンフレットも効果的' },
+  { icon: Wallet, h: '資本金の出どころが分かる書類', s: '通帳のコピー、振込明細書など' },
 ] as const;
 
 const GINKO = [
-  { href: '/guide/houjin/gmo-aozora-shinsa', bank: 'GMOあおぞらネット銀行', when: '11/7 申込 → 11/10 見合わせ', ok: false },
-  { href: '/guide/houjin/docomo-smtb-shinsa', bank: 'ドコモSMTBネット銀行', when: '11/12 申込 → 11/16 見合わせ', ok: false },
-  { href: '/guide/houjin/paypay-houjin-kouza', bank: 'PayPay銀行', when: '11/12 申込 → 11/16 通過（設立から19日後）', ok: true },
+  { href: '/guide/houjin/gmo-aozora-shinsa', bank: 'GMOあおぞらネット銀行', when: '11/7 申込 → 11/10 見合わせ（審査に通らず）', ok: false },
+  { href: '/guide/houjin/docomo-smtb-shinsa', bank: 'ドコモSMTBネット銀行（旧 住信SBIネット銀行）', when: '11/12 申込 → 11/16 見合わせ（審査に通らず）。申込の社名の英字が1文字抜けていた（理由は知らされていない）', ok: false },
+  { href: '/guide/houjin/paypay-houjin-kouza', bank: 'PayPay銀行', when: '11/12 申込 → 会社の住所に自宅を入れて止まり、申し込み直し → 11/16 通過（設立から19日後）', ok: true },
 ] as const;
 
 const FAQS = [
   { q: '合同会社でも法人口座は作れますか？', a: '作れます。みずほ銀行の案内では、法人口座の申込方法や審査の流れに、法人の形態による違いはありません。私たちの合同会社は、ネット銀行3つに申し込み、PayPay銀行の審査に設立から19日後に通りました。' },
-  { q: '合同会社は審査に通りにくいですか？', a: 'みずほ銀行の案内では、「合同会社であること」だけの理由で審査に通りにくいことはありません。審査では事業の中身や実態、代表者の信用情報などをまとめて見るとしています。' },
-  { q: '合同会社の口座開設に必要な書類は何ですか？', a: '銀行ごとに違いますが、手続きをする人の本人確認書類と、事業内容が分かる資料が軸です。みずほ銀行は、多くの銀行で登記事項証明書（履歴事項全部証明書など）や実質的支配者の確認ができる書類が要るとしています。銀行4つの一覧は「法人口座の必要書類」のページにまとめています。' },
+  { q: '合同会社は審査に通りにくいですか？', a: 'みずほ銀行の案内では、「合同会社であること」だけの理由で審査に通りにくいことはありません。審査の項目は多く、法人の形態や資本金だけでは判断せず、事業の実態や代表者の信用情報などをまとめて見るとしています。' },
+  { q: '合同会社におすすめの法人口座はどこですか？', a: '会社によって合う銀行は違うため、1つには決められません。選ぶときは、合同会社でもネットから申し込めるかを公式の案内で先に確かめ（みずほ銀行は、合同会社だとネットで申し込めない銀行もあるとしています）、2つ以上に同時に申し込むと、結果を待つ日数を減らせます。私たちはネット銀行3つに申し込み、PayPay銀行の審査に通りました。' },
+  { q: '合同会社の口座開設に必要な書類は何ですか？', a: 'みずほ銀行は、多くの銀行で登記事項証明書（履歴事項全部証明書など）と、実質的支配者を確かめられる書類が要るとしています。事業の実態を示す資料（発注書・業務委託契約書・許認可の書類、ホームページやパンフレット）や、資本金の出どころが分かる書類（通帳のコピー・振込明細書など）も挙げています。求められる書類は銀行ごとに違い、4つの銀行の一覧は「法人口座の必要書類」のページにまとめています。' },
   { q: '合同会社の口座名義はどう書きますか？', a: 'カナの口座名義では合同会社を「ド」と略し、社名の前なら「ド）」、後ろなら「（ド」です。詳しくは「合同会社の口座名義の書き方」のページにまとめています。' },
 ];
 
@@ -122,8 +124,8 @@ export default function Page() {
           </div>
           <ul className="grid grid-cols-3 gap-2" aria-label="要点">
             {[
-              { big: '同じ', s: '申込と審査の流れは株式会社と同じ' },
-              { big: '1/3', s: '申し込んで通った銀行の数' },
+              { big: '同じ', s: '審査の流れは株式会社と同じ' },
+              { big: '1つ', s: '3つの銀行に申し込み、通った数' },
               { big: '19日', s: '設立から審査に通るまで' },
             ].map((k) => (
               <li key={k.s} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-3.5 text-center ring-1 ring-slate-200">
@@ -134,7 +136,7 @@ export default function Page() {
           </ul>
           <p className="rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-slate-800 ring-1 ring-slate-200">
             <span className="mb-1 block text-[12px] font-black text-sky-700">結論</span>
-            合同会社でも法人口座は作れます。みずほ銀行の案内では、申込方法と審査の流れは法人の形態で変わらず、合同会社であることだけで通りにくくはなりません。ただし、合同会社だとネットで申し込めない銀行もあります。私たちの合同会社はネット銀行3つに申し込み、通ったのは1つ、設立から19日後でした。
+            合同会社でも、会社名義の銀行口座（法人口座）は作れます。みずほ銀行の案内では、申込方法と審査の流れは法人の形態で変わらず、合同会社であることだけで通りにくくはなりません。ただし、合同会社だとネットで申し込めない銀行もあります。私たちの合同会社はネット銀行3つに申し込み、通ったのは1つ、設立から19日後でした。
           </p>
         </section>
 
@@ -148,26 +150,26 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-700">審査では、事業の中身と実態、代表者の信用情報などをまとめて見るとしています。事業の実態を示す資料として、発注書・業務委託契約書・許認可の書類、ホームページやパンフレットを挙げています。</p>
+          <p className="text-[13px] leading-relaxed text-slate-700">みずほ銀行は、審査では法人の形態や資本金だけで判断せず、事業の実態や代表者の信用情報などをまとめて見るとしています。</p>
           <p className={SRC}>出典：{src(['mizuho'])}（{CHECKED} 確認）</p>
         </section>
 
-        <section className={SECTION} aria-labelledby="kiwotsuke">
-          <h2 id="kiwotsuke" className={H2}>合同会社の申込で気をつける3つ</h2>
+        <section className={SECTION} aria-labelledby="shorui">
+          <h2 id="shorui" className={H2}>合同会社の口座開設の必要書類</h2>
           <div className="grid gap-2">
-            {KIWOTSUKE.map((k) => (
-              <Link key={k.h} href={k.href} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 hover:ring-slate-300">
-                <k.icon size={20} className="mt-0.5 shrink-0 text-orange-600" aria-hidden="true" />
-                <span className="flex flex-1 flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">{k.h}</span><span className="text-[12px] leading-relaxed text-slate-600">{k.s}</span></span>
-                <ArrowRight size={16} className="mt-1 shrink-0 text-sky-700" aria-hidden="true" />
-              </Link>
+            {SHORUI.map((k) => (
+              <div key={k.h} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
+                <k.icon size={20} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />
+                <span className="flex flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">{k.h}</span><span className="text-[12px] leading-relaxed text-slate-600">{k.s}</span></span>
+              </div>
             ))}
           </div>
-          <Link href="/guide/houjin/kouza-hitsuyou-shorui" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">銀行4つの必要書類の一覧<ArrowRight size={14} aria-hidden="true" /></Link>
+          <p className="text-[13px] leading-relaxed text-slate-700">求められる書類は銀行ごとに違います。4つの銀行の比べは<Link href="/guide/houjin/kouza-hitsuyou-shorui" className={A}>「法人口座の必要書類」</Link>のページにまとめています。</p>
+          <p className={SRC}>出典：{src(['mizuho'])}（{CHECKED} 確認）</p>
         </section>
 
         <section className={SECTION} aria-labelledby="kiroku">
-          <h2 id="kiroku" className={H2}>私たちの合同会社が申し込んだ銀行</h2>
+          <h2 id="kiroku" className={H2}>合同会社でネット銀行3つに申し込んだ結果</h2>
           <div className="grid gap-2">
             {GINKO.map((g) => (
               <Link key={g.href} href={g.href} className={`flex items-center gap-3 rounded-2xl p-3.5 ring-1 ${g.ok ? 'bg-emerald-50 ring-emerald-200' : 'bg-rose-50 ring-rose-200'}`}>
@@ -177,17 +179,21 @@ export default function Page() {
               </Link>
             ))}
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-700">3つともネットで申し込めました。1つ目の結果（申込から3日後）を待ってから、次の2つに同じ日に申し込んでいます。</p>
+          <p className="text-[13px] leading-relaxed text-slate-700">3つともネット銀行です。1つ目が見合わせ（審査に通らず）になった2日後に、残りの2つへ同じ日に申し込みました。</p>
+          <Link href="/guide/houjin/goudou-kouza-meigi" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">申込の社名・住所の入れ方と、口座名義のカナ（「ド）」）<ArrowRight size={14} aria-hidden="true" /></Link>
           <p className={SRC}>運営会社（BlueAdventures合同会社、2026年10月28日設立・資本金50万円・本店はバーチャルオフィス）の2026年11月の記録</p>
         </section>
 
         {hasExit && (
           <section className={SECTION} aria-labelledby="kouza">
-            <h2 id="kouza" className={H2}>合同会社の申込先の候補</h2>
-            <p className="text-[14px] leading-relaxed text-slate-700">最初から2つ以上の銀行に同時に申し込んでいれば、1つ目の結果を待つ日数は要りませんでした。</p>
+            <h2 id="kouza" className={H2}>合同会社の法人口座の選び方</h2>
+            <ul className="grid gap-2">
+              <li className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200"><Globe size={20} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span className="flex flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">ネットで申し込めるか</span><span className="text-[12px] leading-relaxed text-slate-600">合同会社だとネットで申し込めない銀行もある（みずほ銀行）。公式の案内で先に確かめる</span></span></li>
+              <li className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200"><Layers size={20} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" /><span className="flex flex-col gap-0.5"><span className="text-[14px] font-black text-slate-900">2つ以上に同時に</span><span className="text-[12px] leading-relaxed text-slate-600">振り返ると、1つ目の結果を待った5日間（11/7〜11/12）は、最初から2つ以上に同時に申し込めば要らなかった</span></span></li>
+            </ul>
             <HoujinExit
               lpId={LP_ID} partner={BANK_EXIT} position="kouza" lead="ほかの銀行と同時に申し込む先の候補"
-              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : '口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで通りませんでした。まだ申し込んでいない会社が、ほかの銀行と同時に申し込む先の一つとして載せています。'}
+              note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : '口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで通りませんでした。GMOあおぞらネット銀行にまだ申し込んでいない会社が、ほかの銀行と同時に申し込む先の一つとして載せています。'}
             />
             <HoujinPartnerSrc partner={BANK_EXIT} className={SRC} linkClassName={A} />
           </section>
@@ -216,7 +222,7 @@ export default function Page() {
 
         <KakiteNote basis="銀行の申込の記録と、みずほ銀行の公式の案内" />
         <p className="text-[11px] leading-relaxed text-slate-400">
-          審査の考え方は、みずほ銀行の公式の記載（{CHECKED} 確認）をもとにしています。審査の基準は銀行ごとに違い、公開されていません。実例は運営会社（BlueAdventures合同会社）の2026年11月の申込です。最終更新：2026年12月9日
+          審査の考え方は、みずほ銀行の公式の記載（{CHECKED} 確認）をもとにしています。審査の基準は銀行ごとに違います。実例は運営会社（BlueAdventures合同会社）の2026年11月の申込です。最終更新：2026年12月9日
         </p>
       </main>
       <LpFooter />

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowDown, FileStack, Network } from 'lucide-react';
+import { ArrowDown, FileStack, Network, Users } from 'lucide-react';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import SouzokuArticle, { A, H2, NumberedCards, SECTION, SOUZOKU_FILES, SRC, SouzokuDownload, jsonLdFor } from '@/components/souzoku/SouzokuArticle';
 import DATA from '@/lib/souzoku/haifu-data.json';
@@ -8,6 +8,7 @@ import DATA from '@/lib/souzoku/haifu-data.json';
 /**
  * 相続関係説明図のひな形（2026-11-05 新設）。
  * 受ける言葉：相続関係説明図 テンプレート（1,000回/月、前年比+48%）・書き方・エクセル。
+ * 2026-12-09 v3：図で数えた相続人の数から、相続税の申告の目安（基礎控除）へつなぐ節を、出口のすぐ上に足す。
  * 出口：相続アシスト（2026-11-24 v2。いい相続は申請中でボタンが出ず、出口のないページだったため替えた）。文言の元：法務局の記載例。
  */
 const LP_ID = 'guide-souzoku-setsumeizu';
@@ -31,15 +32,17 @@ const FAQS = [
 
 export default function Page() {
   const S = DATA.sources;
+  const K = DATA.zei.kiso;
+  const man = (v: number) => `${(v / 10000).toLocaleString('ja-JP')}万円`;
   const jsonLd = jsonLdFor({ url: `${SITE_URL}${PATH}`, title: TITLE, description: DESCRIPTION, crumb: '相続関係説明図のひな形', faqs: FAQS, date: '2026-11-05' });
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v2-2026-11-24" path={PATH} eyebrow="相続の手続き"
+        lpId={LP_ID} version="v3-2026-12-09" path={PATH} eyebrow="相続の手続き"
         title={<>相続関係説明図<br />のひな形</>}
         download={<SouzokuDownload icon={Network} h="相続関係説明図のひな形" s="配偶者と子3人まで。行を足して使える" files={SOUZOKU_FILES.setsumeizu} />}
-        partner="souzokuAssist" exitLead="戸籍集めから相続税の申告まで、まとめて頼む" faqs={FAQS} updated="2026年11月5日"
+        partner="souzokuAssist" exitLead="戸籍集めから相続税の申告まで、まとめて頼む" faqs={FAQS} updated="2026年12月9日"
       >
         <section className={SECTION} aria-labelledby="zu">
           <h2 id="zu" className={H2}>図の形</h2>
@@ -71,6 +74,22 @@ export default function Page() {
           </ul>
           <p className={SRC}>出典：<a href={S.houmuKisai.url} target="_blank" rel="noopener noreferrer" className={A}>{S.houmuKisai.name}</a>（{DATA.checkedAt.split('-').join('/')} 確認）</p>
           <Link href="/guide/souzoku/koseki-atsumekata" className="rounded-xl bg-white p-3 text-[13px] font-bold text-sky-800 ring-1 ring-slate-200 hover:ring-slate-300">戸籍をまだ集めていないとき：相続の戸籍の集め方（要る戸籍と広域交付）</Link>
+        </section>
+
+        <section className={SECTION} aria-labelledby="kiso">
+          <h2 id="kiso" className={H2}>相続人の数と、相続税の申告の目安</h2>
+          <p className="text-[14px] leading-relaxed text-slate-700">図に書いた相続人の数で、相続税の基礎控除が決まります。遺産の合計が基礎控除を超えると、相続税の申告が要ります。</p>
+          <ul className="grid grid-cols-2 gap-2">
+            {[1, 2, 3, 4].map((n) => (
+              <li key={n} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-3 text-center ring-1 ring-slate-200">
+                <span className="flex items-center gap-1 text-[12px] text-slate-500"><Users size={13} aria-hidden="true" />相続人{n}人</span>
+                <span className="text-[16px] font-black text-orange-600">{man(K.base + K.per * n)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[13px] leading-relaxed text-slate-600">基礎控除は{man(K.base)}＋{man(K.per)}×相続人の数。相続を放棄した人も数に入れます。養子は、実の子がいれば1人まで、いなければ2人までです。特例で基礎控除以下になるときも、申告が要ることがあります。</p>
+          <Link href="/guide/souzoku/souzokuzei-keisan" className="rounded-xl bg-white p-3 text-[13px] font-bold text-sky-800 ring-1 ring-slate-200 hover:ring-slate-300">基礎控除を超えそうなとき：相続税がいくらになるかの目安（無料の計算）</Link>
+          <p className={SRC}>出典：<a href={S.nta4152.url} target="_blank" rel="noopener noreferrer" className={A}>{S.nta4152.name}</a>・<a href={S.nta4205.url} target="_blank" rel="noopener noreferrer" className={A}>{S.nta4205.name}</a>（{DATA.zei.checkedAt.split('-').join('/')} 確認）</p>
         </section>
       </SouzokuArticle>
     </>

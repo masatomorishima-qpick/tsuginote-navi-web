@@ -210,7 +210,7 @@ export default function Page() {
 
         <HoujinLinks items={[
           { href: '/guide/houjin/setsuritsu-go-yarukoto', title: '合同会社を作った後にやること', sub: '順番と日数' },
-          { href: '/guide/houjin/houjin-setsuritsu-todokedesho', title: '法人設立届出書の書き方', sub: '合同会社の欄ごとの記入と期限' },
+          { href: '/guide/houjin/affiliate-houjinka', title: 'アフィリエイト・ブログを法人化したら', sub: '名義変更と法人口座、印鑑の実例' },
           { href: '/guide/houjin/kouza-sokujitsu', title: '法人口座を即日・最短で作れる銀行', sub: '銀行ごとの公式の最短日数と条件' },
           { href: '/guide/houjin', title: '法人成りのページ一覧', sub: '設立から口座まで、つまずいた所' },
         ]} />

@@ -26,7 +26,7 @@ const LP_ID = 'guide-houjin-yakuin-zero-shakaihoken';
 const PATH = '/guide/houjin/yakuin-housyu-zero-shakaihoken';
 const CHECKED = '2026/12/09';
 const TITLE = '役員報酬0円の社会保険はどうなる？｜会社員のまま合同会社を作った実例と、払い始めたときの届出';
-const DESCRIPTION = '役員報酬0円の社会保険を、日本年金機構の案内で整理。法人は1人でも加入が義務の事業所で、被保険者は給与などを受ける人。役員報酬を払い始めると、本業と2つの会社で加入する届出が要り、決まった保険料はそれぞれの会社に通知される。会社員のまま0円で始めた実例も。';
+const DESCRIPTION = '役員報酬0円の社会保険を、日本年金機構の案内で整理しました。法人は代表1人でも、常に人を使用していれば加入が義務です。被保険者は、働いた対価として給与などを受ける人です。役員報酬を払い始めたら、本業の会社と自分の会社の両方で加入する届出が要り、決まった保険料などは両方の会社に通知されます。会社員のまま0円で始めた実例つき。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -46,15 +46,15 @@ type K = keyof typeof S;
 
 /** 払い始めたときの届出（日本年金機構） */
 const TODOKE = [
-  { h: '新規適用届', who: '会社が出す', when: '5日以内', s: '自分の会社が社会保険に加入する届出' },
-  { h: '資格取得届', who: '会社が出す', when: '新規適用届と合わせて', s: '代表が自分の会社の被保険者になる届出' },
-  { h: '被保険者所属選択・二以上事業所勤務届', who: '本人が出す', when: '10日以内', s: '本業と自分の会社のどちらを主にするかを選ぶ届出' },
+  { h: '新規適用届', who: '代表として出す', when: '加入の要件を満たしてから5日以内', s: '自分の会社が社会保険に加入する届出' },
+  { h: '資格取得届', who: '代表として出す', when: '期限は年金事務所で確認', s: '代表が自分の会社の被保険者になる届出' },
+  { h: '被保険者所属選択・二以上事業所勤務届', who: '個人として出す', when: '2つの会社で加入することになってから10日以内', s: '本業と自分の会社のどちらを主にするかを選ぶ届出' },
 ] as const;
 
 const FAQS = [
-  { q: '役員報酬0円でも、社会保険の手続きは要りますか？', a: '日本年金機構の案内では、法人の事業所は事業主だけでも加入が義務づけられた事業所です。一方で被保険者は、働いた対価として給与などを受ける人です。役員報酬0円で従業員もいないと、報酬を受ける人がいない状態になります。手続きの要否と時期は、年金事務所に確かめてください。' },
-  { q: '会社員が自分の会社で役員報酬を受けると、どうなりますか？', a: '日本年金機構の年金Q&Aでは、新しい会社の新規適用届と資格取得届が要り、本業の会社と自分の会社の両方で加入します。本人は、主にする会社を選ぶ「被保険者所属選択・二以上事業所勤務届」を10日以内に出します。' },
-  { q: '役員報酬を払うと、本業の会社に分かりますか？', a: '日本年金機構の案内では、2つの会社で加入すると、決まった標準報酬月額と保険料額が、それぞれの会社に通知されます。副業の決まりは勤め先の就業規則で確かめてください。' },
+  { q: '役員報酬0円のとき、社会保険の届出はいつ出しますか？', a: '日本年金機構の案内では、常に人を使用する法人は、代表1人だけでも加入が義務です。ここでいう使用は、働いた対価として給与などを受ける関係のことです。役員報酬0円で従業員もいないと、給与などを受ける人がいません。この状態で新規適用届が要るか、いつ出すかは、年金事務所に確かめてください。' },
+  { q: '会社員が自分の会社で役員報酬を受けると、どうなりますか？', a: '日本年金機構の年金Q&Aは、ほかの会社で加入している人が新しく会社を設立し、役員報酬を受ける例です。新しい会社の新規適用届と資格取得届が要り、2つの会社の両方で加入します。本人は、主にする会社を選ぶ「被保険者所属選択・二以上事業所勤務届」を、2つの会社で加入することになってから10日以内に出します。' },
+  { q: '役員報酬を払うと、本業の会社に分かりますか？', a: '日本年金機構の案内では、2つの会社で加入すると、保険料を計算するもとになる月の報酬額（標準報酬月額）は2つの会社の報酬を合わせて決まり、決まった額と保険料額はそれぞれの会社に通知されます。本業の会社にもこの通知が届きます。通知に自分の会社の名前が載るかは、この案内には書かれていません。役員報酬を払い始める前に、勤め先の就業規則で副業の決まりを確かめてください。' },
   { q: '保険料はどう決まりますか？', a: '2つの会社で受ける報酬月額を合わせて標準報酬月額を決め、その保険料を、それぞれの会社で受ける報酬月額に応じて分けます（日本年金機構の案内）。' },
 ];
 
@@ -111,9 +111,9 @@ export default function Page() {
           </div>
           <ul className="grid grid-cols-3 gap-2" aria-label="要点">
             {[
-              { big: '義務', s: '法人は1人でも加入が義務の事業所' },
+              { big: '5日', s: '払い始めたら、会社の加入の届出の期限' },
               { big: '0円', s: '私たちは本業の社会保険のまま' },
-              { big: '10日', s: '払い始めたら2つの会社で加入する届出' },
+              { big: '10日', s: '2つの会社で加入するとき、本人が出す届出の期限' },
             ].map((k) => (
               <li key={k.s} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-3.5 text-center ring-1 ring-slate-200">
                 <span className="text-[20px] font-black leading-none text-orange-600">{k.big}</span>
@@ -123,8 +123,24 @@ export default function Page() {
           </ul>
           <p className="rounded-2xl bg-white p-4 text-[14px] leading-relaxed text-slate-800 ring-1 ring-slate-200">
             <span className="mb-1 block text-[12px] font-black text-sky-700">結論</span>
-            法人は1人でも社会保険の加入が義務の事業所ですが、被保険者になるのは給与などを受ける人です。役員報酬0円で従業員もいないと、報酬を受ける人がいません。手続きの要否と時期は年金事務所に確かめます。役員報酬を払い始めると、本業の会社と自分の会社の2つで加入し、決まった保険料はそれぞれの会社に通知されます。
+            会社（法人）は、代表1人だけでも、常に人を使用していれば社会保険（健康保険・厚生年金保険）の加入が義務です。ここでいう使用は、働いた対価として給与などを受ける関係のことです。役員報酬0円で従業員もいないと、給与などを受ける人がいません。この状態で手続きが要るか、いつ出すかは、年金事務所に確かめてください。役員報酬を払い始めたら、本業の会社と自分の会社の両方で加入する届出を出します。決まった保険料などは、両方の会社に通知されます。
           </p>
+        </section>
+
+        <section className={SECTION} aria-labelledby="junban">
+          <h2 id="junban" className={H2}>0円のいまと、払い始める前後</h2>
+          <ol className="grid gap-2">
+            {[
+              { icon: ShieldCheck, h: '0円のいま', s: '年金事務所に「役員報酬0円・従業員なしで、新規適用届は要るか、いつ出すか」を聞く' },
+              { icon: Briefcase, h: '払い始める前', s: '勤め先の就業規則で副業の決まりを確かめる。役員報酬を払う会社の口座を用意する' },
+              { icon: FileText, h: '払い始めたら', s: '代表として新規適用届と資格取得届、個人として二以上事業所勤務届を出す' },
+            ].map((k, i) => (
+              <li key={k.h} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[13px] font-black text-white">{i + 1}</span>
+                <span className="flex flex-col gap-0.5"><span className="flex items-center gap-1.5 text-[14px] font-black text-slate-900"><k.icon size={16} className="text-sky-700" aria-hidden="true" />{k.h}</span><span className="text-[12px] leading-relaxed text-slate-600">{k.s}</span></span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className={SECTION} aria-labelledby="kurabe">
@@ -133,8 +149,8 @@ export default function Page() {
             <div className="flex flex-col gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
               <span className="flex items-center gap-2 text-[15px] font-black text-slate-900"><ShieldCheck size={18} className="text-sky-700" aria-hidden="true" />役員報酬0円</span>
               <ul className="flex flex-col gap-1.5 text-[13px] leading-relaxed text-slate-700">
-                <li className="flex items-start gap-2"><Building2 size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />法人は事業主だけでも、加入が義務づけられた事業所</li>
-                <li className="flex items-start gap-2"><CircleDollarSign size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />被保険者は、働いた対価として給与などを受ける人。報酬0円で従業員もいないと、受ける人がいない</li>
+                <li className="flex items-start gap-2"><Building2 size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />法人は、事業主1人だけでも、常に人を使用していれば加入が義務</li>
+                <li className="flex items-start gap-2"><CircleDollarSign size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />被保険者は、常に使用され、働いた対価として給与などを受ける70歳未満の人。報酬0円で従業員もいないと、受ける人がいない</li>
                 <li className="flex items-start gap-2"><FileText size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />手続きの要否と時期は、年金事務所に確かめる</li>
               </ul>
               <p className={SRC}>出典：{src(['hihoken', 'shinki'])}（{CHECKED} 確認）</p>
@@ -161,14 +177,14 @@ export default function Page() {
         <section className={SECTION} aria-labelledby="tsuchi">
           <h2 id="tsuchi" className={H2}>本業の会社への通知</h2>
           <div className="flex flex-col gap-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
-            <span className="flex items-center gap-2 text-[15px] font-black text-slate-900"><Bell size={18} className="text-amber-600" aria-hidden="true" />保険料は2つの会社に通知される</span>
+            <span className="flex items-center gap-2 text-[15px] font-black text-slate-900"><Bell size={18} className="text-amber-600" aria-hidden="true" />2つの会社への通知</span>
             <ul className="flex flex-col gap-1.5 text-[13px] leading-relaxed text-slate-700">
-              <li className="flex items-start gap-2"><Scale size={15} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />標準報酬月額は、2つの会社で受ける報酬月額を合わせて決める</li>
+              <li className="flex items-start gap-2"><Scale size={15} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />標準報酬月額（保険料を計算するもとになる月の報酬額）は、2つの会社で受ける報酬月額を合わせて決める</li>
               <li className="flex items-start gap-2"><Scale size={15} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />保険料は、それぞれの会社で受ける報酬月額に応じて分ける</li>
               <li className="flex items-start gap-2"><Bell size={15} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />決まった標準報酬月額と保険料額は、それぞれの会社に通知される</li>
             </ul>
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-600">副業の決まりは、勤め先の就業規則で先に確かめてください。</p>
+          <p className="text-[13px] leading-relaxed text-slate-600">役員報酬を払い始める前に、勤め先の就業規則で副業の決まりを確かめてください。</p>
           <p className={SRC}>出典：{src(['fukusu', 'niijo'])}（{CHECKED} 確認）</p>
         </section>
 
@@ -182,14 +198,14 @@ export default function Page() {
               <dt className="text-slate-500">社会保険</dt><dd className="font-bold text-slate-900">本業の会社のまま</dd>
             </dl>
           </div>
-          <Link href="/guide/houjin/setsuritsu-go-yarukoto" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">役員報酬0円の会社が出した届出と期限<ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href="/guide/houjin/setsuritsu-go-yarukoto" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">会社設立後にやること（役員報酬0円の会社の届出と期限）<ArrowRight size={14} aria-hidden="true" /></Link>
           <p className={SRC}>運営会社（BlueAdventures合同会社）の記録。</p>
         </section>
 
         {hasExit && (
           <section className={SECTION} aria-labelledby="kouza">
             <h2 id="kouza" className={H2}>役員報酬を払う会社の口座</h2>
-            <p className="text-[14px] leading-relaxed text-slate-700">役員報酬を払うにも、売上を受けるにも、会社の口座が要ります。私たちは最初の銀行の結果を待ち、通らなかったあとで次の2つに申し込み、審査に通ったのは設立から19日後でした。1つ目の結果を待たずに申し込めば、その待ち時間は短くできます。</p>
+            <p className="text-[14px] leading-relaxed text-slate-700">役員報酬を払い始める前に、払い出す会社の口座を用意しておきます。私たちは最初の銀行（GMOあおぞらネット銀行）の結果を待ってから次の2つに申し込み、審査に通ったのは設立から19日後でした。1つ目の結果を待たずに申し込めば、その待ち時間は短くできます。</p>
             <HoujinExit
               lpId={LP_ID} partner={BANK_EXIT} position="kouza" lead="同時に申し込む先の候補"
               note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : '口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちました。そこで落ちたことがある会社は、同じ審査になると知ったうえで選んでください。'}

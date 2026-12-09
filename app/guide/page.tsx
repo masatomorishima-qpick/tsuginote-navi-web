@@ -147,6 +147,7 @@ const categories = [
     name: '法人成り',
     description: '設立直後の法人口座の開設を、運営会社がネット銀行3つに申し込んだ記録で。流れ・準備・銀行の違い。',
     articles: [
+      { href: '/guide/houjin/goudou-setsuritsu-jibunde', title: '合同会社を自分で設立する流れと費用｜会社員が1人で電子申請した実例とつまずいた所' },
       { href: '/guide/houjin/setsuritsu-go-yarukoto', title: '会社設立後にやること｜役員報酬0円の合同会社の届出と期限' },
       { href: '/guide/houjin/kouza-tsukurenai', title: '法人口座が作れない・審査に落ちた理由と対策｜3行に申し込み、1行で審査に通った実例' },
       { href: '/guide/houjin/gmo-aozora-shinsa', title: 'GMOあおぞらネット銀行の法人口座、審査に落ちた｜設立直後に出した書類と結果' },

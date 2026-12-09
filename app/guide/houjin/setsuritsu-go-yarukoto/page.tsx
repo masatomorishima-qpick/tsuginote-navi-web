@@ -262,6 +262,7 @@ export default function Page() {
 
         <nav aria-label="あわせて読む" className="flex flex-col gap-2">
           {[
+            { href: '/guide/houjin/goudou-setsuritsu-jibunde', t: '合同会社を自分で設立する流れと費用', s: '会社員が1人で電子申請した実例' },
             { href: '/guide/houjin/kouza-hitsuyou-shorui', t: '法人口座の必要書類', s: '銀行4つの比較と、設立直後の事業内容の資料' },
             { href: '/guide/houjin/kouza-kaisetsu-kikan', t: '法人口座の開設期間', s: '設立から審査通過まで19日の実例' },
             { href: '/guide/houjin/kyuujitai-touki', t: '登記で旧字体がエラー', s: '印鑑証明書の「塚」が使えなかった実例' },

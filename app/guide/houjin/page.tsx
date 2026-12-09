@@ -70,7 +70,7 @@ const CHIGAI = [
 
 const HOUJIN_PAGES = [
   { href: '/guide/houjin/goudou-houjin-kouza', t: '合同会社の法人口座開設', s: 'ネット銀行3つに申し込んだ記録', icon: Landmark },
-  { href: '/guide/houjin/fukugyou-houjinka', t: '副業の法人化', s: '会社員のまま合同会社を作った順番と日数', icon: Briefcase },
+  { href: '/guide/houjin/fukugyou-houjinka', t: '副業の法人化', s: 'サラリーマンのまま合同会社（マイクロ法人）を作った順番と日数', icon: Briefcase },
   { href: '/guide/houjin/yakuin-housyu-zero-shakaihoken', t: '役員報酬0円の社会保険', s: '会社員のまま始めた実例と、払い始めたときの届出', icon: ShieldCheck },
   { href: '/guide/houjin/affiliate-houjinka', t: 'アフィリエイト・ブログを法人化したら', s: '名義変更と法人口座、印鑑の実例', icon: RefreshCw },
   { href: '/guide/houjin/goudou-setsuritsu-jibunde', t: '合同会社を自分で設立する流れと費用', s: '会社員が1人で電子申請した実例', icon: FileText },

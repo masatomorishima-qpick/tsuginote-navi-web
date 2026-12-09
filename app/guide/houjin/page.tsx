@@ -95,6 +95,7 @@ const HOUJIN_PAGES = [
   { href: '/guide/houjin/kyuujitai-touki', t: '登記で旧字体がエラー', s: '印鑑証明書の「塚」が使えなかった実例', icon: Stamp },
   { href: '/guide/houjin/shoken-houjin-kouza', t: 'SBI証券・楽天証券の法人口座', s: '必要書類の比較と、先に作る銀行口座', icon: Landmark },
   { href: '/guide/houjin/shahoryo-kouza-furikae', t: '社会保険料の口座振替ができるネット銀行', s: '一覧に載る3つと、PayPay銀行・楽天銀行', icon: Landmark },
+  { href: '/guide/houjin/goudou-setsuritsu-jibunde', t: '合同会社を自分で設立する流れと費用', s: '会社員が1人で電子申請した実例', icon: FileText },
 ];
 
 const FAQS = [

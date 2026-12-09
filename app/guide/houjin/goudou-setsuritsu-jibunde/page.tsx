@@ -185,7 +185,7 @@ export default function Page() {
         {hasExit && (
           <section className={SECTION} aria-labelledby="kouza">
             <h2 id="kouza" className={H2}>設立のあとの法人口座</h2>
-            <p className="text-[14px] leading-relaxed text-slate-700">私たちは1つ目の結果を待ってから次に申し込んだため、審査に通るまで設立から19日かかりました。1つ落ちるとその日数がまるごと延びるので、2つ以上の銀行に同時に申し込むと早く済みます。</p>
+            <p className="text-[14px] leading-relaxed text-slate-700">私たちは最初の銀行の結果を待ち、通らなかったあとで次の2つに申し込みました。最初の申込から結果まで3日かかり、その間は次へ進めていません。審査に通ったのは設立から19日後です。1つ目の結果を待たずに申し込めば、その待ち時間は短くできます。</p>
             <HoujinExit
               lpId={LP_ID} partner={BANK_EXIT} position="kouza" lead="同時に申し込む先の候補"
               note={BANK_EXIT === 'docomoBank' ? HOUJIN_PARTNERS.docomoBank.exitNote : '口座はGMOあおぞらネット銀行のラクスルバンク支店で、審査も同じ銀行が行います。私たちはGMOあおぞらネット銀行に直接申し込んで落ちました。そこで落ちたことがある会社は、同じ審査になると知ったうえで選んでください。'}

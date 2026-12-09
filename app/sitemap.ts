@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/guide/souzoku/souzoku-kankei-setsumeizu`,
-      lastModified: new Date("2026-11-05T09:00:00+09:00"),
+      lastModified: new Date("2026-12-09T09:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

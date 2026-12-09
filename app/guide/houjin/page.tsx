@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, Coins, FileText, Globe, Landmark, Layers, Send, Stamp, XCircle,
+  ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, Coins, FileText, Globe, Landmark, Layers, RefreshCw, Send, Stamp, XCircle,
 } from 'lucide-react';
 import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
@@ -69,6 +69,7 @@ const CHIGAI = [
 ];
 
 const HOUJIN_PAGES = [
+  { href: '/guide/houjin/affiliate-houjinka', t: 'アフィリエイト・ブログを法人化したら', s: '名義変更と法人口座、印鑑の実例', icon: RefreshCw },
   { href: '/guide/houjin/goudou-setsuritsu-jibunde', t: '合同会社を自分で設立する流れと費用', s: '会社員が1人で電子申請した実例', icon: FileText },
   { href: '/guide/houjin/setsuritsu-go-yarukoto', t: '会社設立後にやること', s: '届出の期限の早い順。役員報酬0円で変わる所', icon: CalendarDays },
   { href: '/guide/houjin/kouza-tsukurenai', t: '法人口座が作れない', s: '3行に申し込み、通ったのは1行', icon: XCircle },

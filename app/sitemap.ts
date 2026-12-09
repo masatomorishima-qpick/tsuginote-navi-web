@@ -572,6 +572,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/guide/houjin/yakuin-housyu-zero-shakaihoken`,
+      lastModified: new Date("2026-12-09T18:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/guide/houjin/affiliate-houjinka`,
       lastModified: new Date("2026-12-09T15:00:00+09:00"),
       changeFrequency: "monthly",

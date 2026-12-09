@@ -267,6 +267,7 @@ export default function Page() {
             { href: '/guide/houjin/kouza-kaisetsu-kikan', t: '法人口座の開設期間', s: '設立から審査通過まで19日の実例' },
             { href: '/guide/houjin/kyuujitai-touki', t: '登記で旧字体がエラー', s: '印鑑証明書の「塚」が使えなかった実例' },
             { href: '/guide/houjin/shoken-houjin-kouza', t: 'SBI証券・楽天証券の法人口座', s: '必要書類の比較と、先に作る銀行口座' },
+            { href: '/guide/houjin/yakuin-housyu-zero-shakaihoken', t: '役員報酬0円の社会保険', s: '払い始めたときの届出と、本業の会社への通知' },
             { href: '/guide/houjin/shahoryo-kouza-furikae', t: '社会保険料の口座振替ができるネット銀行', s: '一覧に載る3つと、PayPay銀行・楽天銀行' },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 hover:ring-slate-300">

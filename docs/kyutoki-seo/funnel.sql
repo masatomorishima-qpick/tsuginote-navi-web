@@ -3,7 +3,9 @@
 -- 自然流入＝広告の印（gclid・utm_source）がない閲覧。
 with e as (
   select lp_id, event_name, visit_id, cta_id, created_at at time zone 'Asia/Tokyo' as jst,
-         coalesce(metadata->>'gclid', metadata->>'utm_source', '') as ad,
+         -- 2026-12-09：AI の答えから来た閲覧（utm_source=openai など。Yahoo! の AI の答えを含む）は広告ではないので ad から外す
+         coalesce(metadata->>'gclid', case when metadata->>'utm_source' ~ '(openai|chatgpt|perplexity|gemini|copilot|claude)' then '' else metadata->>'utm_source' end, '') as ad,
+         coalesce(metadata->>'utm_source', '') as src,
          coalesce(metadata->>'ref', '') as ref
   from public.lp_event_logs
   where lp_id like 'kyutoki-%'

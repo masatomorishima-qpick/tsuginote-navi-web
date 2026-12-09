@@ -4,7 +4,9 @@
 -- 紹介先の押下は event_name = 'partner_click'（cta_id は「紹介先-置き場所」）。
 with e as (
   select lp_id, event_name, visit_id, cta_id,
-         coalesce(metadata->>'gclid', metadata->>'utm_source', '') as ad,
+         -- 2026-12-09：AI の答えから来た閲覧（utm_source=openai など。Yahoo! の AI の答えを含む）は広告ではないので ad から外す
+         coalesce(metadata->>'gclid', case when metadata->>'utm_source' ~ '(openai|chatgpt|perplexity|gemini|copilot|claude)' then '' else metadata->>'utm_source' end, '') as ad,
+         coalesce(metadata->>'utm_source', '') as src,
          coalesce(metadata->>'ref', '') as ref
   from public.lp_event_logs
   where (lp_id like 'guide-souzoku-%' or lp_id like 'guide-hoken-%')
@@ -18,7 +20,7 @@ select
   count(distinct visit_id) filter (where event_name not like 'lp\_%' and event_name <> 'partner_click') as 道具の利用,
   count(distinct visit_id) filter (where event_name = 'partner_click')                                 as 紹介先の押下,
   -- AI の答えから来た閲覧（2026-11-11 から ref を記録。#95 の取り込み後）
-  count(distinct visit_id) filter (where event_name = 'lp_view' and ref ~ '(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)') as AIから来た閲覧,
+  count(distinct visit_id) filter (where event_name = 'lp_view' and (src ~ '(openai|chatgpt|perplexity|gemini|copilot|claude)' or ref ~ '(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)')) as AIから来た閲覧,
   -- 検索から来た閲覧（2026-11-19 追加。ref が検索の画面のもの。自分の確認・巡回などを分母から分けるため）
   count(distinct visit_id) filter (where event_name = 'lp_view' and ad = '' and ref ~ '(google\.|bing\.com|search\.yahoo\.co\.jp|duckduckgo\.com|search\.smt\.docomo\.ne\.jp|service\.smt\.docomo\.ne\.jp)') as 検索から来た閲覧,
   -- 参照元なしの閲覧（2026-11-24 追加。ref は参照元の家の名前だけを記録する〈LpViewTracker〉。11/17〜11/23 は閲覧221のうち186〈84%〉が空。直接・アプリ内の閲覧・機械など。押下率とお金の関門は検索から来た閲覧で見る）

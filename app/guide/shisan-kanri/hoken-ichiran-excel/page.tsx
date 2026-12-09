@@ -421,7 +421,9 @@ export default function HokenIchiranExcelPage() {
             </Link>
             もどうぞ。
           </p>
-          <HokenSoudanBox position="summary" lead="一覧表ができたら、その表を持って無料で相談" />
+          <div id="soudan" className="scroll-mt-20">
+            <HokenSoudanBox position="summary" lead="一覧表ができたら、その表を持って無料で相談" />
+          </div>
         </Section>
         <section className="mt-14">
           <h2 className="border-b border-slate-200 pb-3 text-xl font-semibold text-slate-900">

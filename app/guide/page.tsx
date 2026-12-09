@@ -147,6 +147,7 @@ const categories = [
     name: '法人成り',
     description: '設立直後の法人口座の開設を、運営会社がネット銀行3つに申し込んだ記録で。流れ・準備・銀行の違い。',
     articles: [
+      { href: '/guide/houjin/goudou-setsuritsu-jibunde', title: '合同会社を自分で設立する流れと費用｜会社員が1人で電子申請した実例とつまずいた所' },
       { href: '/guide/houjin/setsuritsu-go-yarukoto', title: '会社設立後にやること｜役員報酬0円の合同会社の届出と期限' },
       { href: '/guide/houjin/kouza-tsukurenai', title: '法人口座が作れない・審査に落ちた理由と対策｜3行に申し込み、1行で審査に通った実例' },
       { href: '/guide/houjin/gmo-aozora-shinsa', title: 'GMOあおぞらネット銀行の法人口座、審査に落ちた｜設立直後に出した書類と結果' },
@@ -159,7 +160,6 @@ const categories = [
       { href: '/guide/houjin/kouza-sokujitsu', title: '法人口座を即日・最短で作れる銀行と条件｜設立19日で審査に通った実例つき' },
       { href: '/guide/houjin/shoken-houjin-kouza', title: 'SBI証券・楽天証券の法人口座の開設｜必要書類を比較、設立直後は銀行口座が先' },
       { href: '/guide/houjin/shahoryo-kouza-furikae', title: '社会保険料の口座振替ができるネット銀行は3つ｜PayPay銀行・楽天銀行は使える？法人の申込手順' },
-      { href: '/guide/houjin/goudou-setsuritsu-jibunde', title: '合同会社を自分で設立する流れと費用｜会社員が1人で電子申請した実例と止まった所' },
       { href: '/guide/houjin/mufg-shinsa', title: '三菱UFJ銀行の法人口座の開設は難しい？審査で聞かれる3つと開設までの期間' },
       { href: '/guide/houjin/resona-shinsa', title: 'りそな銀行の法人口座の審査に落ちたら｜ネットの再申込はできず店頭へ' },
       { href: '/guide/houjin/mizuho-shinsa', title: 'みずほ銀行の法人口座の審査に落ちたら｜公式が挙げる4つの確認点と申込の流れ' },

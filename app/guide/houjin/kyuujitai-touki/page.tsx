@@ -132,6 +132,7 @@ export default function Page() {
             ))}
           </ol>
           <p className="flex items-start gap-2 text-[13px] text-slate-700"><Info size={18} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />どこに聞いても、電子申請での答えは出ませんでした。</p>
+          <Link href="/guide/houjin/goudou-setsuritsu-jibunde" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">合同会社を自分で設立する流れと費用<ArrowRight size={14} aria-hidden="true" /></Link>
         </section>
 
         <section className="flex flex-col gap-5" aria-labelledby="moji">

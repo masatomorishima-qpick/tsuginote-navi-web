@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, Coins, FileText, Globe, Landmark, Layers, RefreshCw, Send, ShieldCheck, Stamp, XCircle,
+  ArrowRight, Briefcase, Building2, CalendarDays, CheckCircle2, Clock, Coins, FileText, Globe, Landmark, Layers, RefreshCw, Send, ShieldCheck, Stamp, XCircle,
 } from 'lucide-react';
 import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
@@ -69,6 +69,7 @@ const CHIGAI = [
 ];
 
 const HOUJIN_PAGES = [
+  { href: '/guide/houjin/fukugyou-houjinka', t: '副業の法人化', s: '会社員のまま合同会社を作った順番と日数', icon: Briefcase },
   { href: '/guide/houjin/yakuin-housyu-zero-shakaihoken', t: '役員報酬0円の社会保険', s: '会社員のまま始めた実例と、払い始めたときの届出', icon: ShieldCheck },
   { href: '/guide/houjin/affiliate-houjinka', t: 'アフィリエイト・ブログを法人化したら', s: '名義変更と法人口座、印鑑の実例', icon: RefreshCw },
   { href: '/guide/houjin/goudou-setsuritsu-jibunde', t: '合同会社を自分で設立する流れと費用', s: '会社員が1人で電子申請した実例', icon: FileText },

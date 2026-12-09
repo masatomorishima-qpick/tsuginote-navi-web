@@ -229,6 +229,7 @@ export default function Page() {
         </section>
 
         <HoujinLinks items={[
+          { href: '/guide/houjin/fukugyou-houjinka', title: '副業の法人化', sub: '会社員のまま合同会社を作った順番と日数' },
           { href: '/guide/houjin/setsuritsu-go-yarukoto', title: '会社設立後にやること', sub: '役員報酬0円の合同会社の届出と期限' },
           { href: '/guide/houjin/kyuyo-shiharai-jimusho-kaisetsu', title: '給与支払事務所等の開設届出書', sub: '役員報酬0円の会社と、納期の特例の計算' },
           { href: '/guide/houjin/shahoryo-kouza-furikae', title: '社会保険料の口座振替ができるネット銀行', sub: '一覧に載る3つと、PayPay銀行・楽天銀行' },

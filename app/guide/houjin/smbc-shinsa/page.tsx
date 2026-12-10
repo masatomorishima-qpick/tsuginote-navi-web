@@ -25,7 +25,7 @@ import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 const LP_ID = 'guide-houjin-smbc-shinsa';
 const PATH = '/guide/houjin/smbc-shinsa';
 const CHECKED = '2026/11/25';
-const TITLE = '三井住友銀行の法人口座の審査に落ちたら｜Trunkの必要書類と見直す点';
+const TITLE = '三井住友銀行の法人口座の審査落ち｜ネット申込（Trunk）の必要書類と見直す点';
 const DESCRIPTION = '三井住友銀行の法人口座を Web（Trunk）で申し込み、審査に落ちたときに見直す点。公式の必要書類は事業内容を確かめる書類1点と本人確認書類で、事業計画書は他の書類が出せない設立間もない会社に限られます。Web面談で事業内容を聞かれること、店頭で申し込む場合の書類も公式の記載から。三井住友銀行以外の3つの銀行に申し込んだ運営会社の実例つき。';
 
 export const metadata: Metadata = {
@@ -103,7 +103,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v3-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v4-2026-12-11" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -121,7 +121,7 @@ export default function Page() {
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-bold text-sky-700">公式の案内と、運営会社の実例</p>
-            <h1 id="top" className="text-[26px] font-black leading-tight text-slate-900">三井住友銀行の<br />法人口座の審査に<br />落ちたら<br /><span className="text-[19px] text-orange-600">必要書類と見直す点</span></h1>
+            <h1 id="top" className="text-[26px] font-black leading-tight text-slate-900">三井住友銀行の<br />法人口座の<br />審査落ち<br /><span className="text-[19px] text-orange-600">ネット申込（Trunk）の必要書類と見直す点</span></h1>
             <KakiteLine />
           </div>
           <ul className="grid grid-cols-3 gap-2" aria-label="公式の数字">

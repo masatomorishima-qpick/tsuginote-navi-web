@@ -23,7 +23,7 @@ import DATA from '@/lib/hoken/haifu-data.json';
  * 出口：保険見直し本舗（レントラックス 7502、新規の無料面談の完了）。
  */
 const LP_ID = 'guide-hoken-50dai';
-const VERSION = 'v1-2026-11-22';
+const VERSION = 'v2-2026-12-10';
 const PAGE_PATH = '/guide/shisan-kanri/hoken-minaoshi-50dai';
 const TITLE = '50代の医療保険の見直しチェックリスト｜医療費の上限の計算つき（無料）';
 const DESCRIPTION = '50代の医療保険の見直しで確かめる9つの点の無料チェックリスト（エクセル・PDF）。2026年8月から上がった高額療養費の上限を区分ごとに計算し、入院給付金の日額と比べられます。更新型の保険料、払い込みの期間、先進医療も。';
@@ -170,6 +170,7 @@ export default function Page() {
               </li>
             ))}
           </ol>
+          <Link href="/guide/shisan-kanri/hoken-minaoshi-checklist" className="flex items-center gap-2 text-[13px] font-bold text-sky-700 underline underline-offset-2">医療保険だけでなく死亡保障もまとめて見直すチェックリスト（無料・エクセル）<ArrowRight size={14} aria-hidden="true" /></Link>
           <Link href="/guide/shisan-kanri/hoken-minaoshi-gan" className="flex items-center gap-2 text-[13px] font-bold text-sky-700 underline underline-offset-2">がん保険の見直しチェックリスト（診断給付金・先進医療の費用）<ArrowRight size={14} aria-hidden="true" /></Link>
           <Link href="/guide/shisan-kanri/hoken-minaoshi-teinen" className="flex items-center gap-2 text-[13px] font-bold text-sky-700 underline underline-offset-2">定年退職のときの見直し（健康保険の期限の計算つき）<ArrowRight size={14} aria-hidden="true" /></Link>
         </section>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { BadgeCheck, FileSignature, Stamp, Users } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, BadgeCheck, FileSignature, Stamp, Users } from 'lucide-react';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
 import SouzokuArticle, { A, H2, NumberedCards, SECTION, SOUZOKU_FILES, SRC, SouzokuDownload, jsonLdFor } from '@/components/souzoku/SouzokuArticle';
 import DATA from '@/lib/souzoku/haifu-data.json';
@@ -8,6 +9,7 @@ import DATA from '@/lib/souzoku/haifu-data.json';
  * 遺産分割協議書のひな形（2026-11-05 新設）。docs/haifu-plan.md の「相続の書類のひな形」。
  * 受ける言葉：遺産分割協議書 テンプレート（1,900回/月）・書き方・ひな形・ワード。
  * 出口：相続アシスト（2026-11-24 v2。いい相続は申請中でボタンが出ず、出口のないページだったため替えた）。
+ * 2026-12-11 v3：「前と後にすること」の節を足し、相続の戸籍の集め方・相続登記の必要書類へリンク（#174 の判定で2ページとも表示が週10に届かなかったため。docs/kyutoki-seo/pdca.md の分析 12/11）。
  * 文言の元：法務局「登記申請書の記載例（相続による所有権移転登記・遺産分割）」。ひな形は scripts/souzoku/make_souzoku.py。
  */
 const LP_ID = 'guide-souzoku-kyogisho';
@@ -37,7 +39,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v2-2026-11-24" path={PATH} eyebrow="相続の手続き"
+        lpId={LP_ID} version="v3-2026-12-11" path={PATH} eyebrow="相続の手続き"
         title={<>遺産分割協議書<br />のひな形</>}
         download={<SouzokuDownload icon={FileSignature} h="遺産分割協議書のひな形" s="法務局の記載例と同じ形" files={SOUZOKU_FILES.kyogisho} />}
         partner="souzokuAssist" exitLead="協議書ができたら、相続税の申告までまとめて頼む" faqs={FAQS} updated="2026年11月5日"
@@ -80,6 +82,23 @@ export default function Page() {
             ))}
           </ul>
           <p className={SRC}>出典：<a href={S.houmuKisai.url} target="_blank" rel="noopener noreferrer" className={A}>{S.houmuKisai.name}</a>（{DATA.checkedAt.split('-').join('/')} 確認）</p>
+        </section>
+
+        <section className={SECTION} aria-labelledby="maeato">
+          <h2 id="maeato" className={H2}>協議書の前と後にすること</h2>
+          <ol className="grid gap-2">
+            {[
+              { h: '前：相続人を戸籍で確かめる', s: '相続の戸籍の集め方（出生から死亡まで）', href: '/guide/souzoku/koseki-atsumekata' },
+              { h: '後：家や土地の名義を変える', s: '相続登記の必要書類（遺産分割のとき）', href: '/guide/souzoku/touki-shorui' },
+            ].map((f) => (
+              <li key={f.h}>
+                <Link href={f.href} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 hover:ring-slate-300">
+                  <span className="flex flex-1 flex-col"><span className="text-[15px] font-black text-slate-900">{f.h}</span><span className="text-[12px] text-slate-600">{f.s}</span></span>
+                  <ArrowRight size={18} className="text-sky-700" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
         </section>
       </SouzokuArticle>
     </>

@@ -29,7 +29,7 @@ import HoujinPartnerSrc from '@/components/houjin/HoujinPartnerSrc';
 const LP_ID = 'guide-houjin-rakuten-shinsa';
 const PATH = '/guide/houjin/rakuten-shinsa';
 const CHECKED = '2026/11/27';
-const TITLE = '楽天銀行の法人口座の審査に落ちたら｜設立6か月以内はホームページだけでは足りない';
+const TITLE = '楽天銀行の法人口座の審査落ち｜設立6か月以内の事業実態の資料と受け付けない書類';
 const DESCRIPTION = '楽天銀行の法人口座の審査に落ちたら見直す点。設立6か月以内の会社は、ホームページがあっても別に事業実態を確認できる資料が要ると公式は書いています。受け付けない書類（法人設立届出書・定款など）も公式の記載から。楽天銀行以外の3つの銀行に申し込んだ実例つき。';
 
 export const metadata: Metadata = {
@@ -111,7 +111,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v3-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v4-2026-12-11" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -129,7 +129,7 @@ export default function Page() {
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-bold text-sky-700">公式の案内と、ほかの銀行での私たちの実例</p>
-            <h1 id="top" className="text-[26px] font-black leading-tight text-slate-900">楽天銀行の<br />法人口座の審査に<br />落ちたら<br /><span className="text-[19px] text-orange-600">設立6か月以内はホームページだけでは足りない</span></h1>
+            <h1 id="top" className="text-[26px] font-black leading-tight text-slate-900">楽天銀行の<br />法人口座の<br />審査落ち<br /><span className="text-[19px] text-orange-600">設立6か月以内の事業実態の資料と受け付けない書類</span></h1>
             <KakiteLine />
           </div>
           <ul className="grid grid-cols-3 gap-2" aria-label="公式の要点">

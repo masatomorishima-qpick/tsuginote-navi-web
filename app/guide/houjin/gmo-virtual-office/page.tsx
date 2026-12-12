@@ -5,8 +5,10 @@ import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
 import { KakiteLine, KakiteNote, KAKITE_LD } from '@/components/houjin/Kakite';
+import HoujinExit from '@/components/houjin/HoujinExit';
 import HoujinLinks from '@/components/houjin/HoujinLinks';
 import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
+import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
 
 /**
  * GMOバーチャルオフィス（運営 GMOオフィスサポート株式会社）を使っている記録（2026-12-12 作成）。
@@ -15,7 +17,7 @@ import { SITE_URL, SITE_NAME, ogImageUrl } from '@/components/loan/LoanArticle';
  * 受ける言葉（キーワードプランナー 12/12）：GMOオフィスサポート 評判 110（競り合い 低）。GMOオフィスサポート 4,400（社名）。
  * 上位（12/12）：口コミが1件の比較サイト・口コミのまとめ・バーチャルオフィスの紹介ブログ・GMO のグループのページ。実際に使っている会社員の記録はない。
  * 体験は houjin-plan.md「実体験の事実」（オーナー 12/12）。料金は GMOバーチャルオフィス・DMMバーチャルオフィスの公式の記載だけ（12/12 確認）。
- * 出口：まだなし（GMO・DMM の提携の有無をオーナーが A8 で確認中）。決まったら HOUJIN_PARTNERS に足して箱を置く。
+ * 出口：GMOバーチャルオフィス（HOUJIN_PARTNERS.gmoOffice。12/12 提携申請中。href が空のあいだは箱も広告の表示も出ない）。
  */
 const LP_ID = 'guide-houjin-gmo-virtual-office';
 const PATH = '/guide/houjin/gmo-virtual-office';
@@ -85,12 +87,20 @@ const jsonLd = {
 };
 
 export default function Page() {
+  const hasExit = !!HOUJIN_PARTNERS.gmoOffice.href;
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
       <LpViewTracker lpId={LP_ID} version="v1-2026-12-12" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
+        {hasExit && (
+          <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+            <span className="rounded border border-slate-300 px-1.5 tracking-widest">PR</span>
+            <span>当サイトは紹介料を受け取っています</span>
+            <Link href="/policy" className="text-sky-800 underline underline-offset-2">中立性ポリシー</Link>
+          </p>
+        )}
         <nav aria-label="現在の位置" className="-mb-10 text-[12px] text-slate-500">
           <Link href="/" className={A}>ホーム</Link><span className="mx-1.5">/</span>
           <Link href="/guide/houjin" className={A}>法人成り</Link><span className="mx-1.5">/</span>
@@ -214,6 +224,17 @@ export default function Page() {
           </div>
           <p className={SRC}>出典：{src(['gmoPrice', 'gmoRevision'])}（{CHECKED} 確認）</p>
         </section>
+
+        {hasExit && (
+          <section className={SECTION} aria-labelledby="moshikomi">
+            <h2 id="moshikomi" className={H2}>GMOバーチャルオフィスの申込</h2>
+            <HoujinExit
+              lpId={LP_ID} partner="gmoOffice" position="moshikomi" lead="私たちが本店に使っているバーチャルオフィス"
+              note="値上げのあとの月額と、転送の料金（150g以下で1回330円など）を確かめてから選んでください。"
+            />
+            <p className={SRC}>出典：{src(['gmoPrice', 'gmoRevision'])}（{CHECKED} 確認）</p>
+          </section>
+        )}
 
         <section className="flex flex-col gap-2" aria-labelledby="faq">
           <h2 id="faq" className={`${H2} mb-2`}>よくある質問</h2>

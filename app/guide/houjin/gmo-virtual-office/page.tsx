@@ -92,7 +92,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v2-2026-12-12" />
+      <LpViewTracker lpId={LP_ID} version="v3-2026-12-12" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -173,7 +173,6 @@ export default function Page() {
           <ul className="flex flex-col gap-1.5 text-[13px] leading-relaxed text-slate-700">
             <li>・入会金と保証金は0円</li>
             <li>・申し込んだ月から12か月の契約。通常は、初年度の基本料金のうち3か月分が新規の値引きになり、残りの9か月分を前払いする。月の途中に申し込んでも日割りにはならない</li>
-            <li>・2026年12月25日までは、初年度の基本料金が6か月無料になるキャンペーン中（料金ページの案内）。キャンペーン中に前払いする額は、申込画面で確かめてください</li>
             <li>・郵便物の転送は別に料金がかかる（定期転送は2026年9月16日から150g以下で1回330円など。臨時転送は1回660円）</li>
             <li>・今の利用者にいつから新しい月額がかかるかは、お知らせには書かれていない</li>
             <li>・DMMバーチャルオフィスで法人登記ができるいちばん安いプランは、ベーシックプランの年間契約（一括前払い）で月2,530円から。転送は週1回</li>
@@ -213,7 +212,7 @@ export default function Page() {
           <div className="grid grid-cols-2 gap-2">
             {[
               { icon: Building2, h: '登記できるプランか', s: '転送ありの3つだけ。転送なしは登記も受け取りもできない' },
-              { icon: CalendarDays, h: '12か月の契約', s: '通常は初年度に9か月分を前払い。12月25日まではキャンペーンあり' },
+              { icon: CalendarDays, h: '12か月の契約', s: '通常は初年度に9か月分を前払い。日割りはない' },
               { icon: TrendingUp, h: '値上げのあとで比べる', s: '2027年1月20日から、月1転送は2,530円' },
               { icon: Mail, h: '転送の料金は別', s: '定期転送は150g以下で1回330円など。臨時転送は1回660円' },
             ].map((k) => (

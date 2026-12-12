@@ -81,7 +81,7 @@ const OSUSUME = [
 
 const FAQS = [
   { q: 'GMOあおぞらネット銀行は、審査に落ちた理由を教えてくれますか？', a: '教えてもらえません。公式のよくある質問で、口座開設の審査結果の詳細は開示していないとしています。私たちに届いた結果のメールにも、審査内容には答えられないと書かれていました。' },
-  { q: '法人口座の審査には何日かかりますか？', a: '公式では、本人確認をマイナンバーカードの読み取りか自撮りの動画で行うと最短当日、書類のアップロードか郵送だと1週間ほどとしています。私たちは11月7日に申し込み、11月10日にメールで結果が届きました。' },
+  { q: '法人口座の審査には何日かかりますか？', a: '公式では、マイナンバーカードや運転免許証などのICチップを読み取って本人確認をすると、最短当日としています（2026年12月13日からは、自撮り動画・書類のアップロード・郵送での本人確認は受け付けていません）。私たちは11月7日に申し込み、11月10日にメールで結果が届きました。' },
   { q: '履歴事項全部証明書は、事業内容の書類になりますか？', a: 'なりません。公式の「事業内容確認書類について」では、履歴事項全部証明書・定款・法人設立届出書などを「事業の売上に直接関係しない書類」として、「受付できない書類の例」に挙げています。' },
   { q: 'アフィリエイトの明細は、事業内容の書類になりますか？', a: '公式の案内では、「売上・仕入・活動状況が客観的に確認できる書類」の例に、アフィリエイト広告などの管理画面の画像を挙げています。私たちは Google アドセンスとアクセストレードの明細を、どちらも個人の名義のまま出しましたが、審査には通りませんでした。' },
 ];
@@ -118,7 +118,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-11-25" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-12-13" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -221,8 +221,8 @@ export default function Page() {
           <h2 id="nissu" className={H2}>審査の日数</h2>
           <ul className="grid gap-2">
             {[
-              { h: 'マイナンバーカードの読み取り・自撮りの動画', s: '最短当日' },
-              { h: '書類のアップロード・郵送', s: '1週間ほど' },
+              { h: 'マイナンバーカード・運転免許証などのICチップの読み取り', s: '最短当日' },
+              { h: '自撮り動画・書類のアップロード・郵送', s: '12/12で受付終了' },
               { h: '私たちの場合（11/7 土曜に申込）', s: '土日を挟んで3日' },
             ].map((n) => (
               <li key={n.h} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
@@ -232,7 +232,7 @@ export default function Page() {
               </li>
             ))}
           </ul>
-          <p className={SRC}>出典：{src(['faq1514'])}（{CHECKED} 確認）。土日祝や申込が多いときは延びるとしています</p>
+          <p className={SRC}>出典：{src(['faq1514'])}（2026/12/13 確認）。土日祝や申込が多いときは延びるとしています</p>
         </section>
 
         <section className={SECTION} aria-labelledby="tsugi">

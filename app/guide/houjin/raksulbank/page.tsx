@@ -27,7 +27,7 @@ const CHECKED = '2026/11/16';
 // 検索の数字がまだ出ていない（11/16 公開・11/17 登録）ため、14日あける決まりの例外として題名と位置を同時に変えた。判定 12/16。
 // 2026-12-03 「ラクスルバンク 評判」月30（上位に比べた記事がない）・「ラクスルバンク」月880。申込の一歩手前の人が気にする注意点（デメリット）を公式の商品概要説明書から足し、題名に入れた。
 const TITLE = 'ラクスルバンクの審査とデメリット｜日数・必要書類と、審査を行うGMOあおぞらネット銀行で落ちた実例';
-const DESCRIPTION = 'ラクスルバンクの審査はGMOあおぞらネット銀行が行い、通常1週間ほど。必要書類は本人確認書類と事業内容の確認書類の2種類で、設立直後は事業計画書も出せます。通帳が出ない・やめると口座も解約になるなどの注意点を公式の記載から。運営会社がGMOあおぞらネット銀行に直接申し込んで落ちた実例も。';
+const DESCRIPTION = 'ラクスルバンクの審査はGMOあおぞらネット銀行が行い、スマートフォンでICチップを読み取る本人確認なら最短当日。必要書類は本人確認書類と事業内容の確認書類の2種類で、設立直後は事業計画書も出せます。通帳が出ない・やめると口座も解約になるなどの注意点を公式の記載から。運営会社がGMOあおぞらネット銀行に直接申し込んで落ちた実例も。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -56,7 +56,7 @@ const YOUTEN = [
 ];
 
 const NAGARE = [
-  { h: '本人確認書類と自撮り動画を送る', s: '事業内容を確かめる書類は1点から' },
+  { h: 'スマートフォンで本人確認・書類を出す', s: '事業内容を確かめる書類は1点から' },
   { h: '銀行担当者との面談はなし', s: '審査はGMOあおぞらネット銀行' },
   { h: 'アプリにログインして使い始める', s: 'ラクスルのアカウントでログイン' },
 ];
@@ -72,7 +72,7 @@ const CHUUI = [
 const FAQS = [
   { q: 'ラクスルバンクのデメリットは何ですか？', a: '公式の商品概要説明書では、通帳が出ないこと、ラクスルバンクをやめると口座も解約になること、GMOあおぞらネット銀行のキャッシュバックの対象外であること、ラクスルバンク支店のサービスが終わると支店名が変わることが書かれています。' },
   { q: 'ラクスルバンクに個人事業主は申し込めますか？', a: '申し込めません。申し込めるのは法人（非課税法人を含む）で、ラクスルのアカウント登録も必要です。' },
-  { q: 'ラクスルバンクの審査は何日かかりますか？', a: '通常1週間ほどです。平日14時までの申込は、原則としてGMOあおぞらネット銀行がその日のうちに審査します。土日祝日や申込が多いときは、当日に開設できないことがあります。' },
+  { q: 'ラクスルバンクの審査は何日かかりますか？', a: 'マイナンバーカードや運転免許証などのICチップを読み取って本人確認をすると、最短当日で審査が終わるとしています。平日14時までの申込は、原則としてGMOあおぞらネット銀行がその日のうちに審査します。土日祝日や申込が多いときは時間がかかります。' },
   { q: 'ラクスルバンクの審査に必要な書類は何ですか？', a: '取引責任者の本人確認書類と、事業内容の確認書類（1点以上）の2種類です。取引の書類や契約書がない設立直後の会社は、代表者が署名・捺印した事業計画書も出せます。' },
   { q: '審査に落ちた理由は教えてもらえますか？', a: '教えてもらえません。公式のよくある質問で、審査結果の詳細は開示しないとしています。' },
   { q: 'GMOあおぞらネット銀行と何が違いますか？', a: '口座そのものはGMOあおぞらネット銀行のラクスルバンク支店です。ラクスルのアカウントでログインし、ラクスルで使えるポイントがたまる点が違います。代表口座は1法人1口座までです。' },
@@ -106,7 +106,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v5-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v6-2026-12-13" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -150,7 +150,7 @@ export default function Page() {
           <ul className="grid gap-2">
             {[
               { h: '審査はGMOあおぞらネット銀行', d: '平日14時までの申込は、原則としてその日のうちに審査します。' },
-              { h: 'ふだんは1週間ほど', d: '土日祝日や申込が多いときは、当日に開設できないことがあります。' },
+              { h: '最短当日', d: 'ICチップを読み取る本人確認のとき。土日祝日や申込が多いときは時間がかかります。' },
               { h: '落ちた理由は教えてもらえない', d: '審査結果の詳細は開示しない、としています。' },
             ].map((c) => (
               <li key={c.h} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
@@ -159,15 +159,15 @@ export default function Page() {
               </li>
             ))}
           </ul>
-          <p className={SRC}>出典：{src(['faq33', 'faq54'])}（{CHECKED} 確認）</p>
+          <p className={SRC}>出典：{src(['faq33'])}（2026/12/13 確認）・{src(['faq54'])}（{CHECKED} 確認）</p>
           <div className="flex flex-col gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
             <p className="flex items-center gap-2 text-[15px] font-black text-slate-900"><FileText size={18} className="text-sky-700" aria-hidden="true" />審査に出す書類は2種類</p>
             <ul className="flex flex-col gap-1 text-[13px] leading-relaxed text-slate-700">
-              <li>・取引責任者の本人確認書類（マイナンバーカードの読み取りか自撮り動画なら最短当日）</li>
+              <li>・取引責任者の本人確認書類（スマートフォンでマイナンバーカードや運転免許証などのICチップを読み取れば最短当日）</li>
               <li>・事業内容の確認書類を1点以上（他社からの請求書・発注書・納品書、契約書、ホームページの住所、許認可証）</li>
               <li className="font-bold text-orange-800">・設立直後は、代表者が署名・捺印した事業計画書も出せる</li>
             </ul>
-            <p className={SRC}>出典：{src(['faq1293'])}（2026/11/17 確認）</p>
+            <p className={SRC}>出典：{src(['faq1293'])}（2026/11/17 確認）・{src(['faq33'])}（2026/12/13 確認）</p>
           </div>
           <Link href="/guide/houjin/kouza-hitsuyou-shorui" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">法人口座の必要書類：銀行4つの比較<ArrowRight size={14} aria-hidden="true" /></Link>
           <Link href="/guide/houjin/kouza-kaisetsu-kikan" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">法人口座の開設期間：銀行ごとの日数と実例<ArrowRight size={14} aria-hidden="true" /></Link>

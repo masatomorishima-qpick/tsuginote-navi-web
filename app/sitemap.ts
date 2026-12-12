@@ -572,6 +572,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/guide/houjin/gmo-virtual-office`,
+      lastModified: new Date("2026-12-12T15:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/guide/houjin/goudou-houjin-kouza`,
       lastModified: new Date("2026-12-09T23:00:00+09:00"),
       changeFrequency: "monthly",

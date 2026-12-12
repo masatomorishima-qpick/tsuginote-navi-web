@@ -21,8 +21,12 @@
  *   口座は北國銀行フィンサー支店。運営の株式会社f9k は金融サービス仲介業者で、契約は金融機関が申込を承諾したときに成立（f9k の明示事項）。
  *   つまり審査は GMOあおぞらネット銀行ではない。「GMOあおぞらで落ちた」のページの出口に使う（ラクスルバンクは同じ審査のため）。
  *   11/27 オーナーが提携申請。承認されたら A8 で発行したリンクを href と beacon に入れる（それまでは空で、ボタンは出ない）。
+ * - GMOバーチャルオフィス（GMOオフィスサポート株式会社、A8 s00000023181001、2026-12-12 A8 の管理画面で確認）：転送ありの3プラン 9,000円・転送なし 5,000円、
+ *   EPC 21.03、確定率 82.07%、再訪問90日。成果＝広告主新規・WEB申込後30日以内の契約（支払い完了）。否認：重複・1世帯2回以上・解約後の再申込・
+ *   お問い合わせからの申込・リスティング違反。リスティングNG：社名・商標・サービス名。運営会社は月1転送プランを本店に使っている（バーチャルオフィスの記事の出口）。
+ *   12/12 オーナーが提携申請。承認されたら A8 で発行したリンクを href と beacon に入れる（それまでは空で、ボタンは出ない）。
  */
-export type HoujinPartnerKey = 'raksulBank' | 'finswerBank' | 'docomoBank';
+export type HoujinPartnerKey = 'raksulBank' | 'finswerBank' | 'docomoBank' | 'gmoOffice';
 
 export type HoujinPartner = {
   key: HoujinPartnerKey;
@@ -93,6 +97,15 @@ export const HOUJIN_PARTNERS: Record<HoujinPartnerKey, HoujinPartner> = {
       { name: 'ドコモSMTBネット銀行「法人のお客さま」', url: 'https://www.netbk.co.jp/contents/hojin/' },
       { name: 'ドコモSMTBネット銀行「口座開設（法人のお客さま）」', url: 'https://www.netbk.co.jp/contents/pages/acop001/i031001CT/DI03100145' },
     ],
+  },
+  gmoOffice: {
+    key: 'gmoOffice', name: 'GMOバーチャルオフィス', cta: 'GMOバーチャルオフィスの公式サイトを見る',
+    // GMOバーチャルオフィス「バーチャルオフィスの料金プラン」「サービス料金改定のお知らせ」。2026-12-12 確認。
+    points: ['入会金と保証金は0円', '月1転送プランは月1,650円（2027年1月20日から2,530円）', '書留は定期の転送を待たずに翌営業日に転送'],
+    checkedAt: '2026年12月12日',
+    href: '',
+    beacon: '',
+    asp: 'a8', programId: 's00000023181001', reward: 9000,
   },
   finswerBank: {
     key: 'finswerBank', name: 'フィンサーバンク', cta: 'フィンサーバンクに申し込む',

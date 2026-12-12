@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Building2, Home, Landmark, Mail, MapPin, MessageCircle, TrendingUp } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, Home, Landmark, Mail, MapPin, MessageCircle, TrendingUp } from 'lucide-react';
 import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
 import LpViewTracker from '@/components/lp/LpViewTracker';
@@ -50,7 +50,7 @@ const RYOKIN = [
 
 /** 使ってみて（オーナーの記録と公式の記載） */
 const TSUKAU = [
-  { icon: Mail, h: '書留はすぐ転送', s: '簡易書留は、月1回の定期の転送を待たずに送ってくれた', src: '公式：書留・速達は定期とは別に、翌営業日に転送' },
+  { icon: Mail, h: '書留は定期を待たずに転送', s: '簡易書留は、月1回の定期の転送を待たずに送ってくれた', src: '公式：書留・速達は定期とは別に、翌営業日に転送' },
   { icon: MapPin, h: '急ぎの郵便は窓口で受け取れる', s: '急ぐ郵便は、渋谷のオフィスの窓口で受け取れる', src: '公式：対応するオフィスの窓口で受け取りは無料。受け取る場所は契約したオフィスと違うことがある。札幌・名古屋は対象外。転送なしのプランは受け取れない' },
   { icon: MessageCircle, h: '問い合わせの対応がスムーズ', s: '', src: '' },
 ] as const;
@@ -58,7 +58,7 @@ const TSUKAU = [
 const FAQS = [
   { q: 'GMOバーチャルオフィスの住所で法人登記はできますか？', a: '公式の料金表では、転送ありの3つのプラン（月1・隔週・週1）は法人登記ができ、転送なしのプランはできません。私たちは月1転送プランの住所で合同会社を登記しました。' },
   { q: 'GMOバーチャルオフィスはいつ値上げしますか？', a: '公式のお知らせでは、2027年1月20日に月額が変わります。月1転送プランは1,650円から2,530円、転送なしは660円から990円、隔週は2,200円から2,750円、週1は2,750円から2,970円です（税込）。今の利用者にいつから新しい月額がかかるかは、お知らせには書かれていません。郵便物の定期転送の料金は2026年9月16日から、150g以下で1回330円などになっています。' },
-  { q: 'DMMバーチャルオフィスとどちらが安いですか？', a: '法人登記ができるいちばん安いプランの月額で比べると、値上げの前は GMO の月1転送プラン（月1,650円）のほうが安いです。DMM のベーシックプランは、年間契約・一括前払いで月2,530円からで、転送は週1回です。GMO は2027年1月20日から、月1転送が月2,530円、週1転送が月2,970円になり、定期転送の料金（150g以下で1回330円など）が別にかかります。払い方と転送の回数をそろえて比べてください。' },
+  { q: 'DMMバーチャルオフィスとどちらが安いですか？', a: '法人登記ができるいちばん安いプランの月額で比べると、値上げの前は GMO の月1転送プラン（月1,650円）のほうが安いです。DMM のベーシックプランは、年間契約・一括前払いで月2,530円からで、転送は週1回です。GMO は2027年1月20日から、月1転送が月2,530円、週1転送が月2,970円になり、定期転送の料金（150g以下で1回330円など）が別にかかります。GMO も初年度は前払い（通常は9か月分）なので、払い方と転送の回数をそろえて比べてください。' },
   { q: 'バーチャルオフィスの住所で法人口座は作れましたか？', a: 'ネット銀行3つに申し込み、PayPay銀行の審査に設立から19日後に通りました。GMOあおぞらネット銀行とドコモSMTBネット銀行は見合わせで、理由は知らされていません。どの申込でも、バーチャルオフィスの住所について聞かれたことはありません。PayPay銀行では、会社の住所に自宅を入れてしまい、登記と違うため手続きが止まりました。会社の住所は登記どおりに入れてください。' },
 ];
 
@@ -92,7 +92,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-12-12" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-12-12" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -172,7 +172,9 @@ export default function Page() {
           </div>
           <ul className="flex flex-col gap-1.5 text-[13px] leading-relaxed text-slate-700">
             <li>・入会金と保証金は0円</li>
-            <li>・郵便物の定期転送は別に料金がかかる（2026年9月16日から150g以下で1回330円など）</li>
+            <li>・申し込んだ月から12か月の契約。通常は、初年度の基本料金のうち3か月分が新規の値引きになり、残りの9か月分を前払いする。月の途中に申し込んでも日割りにはならない</li>
+            <li>・2026年12月25日までは、初年度の基本料金が6か月無料になるキャンペーン中（料金ページの案内）。キャンペーン中に前払いする額は、申込画面で確かめてください</li>
+            <li>・郵便物の転送は別に料金がかかる（定期転送は2026年9月16日から150g以下で1回330円など。臨時転送は1回660円）</li>
             <li>・今の利用者にいつから新しい月額がかかるかは、お知らせには書かれていない</li>
             <li>・DMMバーチャルオフィスで法人登記ができるいちばん安いプランは、ベーシックプランの年間契約（一括前払い）で月2,530円から。転送は週1回</li>
           </ul>
@@ -211,9 +213,9 @@ export default function Page() {
           <div className="grid grid-cols-2 gap-2">
             {[
               { icon: Building2, h: '登記できるプランか', s: '転送ありの3つだけ。転送なしは登記も受け取りもできない' },
-              { icon: MapPin, h: '窓口で受け取れるか', s: '札幌・名古屋は対象外' },
+              { icon: CalendarDays, h: '12か月の契約', s: '通常は初年度に9か月分を前払い。12月25日まではキャンペーンあり' },
               { icon: TrendingUp, h: '値上げのあとで比べる', s: '2027年1月20日から、月1転送は2,530円' },
-              { icon: Mail, h: '転送の料金は別', s: '定期転送は150g以下で1回330円など' },
+              { icon: Mail, h: '転送の料金は別', s: '定期転送は150g以下で1回330円など。臨時転送は1回660円' },
             ].map((k) => (
               <div key={k.h} className="flex flex-col gap-1.5 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
                 <k.icon size={20} className="text-sky-700" aria-hidden="true" />

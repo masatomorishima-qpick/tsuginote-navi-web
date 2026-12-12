@@ -25,9 +25,9 @@ import { HOUJIN_PARTNERS } from '@/lib/houjin/partners';
  */
 const LP_ID = 'guide-houjin-sokujitsu';
 const PATH = '/guide/houjin/kouza-sokujitsu';
-const CHECKED = '2026/12/03';
+const CHECKED = '2026/12/13';
 const TITLE = '法人口座を即日・最短で作れる銀行と条件｜設立19日で審査に通った実例つき';
-const DESCRIPTION = '法人口座を即日・最短で作れる銀行を、各銀行の公式の記載で並べました。最短即日は、代表者と取引責任者が同じ・スマートフォンでの本人確認など条件つき。GMOあおぞらネット銀行は2026年12月13日から本人確認の方法が変わります。設立直後の合同会社が3つの銀行に申し込み、設立19日で審査に通った実例と、申込でつまずいた3つのことも。';
+const DESCRIPTION = '法人口座を即日・最短で作れる銀行を、各銀行の公式の記載で並べました。最短即日は、代表者と取引責任者が同じ・スマートフォンでの本人確認など条件つき。GMOあおぞらネット銀行は2026年12月13日から本人確認の方法が変わりました。設立直後の合同会社が3つの銀行に申し込み、設立19日で審査に通った実例と、申込でつまずいた3つのことも。';
 
 export const metadata: Metadata = {
   title: `${TITLE} | ${SITE_NAME}`,
@@ -51,10 +51,10 @@ const S = {
 } as const;
 type K = keyof typeof S;
 
-/** 公式の記載（12/3 確認）。fast=最短の言い方、cond=条件、usual=通常の日数（記載がなければ空） */
+/** 公式の記載（12/3・12/13 確認）。fast=最短の言い方、cond=条件、usual=通常の日数（記載がなければ空） */
 const GINKO: { bank: string; fast: string; cond: string; usual: string; src: K[]; href?: string }[] = [
-  { bank: 'GMOあおぞらネット銀行', fast: '最短即日', cond: '代表者と取引責任者が同じ人で、マイナンバーカードの読み取りか自撮り動画で本人確認（自撮り動画は12/12まで）。銀行の休業日の申込は当日の開設なし', usual: '', src: ['gmo'], href: '/guide/houjin/gmo-aozora-shinsa' },
-  { bank: 'ラクスルバンク（GMOあおぞらネット銀行の支店）', fast: '最短当日', cond: '代表者と取引責任者が同じ人で、スマートフォンでマイナンバーカードを読み取るか、自分の動画を撮って本人確認。平日14時までの申込は原則その日に審査', usual: '審査は通常1週間ほど', src: ['raksul30', 'raksul33', 'gmoTokuyaku'], href: '/guide/houjin/raksulbank' },
+  { bank: 'GMOあおぞらネット銀行', fast: '最短即日', cond: '代表者と取引責任者が同じ人で、マイナンバーカードや運転免許証などのICチップを読み取って本人確認（自撮り動画は12/12で受付終了）。銀行の休業日の申込は当日の開設なし', usual: '', src: ['gmo'], href: '/guide/houjin/gmo-aozora-shinsa' },
+  { bank: 'ラクスルバンク（GMOあおぞらネット銀行の支店）', fast: '最短当日', cond: '代表者と取引責任者が同じ人で、スマートフォンでマイナンバーカードや運転免許証などのICチップを読み取って本人確認。平日14時までの申込は原則その日に審査', usual: '', src: ['raksul30', 'raksul33', 'gmoTokuyaku'], href: '/guide/houjin/raksulbank' },
   { bank: 'PayPay銀行', fast: '最短当日', cond: '取引担当者の本人確認（顔の撮影、または転送不要郵便の受け取り）が要る', usual: '', src: ['paypay'], href: '/guide/houjin/paypay-houjin-kouza' },
   { bank: 'ドコモSMTBネット銀行', fast: '最短翌日', cond: '代表者の運転免許証と顔写真をスマートフォンで撮影', usual: '郵送は書類が届いてから2〜3週間ほど', src: ['docomo'], href: '/guide/houjin/docomo-smtb-shinsa' },
   { bank: '三井住友銀行（Trunk）', fast: '最短即日', cond: '三井住友銀行で初めて法人口座を作る法人。ウェブでの面談あり', usual: '', src: ['trunk'], href: '/guide/houjin/smbc-shinsa' },
@@ -87,9 +87,9 @@ const HAYAKU = [
 
 const FAQS = [
   { q: '法人口座を即日で作れる銀行はどこですか？', a: '公式に最短即日・最短当日と書いているのは、GMOあおぞらネット銀行（とその支店のラクスルバンク）・PayPay銀行・三井住友銀行（Trunk）・みずほ銀行です（2026年12月3日 確認）。ドコモSMTBネット銀行は最短翌日です。どれも条件つきで、審査に通った場合の最短です。' },
-  { q: '法人口座を即日で作るための条件は何ですか？', a: '銀行によって違います。GMOあおぞらネット銀行とラクスルバンクは、代表者と取引責任者が同じ人で、マイナンバーカードの読み取りか自撮り動画で本人確認することが条件です（GMOあおぞらネット銀行の自撮り動画は12月12日まで）。PayPay銀行は取引担当者の顔の撮影などの本人確認が要ります。銀行の休業日の申込や、審査の状況によっては当日になりません。' },
+  { q: '法人口座を即日で作るための条件は何ですか？', a: '銀行によって違います。GMOあおぞらネット銀行とラクスルバンクは、代表者と取引責任者が同じ人で、マイナンバーカードや運転免許証などのICチップを読み取って本人確認することが条件です（自撮り動画での本人確認は12月12日で受付終了）。PayPay銀行は取引担当者の顔の撮影などの本人確認が要ります。銀行の休業日の申込や、審査の状況によっては当日になりません。' },
   { q: '設立したばかりの会社でも、即日で作れますか？', a: '公式の最短即日は、審査に通った場合の最短で、通るとは限りません。私たちは2026年10月28日に設立し、3つの銀行に申し込んで2つ落ち、PayPay銀行の審査に通ったのは設立から19日後でした。' },
-  { q: 'GMOあおぞらネット銀行の12月13日の変更は何ですか？', a: '2026年12月13日から、口座開設の本人確認で「自撮り動画」「アップロード」「郵送」の受付を終え、ICチップの読み取りかマイナンバーカードの読み取りだけになります（GMOあおぞらネット銀行の公式の案内）。' },
+  { q: 'GMOあおぞらネット銀行の12月13日の変更は何ですか？', a: '2026年12月13日から、口座開設の本人確認で「自撮り動画」「アップロード」「郵送」の受付が終わり、マイナンバーカードや運転免許証などのICチップの読み取りだけになりました（GMOあおぞらネット銀行の公式の案内）。' },
 ];
 
 const SECTION = 'flex flex-col gap-5';
@@ -122,7 +122,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col bg-[#f6f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LpHeader />
-      <LpViewTracker lpId={LP_ID} version="v1-2026-12-03" />
+      <LpViewTracker lpId={LP_ID} version="v2-2026-12-13" />
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-14 px-4 pt-4 pb-16">
         {hasExit && (
           <p className="-mb-10 flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
@@ -191,11 +191,11 @@ export default function Page() {
           <div className="flex flex-col gap-2 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
             <span className="flex items-center gap-2 text-[14px] font-black text-amber-900"><AlertTriangle size={18} aria-hidden="true" />2026年12月13日からの本人確認の方法</span>
             <ul className="grid gap-1 pl-5 text-[13px] leading-relaxed text-amber-950">
-              <li className="list-disc">終わる：自撮り動画・アップロード・郵送</li>
-              <li className="list-disc">残る：ICチップの読み取り（マイナンバーカード・運転免許証・在留カード・特別永住者証明書）、マイナンバーカードの読み取り</li>
+              <li className="list-disc">受付終了：自撮り動画・アップロード・郵送</li>
+              <li className="list-disc">使える方法：ICチップの読み取り（マイナンバーカード・運転免許証・在留カード・特別永住者証明書）、マイナンバーカードの読み取り</li>
             </ul>
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-700">ラクスルバンクの口座はGMOあおぞらネット銀行の支店です。ラクスルバンクのよくある質問（12/3 確認）には、自分の動画での本人確認がまだ書かれています。12月13日以降に申し込むときは、使える本人確認の方法を申込の画面で確かめてください。</p>
+          <p className="text-[13px] leading-relaxed text-slate-700">ラクスルバンクの口座はGMOあおぞらネット銀行の支店です。ラクスルバンクのよくある質問（12月13日確認）でも、最短当日に開設するための本人確認は、マイナンバーカードの読み取りか、運転免許証などのICチップの読み取りです。</p>
           <p className={SRC}>出典：{src(['gmo', 'raksul30'])}（{CHECKED} 確認）</p>
         </section>
 

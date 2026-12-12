@@ -27,9 +27,9 @@ export default function KokanHeroTitle() {
   }
   return (
     <>
-      <span className="self-start rounded-full bg-white px-3 py-1 text-xs font-bold text-sky-800 ring-1 ring-sky-200">給湯器の交換</span>
+      <span className="self-start rounded-full bg-white px-3 py-1 text-xs font-bold text-sky-800 ring-1 ring-sky-200">ガス給湯器の交換</span>
       <h1 className="text-[32px] font-black leading-[1.15] tracking-tight text-slate-900 min-[380px]:text-[36px]">
-        <span className="whitespace-nowrap">ガス給湯器の</span><br /><span className="whitespace-nowrap">交換費用</span>
+        <span className="whitespace-nowrap">給湯器の</span><br /><span className="whitespace-nowrap">値段と</span><br /><span className="whitespace-nowrap">交換費用</span>
       </h1>
       <p className="text-[17px] font-bold leading-snug text-slate-700">
         ふろ給湯器なら<br /><span className="text-[24px] text-orange-600">17〜24万円</span>が目安

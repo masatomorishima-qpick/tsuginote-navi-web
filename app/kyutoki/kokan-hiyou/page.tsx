@@ -57,12 +57,12 @@ import { Suspense } from 'react';
  */
 
 const LP_ID = 'kyutoki-kokan-hiyou';
-const VERSION = 'v10-2026-11-05';
-const VERSION_BRIDGE = 'v10b-2026-11-05';
+const VERSION = 'v11-2026-12-12';
+const VERSION_BRIDGE = 'v11b-2026-12-12';
 const PAGE_PATH = '/kyutoki/kokan-hiyou';
-const TITLE = 'ガス給湯器の交換費用の目安｜種類・号数別と見積もりの確かめ方';
+const TITLE = '給湯器の値段と交換費用の相場｜工事費込みの総額を種類別に';
 const DESCRIPTION =
-  'ガス給湯器の交換費用の目安を、給湯専用・ふろ給湯器・暖房付きの種類別に図で紹介。マンションと戸建て、メーカーやエコジョーズで変わる金額、見積もりが高いと感じたときの確かめ方もまとめました。';
+  'ガス給湯器の値段（本体・工事費込み・税込）の相場は、ふろ給湯器で17〜24万円、給湯専用で20万円以下、暖房付きで30〜35万円。種類別の図と、マンション・戸建てやメーカーで変わる金額、見積もりが高いときの確かめ方もまとめました。';
 const DATE_MODIFIED = '2026-11-04';
 
 const TG_HOWTO = 'https://home.tokyo-gas.co.jp/replacement/waterheater/articles/how-to-choose';
@@ -156,7 +156,7 @@ const jsonLd = {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: '給湯器', item: `${SITE_URL}/kyutoki` },
-        { '@type': 'ListItem', position: 3, name: 'ガス給湯器の交換費用', item: `${SITE_URL}${PAGE_PATH}` },
+        { '@type': 'ListItem', position: 3, name: '給湯器の値段と交換費用', item: `${SITE_URL}${PAGE_PATH}` },
       ],
     },
     {

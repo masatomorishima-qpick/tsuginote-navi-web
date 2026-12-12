@@ -65,7 +65,7 @@ const AREAS = [
     href: '/kyutoki',
     links: [
       { label: 'お湯が出ないとき', href: '/kyutoki/oyu-ga-denai' },
-      { label: '交換費用の目安', href: '/kyutoki/kokan-hiyou' },
+      { label: '値段と交換費用', href: '/kyutoki/kokan-hiyou' },
       { label: 'エラー番号', href: '/kyutoki/error' },
     ],
   },

@@ -21,7 +21,7 @@ export const KYUTOKI_GROUPS: KyutokiGroup[] = [
   {
     h: '費用と見積もり', icon: 'money',
     items: [
-      { href: '/kyutoki/kokan-hiyou', t: '交換費用の目安', s: '種類・号数別' },
+      { href: '/kyutoki/kokan-hiyou', t: '値段と交換費用', s: '工事費込みの総額' },
       { href: '/kyutoki/mitsumori-mikata', t: '見積もりの見方', s: '内訳で確かめる10か所' },
       { href: '/kyutoki/mitsumori-takai', t: '見積もりが高いとき', s: '金額の目安と高くなる理由' },
       { href: '/kyutoki/shiharai', t: '交換の払い方', s: '分割・カード・後払い' },
@@ -34,7 +34,7 @@ export const KYUTOKI_GROUPS: KyutokiGroup[] = [
       { href: '/kyutoki/nensu', t: '寿命と交換の時期', s: '修理か交換かは年数で' },
       { href: '/kyutoki/gosu-erabikata', t: '号数の選び方', s: '16号・20号・24号' },
       { href: '/kyutoki/kataban', t: '型番の見方', s: '号数と後継機種が分かる' },
-      { href: '/kyutoki/maker', t: 'メーカーと値段', s: 'リンナイとノーリツ' },
+      { href: '/kyutoki/maker', t: 'メーカー比較', s: 'リンナイとノーリツ' },
       { href: '/kyutoki/ecojozu', t: 'エコジョーズ', s: '従来型との差額' },
     ],
   },

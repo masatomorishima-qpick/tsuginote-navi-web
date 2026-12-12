@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Equal, Factory, Gauge, Layers, MapPin } from 'lucide-react';
+import { ArrowRight, Equal, Factory, Gauge, Layers, MapPin } from 'lucide-react';
 import LpHeader from '@/components/lp/LpHeader';
 import LpFooter from '@/components/lp/LpFooter';
 import KyutokiNav from '@/components/kyutoki/KyutokiNav';
@@ -16,9 +16,9 @@ import DATA from '@/lib/kyutoki/haifu-data.json';
  * 元：東京ガスの販売価格（リンナイとノーリツの同じ型どうし。パロマ・パーパスは東京ガスの表に載っていないので値段は比べない）。
  */
 const LP_ID = 'kyutoki-maker';
-const VERSION = 'v1-2026-11-07';
+const VERSION = 'v2-2026-12-12';
 const PAGE_PATH = '/kyutoki/maker';
-const TITLE = '給湯器のメーカーで値段は変わる？｜リンナイとノーリツ、同じ型での差は数千円〜1万円ほど';
+const TITLE = 'ガス給湯器のメーカー比較｜リンナイとノーリツ、同じ型での差は数千円〜1万円ほど';
 const DESCRIPTION = 'リンナイ・ノーリツなど給湯器のメーカーで、交換費用はどれくらい変わるか。同じ号数・機能・置き場所どうしで比べた東京ガスの販売価格では、差は約1.5千円〜1.1万円で、どちらが安いかは型ごとに入れ替わります。値段を決めるのはメーカーより種類・号数・置き場所です。';
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ const jsonLd = {
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: '給湯器', item: `${SITE_URL}/kyutoki` },
-      { '@type': 'ListItem', position: 3, name: '給湯器のメーカーと値段', item: `${SITE_URL}${PAGE_PATH}` },
+      { '@type': 'ListItem', position: 3, name: '給湯器のメーカー比較', item: `${SITE_URL}${PAGE_PATH}` },
     ] },
     { '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ],
@@ -84,7 +84,7 @@ export default function MakerPage() {
         <section className="flex flex-col gap-5" aria-labelledby="top">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-bold text-sky-700">ガス給湯器の交換</p>
-            <h1 id="top" className="text-[28px] font-black leading-tight text-slate-900">給湯器のメーカーと値段<br /><span className="text-orange-600">差は数千円〜1万円</span></h1>
+            <h1 id="top" className="text-[28px] font-black leading-tight text-slate-900">給湯器のメーカー比較<br /><span className="text-orange-600">同じ型なら差は数千円〜1万円</span></h1>
           </div>
           <div className="flex flex-col items-center gap-1 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
             <div className="flex items-center gap-3">
@@ -95,6 +95,7 @@ export default function MakerPage() {
             <span className="text-[12px] text-slate-500">同じ型なら、差は{sen(Math.min(...diffs))}〜{sen(Math.max(...diffs))}</span>
           </div>
           <p className="text-[14px] text-slate-700">値段を大きく決めるのは、メーカーより次の3つです。</p>
+          <Link href="/kyutoki/kokan-hiyou" className="flex items-center gap-1 text-[13px] font-bold text-sky-800 underline underline-offset-2">本体と工事を合わせた総額の目安は「給湯器の値段と交換費用の相場」へ<ArrowRight size={14} aria-hidden="true" /></Link>
           <ul className="grid grid-cols-3 gap-2">
             {[{ icon: Layers, h: '種類', d: '給湯専用・ふろ・暖房付き' }, { icon: Gauge, h: '号数', d: '16・20・24号' }, { icon: MapPin, h: '置き場所', d: '壁掛け・扉の中・細身' }].map(({ icon: I, h, d }) => (
               <li key={h} className="flex flex-col items-center gap-1 rounded-2xl bg-white px-2 py-3 text-center ring-1 ring-slate-200">

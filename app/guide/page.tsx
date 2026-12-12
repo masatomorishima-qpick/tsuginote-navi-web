@@ -136,7 +136,7 @@ const categories = [
     articles: [
       { href: '/kyutoki/oyu-ga-denai', title: 'お湯が出ないときの30秒診断｜修理か交換か' },
       { href: '/kyutoki/error', title: '給湯器のエラー番号の早見' },
-      { href: '/kyutoki/kokan-hiyou', title: 'ガス給湯器の交換費用の目安' },
+      { href: '/kyutoki/kokan-hiyou', title: '給湯器の値段と交換費用の相場' },
       { href: '/kyutoki/mitsumori-mikata', title: '給湯器の見積もりの見方' },
       { href: '/kyutoki/nensu', title: '給湯器の寿命と、修理か交換か' },
     ],

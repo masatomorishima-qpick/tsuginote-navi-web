@@ -56,7 +56,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SouzokuArticle
-        lpId={LP_ID} version="v1-2026-11-23" path={PATH} eyebrow="相続税の申告"
+        lpId={LP_ID} version="v2-2026-12-12" path={PATH} eyebrow="相続税の申告"
         title={<>相続税の申告期限の計算<br /><span className="text-orange-600">土日祝の繰り下げと、税理士に頼む目安の日</span></>}
         download={
           <div className="flex flex-col gap-3">
@@ -157,6 +157,7 @@ export default function Page() {
           <ol className="grid gap-2">
             {[
               { h: '相続税がかかるかの目安を出す', s: '基礎控除を超えるかと税額', href: '/guide/souzoku/souzokuzei-keisan' },
+              { h: '亡くなった年の確定申告（準確定申告）の書類', s: '期限は知った日の翌日から4か月以内。状況を選ぶと一覧に', href: '/guide/souzoku/junkakutei-checklist' },
               { h: '頼む前の準備と面談の持ち物', s: '状況を選ぶと一覧に。家族で決めること', href: '/guide/souzoku/irai-junbi' },
               { h: '申告書に付ける書類の一覧', s: '状況を選ぶと一覧に', href: '/guide/souzoku/shinkoku-shorui-checklist' },
               { h: '自分で申告するときの手順', s: '作る表と目安の日', href: '/guide/souzoku/shinkoku-jibun' },
